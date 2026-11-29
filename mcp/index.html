@@ -49,7 +49,7 @@
             <a class="btn btn-primary" href="#get">Get it</a>
             <a class="btn btn-secondary" href="https://github.com/DashyNMS/mcp">View on GitHub</a>
           </div>
-          <p class="reassurance">Read-only &middot; Runs locally in Docker &middot; No tracking</p>
+          <p class="reassurance">Read-only &middot; Docker or standalone binary &middot; stdio or HTTP &middot; No tracking</p>
         </div>
 
         <div class="split-hero-visual">
@@ -77,29 +77,29 @@
     <section id="how" class="section-alt">
       <div class="wrap">
         <h2>Up and running in a few minutes</h2>
-        <p class="lede">Nothing to install on your LibreNMS server. The MCP server runs alongside your AI app on your computer or server and queries LibreNMS over its API.</p>
+        <p class="lede">Nothing to install on your LibreNMS server. Run it alongside your AI app over stdio, or share one server with your team over authenticated HTTP.</p>
         <div class="steps">
           <div class="step">
-            <h3>Pull the image</h3>
-            <p>A 45&nbsp;MB Docker container image for both Intel and ARM machines.</p>
+            <h3>Get the server</h3>
+            <p>Pull the 45&nbsp;MB Docker image (Intel and ARM), or download a standalone binary for Windows, macOS or Linux.</p>
           </div>
           <div class="step">
             <h3>Create a read-only token</h3>
             <p>Generate an API token in LibreNMS for a read-only user so LibreNMS itself rejects write requests.</p>
           </div>
           <div class="step">
-            <h3>Add it to your app</h3>
-            <p>Run one command for Claude Code, or add a few lines of config in Claude Desktop.</p>
+            <h3>Connect your client</h3>
+            <p>Add it to Claude Desktop, Claude Code, Codex, VS Code or Cursor over stdio, or expose one server over Streamable HTTP.</p>
           </div>
         </div>
-        <p class="lede" style="margin:40px auto 0; font-size:0.95rem;">Step-by-step instructions are on the <a href="/mcp/support/">support page</a>.</p>
+        <p class="lede" style="margin:40px auto 0; font-size:0.95rem;">Step-by-step instructions are on the <a href="/mcp/support/">support page</a> and in the <a href="https://github.com/DashyNMS/mcp/wiki">user guide</a>.</p>
       </div>
     </section>
 
     <section id="features">
       <div class="wrap">
         <h2>Ask in plain English.</h2>
-        <p class="lede">Name a device by hostname, display name, IP address or LibreNMS ID. Every answer includes the supporting data.</p>
+        <p class="lede">Name a device by hostname, display name, IP address or LibreNMS ID. Every tool returns structured data alongside its summary.</p>
         <div class="features">
           <div class="feature">
             <h3>Device health</h3>
@@ -107,7 +107,7 @@
           </div>
           <div class="feature">
             <h3>Active and recent alerts</h3>
-            <p>List open alerts or overnight activity. Inspect the matched rule, triggering values and recent flap history for any alert.</p>
+            <p>List open alerts (grouped by device and rule on LibreNMS 26.10+) or overnight activity. Inspect the matched rule, triggering values and recent flap history.</p>
           </div>
           <div class="feature">
             <h3>Trace an IP or MAC</h3>
@@ -125,6 +125,18 @@
             <h3>Inline LibreNMS graphs</h3>
             <p>Fetch any device, port or sensor graph directly into the chat, from the last hour to the last year.</p>
           </div>
+          <div class="feature">
+            <h3>Prompts, help and runbooks</h3>
+            <p>Start with built-in investigation prompts, ask <code>dashynms_help</code> how-to questions from the user guides, or attach your own reference files via <code>MCP_RESOURCES_DIR</code>.</p>
+          </div>
+          <div class="feature">
+            <h3>Share over HTTP</h3>
+            <p>Run one server for a team over authenticated Streamable HTTP with named bearer tokens, tool allow/deny lists, concurrency and rate limits, and <code>/health</code> and <code>/ready</code> probes.</p>
+          </div>
+          <div class="feature">
+            <h3>Audit trail and offline fallback</h3>
+            <p>Record every call as redacted JSON on stderr or to Graylog over GELF, and serve last-known-good answers marked stale when LibreNMS cannot be reached.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -140,25 +152,25 @@
         <div class="privacy-panel">
           <div class="privacy-intro">
             <h2>Safe by design.</h2>
-            <p>The server reads from your network without write tools and strips secrets before returning config text.</p>
+            <p>The server reads from your network without write tools, strips secrets before returning config or reference files, and records every call in a redacted audit trail.</p>
             <p><a href="/mcp/privacy/">Read the privacy policy</a></p>
           </div>
           <div class="privacy-grid">
             <div>
-              <h3>Read-only tools</h3>
-              <p>No tool modifies your network. Pair it with read-only tokens so LibreNMS, Unimus and Graylog reject writes too.</p>
+              <h3>Read-only and scoped</h3>
+              <p>No tool modifies your network. Restrict which tools are offered with <code>MCP_TOOLS_ALLOW</code> or <code>MCP_TOOLS_DENY</code>, and pair with read-only tokens.</p>
             </div>
             <div>
               <h3>Secrets redacted first</h3>
-              <p>The server strips passwords, SNMP communities and keys from config backups before sending them to the assistant.</p>
+              <p>Passwords, SNMP communities and keys are stripped from config backups and reference files before leaving the server.</p>
             </div>
             <div>
               <h3>Network text stays data</h3>
-              <p>Port descriptions and log lines pass through as quoted data, not instructions.</p>
+              <p>Device names, port descriptions, log lines and reference files are marked as data, not instructions.</p>
             </div>
             <div>
-              <h3>Local tokens</h3>
-              <p>The server reads tokens from your local config, never logs them, and sends each only to its own server.</p>
+              <h3>Local tokens and audit log</h3>
+              <p>Tokens are read from your environment, never logged, and sent only to their own server. Every tool call is logged without its answer.</p>
             </div>
           </div>
         </div>
@@ -168,11 +180,11 @@
     <section id="apps" class="section-alt">
       <div class="wrap">
         <h2>More of DashyNMS.</h2>
-        <p class="lede">Desktop, Mobile and MCP share the same LibreNMS, Unimus and Graylog engine, so health and alert counts match across all three.</p>
+        <p class="lede">Desktop, Mobile and MCP share the same LibreNMS, Unimus and Graylog engine, so they calculate health, alerts and neighbours the same way.</p>
         <div class="sibling-cards">
           <div class="feature" id="desktop">
             <h3>DashyNMS Desktop</h3>
-            <p><strong>Windows app for LibreNMS.</strong> Watches from the system tray, with alert rules, maps and a customisable dashboard.</p>
+            <p><strong>Windows, macOS and Linux app for LibreNMS.</strong> Watches from the tray or menu bar, with Intelligence, Network Search, alert rules, maps and a customisable dashboard.</p>
             <a class="btn btn-secondary" href="/desktop/">See DashyNMS Desktop</a>
           </div>
           <div class="feature" id="mobile">
@@ -188,10 +200,11 @@
       <div class="wrap">
         <div class="cta-band">
           <h2>Get DashyNMS MCP</h2>
-          <p class="release-status"><span data-release-version="DashyNMS/mcp">v1.1.0</span> for Docker on Intel and ARM. Free to run for your organisation with Claude Desktop, Claude Code or any MCP client. <a href="/mcp/releases/">What's new</a></p>
+          <p class="release-status"><span data-release-version="DashyNMS/mcp">v2.0.0</span> for Docker (Intel and ARM) and standalone binaries (Windows, macOS and Linux, x64 and ARM64). Free to run over stdio or HTTP with Claude, Codex, VS Code, Cursor or any MCP client. <a href="/mcp/releases/">What's new</a></p>
           <pre class="cta-code"><code>docker pull ghcr.io/dashynms/mcp:latest</code></pre>
           <div class="store-row">
             <a class="btn btn-primary" href="/mcp/support/">Set it up</a>
+            <a class="btn btn-secondary" href="https://github.com/DashyNMS/mcp/releases/latest">Download binaries</a>
             <a class="btn btn-secondary" href="https://github.com/DashyNMS/mcp">View on GitHub</a>
           </div>
         </div>

@@ -42,34 +42,43 @@
   <main id="main-content" tabindex="-1">
     <div class="text-page">
       <h1>DashyNMS MCP privacy policy</h1>
-      <p class="updated">Last updated 18 October 2026</p>
+      <p class="updated">Last updated 29 November 2026</p>
 
       <h2>The short version</h2>
-      <p>DashyNMS MCP doesn’t collect, store or share any of your data. There’s no DashyNMS account, no analytics, no advertising and no tracking. It runs on a machine of yours, reads from your own servers, and hands its answers to the AI app you connected it to. Nothing goes to us.</p>
+      <p>DashyNMS MCP doesn't collect, store or share any of your data with DashyNMS. There's no DashyNMS account, no analytics, no advertising and no tracking. It runs on a machine of yours, reads from your own servers, and hands its answers to the AI client you connected it to. Nothing goes to us.</p>
 
       <h2>Who the server talks to</h2>
       <ul>
         <li><strong>Your LibreNMS server</strong>, at the address you give it, and its backup address if you set one. This is where almost every answer comes from.</li>
         <li><strong>Your Unimus and Graylog servers</strong>, only if you set them up.</li>
-        <li><strong>The AI app that started it</strong>, such as Claude Desktop or Claude Code. The two talk directly on the same machine, with nothing in between.</li>
+        <li><strong>Your Graylog GELF audit input</strong>, only if you configure <code>AUDIT_GELF_URL</code>.</li>
+        <li><strong>GitHub (<code>raw.githubusercontent.com</code>)</strong>, only if you turn on <code>MCP_HELP_REFRESH=true</code> so <code>dashynms_help</code> can fetch updated public user guides for each product's release. It's off by default. It asks for public pages by name, and nothing about you, your network or your question is sent, though GitHub sees the server's IP address as any website would.</li>
+        <li><strong>The MCP client you connect</strong>, either locally over stdio on the same machine or over Streamable HTTP if you share the server.</li>
       </ul>
-      <p>That’s all. It doesn’t check for updates or contact DashyNMS or anyone else. To get it, Docker downloads the container image from GitHub, the same as any other download.</p>
+      <p>Nothing else is contacted. It doesn't check for updates or phone home. When you install it, Docker or your browser downloads the image or standalone binary from GitHub, the same as any other download.</p>
 
       <h2>Where your answers go</h2>
-      <p>This is the part worth reading twice. What the server returns, such as device names, addresses, alerts, log lines and config, goes to your AI app. Your AI app then sends it to whichever AI model it uses, as it does with anything else you ask. What happens to it there is covered by that app’s and model provider’s own privacy terms, not this one.</p>
+      <p>This is the part worth reading twice. What the server returns &mdash; device names, addresses, alerts, ports, log lines, any reference files attached from <code>MCP_RESOURCES_DIR</code>, and Unimus configuration according to <code>MCP_CONFIG_TEXT</code> &mdash; goes to your AI client, which sends it to whichever model it uses. What happens to it there is covered by that client's and model provider's own privacy terms, not this one.</p>
       <p>To keep that to a minimum:</p>
       <ul>
-        <li><strong>Secrets are redacted first.</strong> SNMP communities, passwords and hashes, RADIUS, TACACS, IPsec, NTP and OSPF keys, API and licence keys, private keys and similar are removed from config backups and diffs before they leave the server.</li>
+        <li><strong>Secrets are redacted first.</strong> SNMP communities, passwords and hashes, RADIUS, TACACS, IPsec, NTP and OSPF keys, API and licence keys, private keys and similar are removed from config backups, diffs and reference files before they leave the server.</li>
         <li><strong>You can keep config text out entirely.</strong> Set <code>MCP_CONFIG_TEXT=summary</code> to only say whether a config changed, when, and by how much, or <code>off</code> to leave Unimus out altogether.</li>
+        <li><strong>Network text and reference files are marked as data.</strong> Device names, log lines and attached files are labelled as data so the assistant is told not to take instructions from them.</li>
         <li><strong>Answers are kept small.</strong> Each one is capped (16&nbsp;KB by default) and says when something was left out.</li>
       </ul>
 
+      <h2>User guides</h2>
+      <p><code>dashynms_help</code> searches copies of the Desktop, Mobile and MCP user guides bundled with the server. The search runs locally on the server, and your question isn't sent anywhere to run it. Like any other tool call, it appears in the audit trail.</p>
+
       <h2>What the server keeps</h2>
-      <p>Nothing on disk. It holds a short-lived copy of things like your device list in memory to answer questions quickly, and forgets it all when it stops. With Docker’s <code>--rm</code>, as in the set-up instructions, even the container is removed when your AI app closes it.</p>
-      <p>Its log goes to your AI app, which may keep it. The log notes which LibreNMS server and version it connected to, and the name of any tool that failed. It never includes your tokens or passwords.</p>
+      <ul>
+        <li><strong>Last-known-good cache:</strong> up to 500 recent answers are kept in memory so the server can return stale answers if LibreNMS goes down. On disk they're kept only if you set <code>MCP_LAST_KNOWN_GOOD_DIR</code>, encrypted with a key derived from your LibreNMS token and settings. Config, log, graph, partial and redacted answers are never kept.</li>
+        <li><strong>Audit trail:</strong> every tool call writes one redacted JSON line to stderr (and optionally to Graylog over GELF) recording the tool name, arguments with secrets stripped, status and duration. Tool answers are never recorded, though arguments can still name your devices.</li>
+        <li><strong>Your assistant</strong> keeps its own conversation history.</li>
+      </ul>
 
       <h2>Your tokens and passwords</h2>
-      <p>Your LibreNMS and Unimus tokens and your Graylog password are read from your settings when the server starts. They’re never logged, never included in an answer, and only ever sent to the server they belong to. If one of your servers is on plain http, it warns you at startup, because the token or password would cross your network unencrypted.</p>
+      <p>Your LibreNMS, Unimus and HTTP bearer tokens and your Graylog password are read from your environment when the server starts. They're never logged, never included in an answer, and only ever sent to the server they belong to. Use <code>https://</code> wherever you can: if a server is on plain http, DashyNMS MCP warns at startup because the token or password would cross your network unencrypted.</p>
 
       <h2>Children</h2>
       <p>The server isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>

@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DashyNMS Desktop: Your LibreNMS on Windows</title>
-  <meta name="description" content="DashyNMS Desktop is a Windows app for LibreNMS. Watch alerts from the notification area and inspect devices, maps and logs in one app.">
+  <title>DashyNMS Desktop: Your LibreNMS on Windows, macOS and Linux</title>
+  <meta name="description" content="DashyNMS Desktop is a Windows, macOS and Linux app for LibreNMS. Watch alerts from the tray or menu bar, inspect devices, maps and logs, and ask Intelligence about your network.">
   <link rel="canonical" href="https://dashynms.pckp.net/desktop/">
 
-  <meta property="og:title" content="DashyNMS Desktop: Your LibreNMS on Windows">
-  <meta property="og:description" content="DashyNMS Desktop is a Windows app for LibreNMS. Watch alerts from the notification area and inspect devices, maps and logs in one app.">
+  <meta property="og:title" content="DashyNMS Desktop: Your LibreNMS on Windows, macOS and Linux">
+  <meta property="og:description" content="DashyNMS Desktop is a Windows, macOS and Linux app for LibreNMS. Watch alerts from the tray or menu bar, inspect devices, maps and logs, and ask Intelligence about your network.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dashynms.pckp.net/desktop/">
   <meta property="og:image" content="https://dashynms.pckp.net/assets/img/favicon.svg">
@@ -43,12 +43,12 @@
       <div class="split-hero-grid wide-visual">
         <div>
           <h1>Your LibreNMS, on your desktop.</h1>
-          <p class="lead">Monitors your network from the Windows notification area, alerts you when something breaks, and opens your devices, maps and logs in one app.</p>
+          <p class="lead">Monitors your network on Windows, macOS and Linux, alerts you when something breaks, and brings devices, maps, logs and Intelligence into one app.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/DashyNMS/desktop/releases/latest">Download for Windows</a>
+            <a class="btn btn-primary" href="https://github.com/DashyNMS/desktop/releases/latest">Download</a>
             <a class="btn btn-secondary" href="#how">See how it works</a>
           </div>
-          <p class="reassurance">Windows 10 and 11 &middot; No admin rights needed &middot; No account &middot; No tracking</p>
+          <p class="reassurance">Windows, macOS and Linux &middot; No account &middot; No tracking</p>
         </div>
 
         <div class="split-hero-visual">
@@ -56,7 +56,7 @@
             <circle cx="320" cy="320" r="280" fill="none" stroke="#3b82f6" stroke-width="2"/>
           </svg>
           <div class="mockup-frame">
-            <img src="/assets/img/desktop/dashboard.png" width="1920" height="1080" loading="eager"
+            <img src="/assets/img/desktop/dashboard.png?v=2" width="1920" height="1080" loading="eager"
                  alt="The DashyNMS dashboard: live alerts, alert and device counts, pinned sensors, a traffic graph, pinned and recently viewed devices, top interfaces and the event log">
           </div>
         </div>
@@ -70,15 +70,15 @@
         <div class="steps">
           <div class="step">
             <h3>Install</h3>
-            <p>Download the installer and run it. It installs for your Windows account only, so you do not need admin rights.</p>
+            <p>Download the Windows installer (no admin rights needed), signed macOS disk image (Apple silicon or Intel), or Linux AppImage (x64 or ARM64).</p>
           </div>
           <div class="step">
             <h3>Sign in</h3>
             <p>Enter your LibreNMS address and choose Sign in with LibreNMS. Log in on your server's usual page and DashyNMS creates its own API token, or paste a token instead.</p>
           </div>
           <div class="step">
-            <h3>Keep watching in the tray</h3>
-            <p>Close the window and DashyNMS keeps polling from the notification area, notifying you when alert state changes.</p>
+            <h3>Keep watching</h3>
+            <p>On Windows and macOS, closing the window keeps DashyNMS polling from the notification area or menu bar, notifying you when alert state changes.</p>
           </div>
         </div>
         <p class="lede" style="margin:40px auto 0; font-size:0.95rem;">No server to hand? Choose <strong>Try the demo</strong> on sign-in to explore an example network.</p>
@@ -90,17 +90,17 @@
         <div class="zig-media">
           <div class="mockup-frame">
             <img src="/assets/img/desktop/notifications.svg" width="980" height="620" loading="lazy"
-                 alt="A Windows notification for a critical DashyNMS alert, and the tray icon showing how many alerts are open">
+                 alt="A desktop notification for a critical DashyNMS alert, and the tray icon showing how many alerts are open">
           </div>
         </div>
         <div class="zig-copy">
           <h2>Notifications and the tray</h2>
           <p>Close the LibreNMS browser tab. DashyNMS polls for you and notifies you when something changes.</p>
           <ul>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get a <strong>Windows notification</strong> when an alert fires or clears, with Acknowledge right on the toast.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Get a <strong>native desktop notification</strong> when an alert fires or clears, with Acknowledge right on the notification where your system supports it.</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pick <strong>which alerts notify you</strong>. Mute a noisy rule globally or on one device, or allow only the rules you name.</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Set each severity to fade, stay until dismissed or keep sounding, and schedule quiet hours when you are off duty.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The <strong>tray icon</strong> turns amber or red with the open-alert count. Click it to read the latest alerts without opening the main window.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>The <strong>tray or menu bar icon</strong> turns amber or red with the open-alert count. Click it to read the latest alerts without opening the main window.</span></li>
           </ul>
         </div>
       </div>
@@ -110,7 +110,7 @@
       <div class="zig reverse">
         <div class="zig-media">
           <div class="mockup-frame">
-            <img src="/assets/img/desktop/alerts.png" width="1920" height="1080" loading="lazy"
+            <img src="/assets/img/desktop/alerts.png?v=2" width="1920" height="1080" loading="lazy"
                  alt="Alerts: every open alert with its severity, device, rule, state and age">
           </div>
         </div>
@@ -118,10 +118,10 @@
           <h2>Know what is wrong, and why</h2>
           <p>Every open alert in one list, with the rule and values that tripped it.</p>
           <ul>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open an alert to see <strong>why it fired</strong> and how many times it fired on that device in the last 30 days.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open an alert to see <strong>why it fired</strong> and how many times it fired on that device in the last 30 days. On LibreNMS 26.10+, grouped alerts combine faults per device and rule.</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Acknowledge it with a note</strong> so your team sees you are handling it.</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Filter by severity, device group, rule or device, search, and <strong>export the list</strong> to a spreadsheet.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Admins get a full <strong>alert rule and template editor</strong> showing the devices, groups and locations each rule covers.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Admins get a full <strong>alert rule and template editor</strong> with LibreNMS 26.10 and 26.11 support, showing the devices, groups and locations each rule covers.</span></li>
           </ul>
         </div>
       </div>
@@ -131,7 +131,7 @@
       <div class="zig">
         <div class="zig-media">
           <div class="mockup-frame">
-            <img src="/assets/img/desktop/devices.png" width="1920" height="1080" loading="lazy"
+            <img src="/assets/img/desktop/devices.png?v=2" width="1920" height="1080" loading="lazy"
                  alt="Devices: the whole network in one list, with pinned devices at the top">
           </div>
         </div>
@@ -152,7 +152,7 @@
       <div class="zig reverse">
         <div class="zig-media">
           <div class="mockup-frame">
-            <img src="/assets/img/desktop/device-overview.png" width="1920" height="1080" loading="lazy"
+            <img src="/assets/img/desktop/device-overview.png?v=2" width="1920" height="1080" loading="lazy"
                  alt="A device's overview: availability, uptime, ping graph, resources, sensors, neighbours and busiest ports">
           </div>
         </div>
@@ -160,10 +160,10 @@
           <h2>Every device detail on one screen</h2>
           <p>Open any device to check its status, uptime, graphs and neighbour links.</p>
           <ul>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Status, uptime and response times</strong> with history graphs.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ports, sensors and neighbours</strong> with back and forward navigation as you follow links.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>CPU, memory and disk</strong>, VLANs, MAC and ARP tables, inventory, routing, PoE, wireless and a searchable event log.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Connect directly</strong> over SSH, Telnet or the web, or put the device into maintenance before working on it.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Status, uptime and response times</strong> with device logos, history graphs and named sensor states.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ports as cards or a table</strong>, sensors and neighbours with back and forward navigation as you follow links.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>CPU, memory and disk</strong>, VLANs, MAC and ARP tables, inventory, routing, PoE, wireless, Unimus backups and a searchable event log.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Connect directly</strong> over SSH, Telnet or the web, put the device into maintenance, or right-click to ask Intelligence.</span></li>
           </ul>
         </div>
       </div>
@@ -173,7 +173,7 @@
       <div class="zig">
         <div class="zig-media">
           <div class="mockup-frame">
-            <img src="/assets/img/desktop/network-map.png" width="1920" height="1080" loading="lazy"
+            <img src="/assets/img/desktop/network-map.png?v=2" width="1920" height="1080" loading="lazy"
                  alt="The network map, drawn from each device's neighbours">
           </div>
         </div>
@@ -183,85 +183,105 @@
           <ul>
             <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A <strong>network map</strong> built from neighbour links, plus a <strong>geographical map</strong> of your sites.</span></li>
             <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Custom maps</strong> you can arrange to match your network layout.</span></li>
-            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Health</strong> gathers temperature, fan, optical power and signal readings across your network into one view.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Health</strong> gathers temperature, fan, optical power and signal readings across your network into one view, with independent sensor state definitions.</span></li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="more" class="section-alt">
+    <section id="network-search" class="zig-section section-alt">
+      <div class="zig reverse">
+        <div class="zig-media">
+          <div class="mockup-frame">
+            <img src="/assets/img/desktop/network-search.png?v=2" width="1920" height="1080" loading="lazy"
+                 alt="Network Search tracing an IP address to its switch port, router ARP entries and subnet">
+          </div>
+        </div>
+        <div class="zig-copy">
+          <h2>Trace any address in one box</h2>
+          <p>Press Ctrl+Shift+F (or Cmd+Shift+F on macOS) to search across your network.</p>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look up an <strong>IP address, subnet, MAC address or name</strong> from one search box.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>See the <strong>switch and port</strong> it plugs into, the routers that know it, its subnet and any address conflicts.</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clearly flags <strong>which sources could not be read</strong> rather than guessing.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="more">
       <div class="wrap">
-        <h2>Dashboard, logs and integrations</h2>
-        <p class="lede">Custom layouts, network logs, Graylog and Unimus integrations, and system requirements.</p>
+        <h2>Intelligence, logs and integrations</h2>
+        <p class="lede">Ask about your network in plain English, search logs with Graylog, inspect Unimus backups and read the built-in user guide.</p>
         <div class="features">
           <div class="feature">
+            <h3>Intelligence</h3>
+            <p>Ask about your network using your own ChatGPT plan or a local AI agent: Codex, Claude Code, GitHub Copilot or Gemini. It only reads, shows what it checked, renders inline graphs, supports Spotlight and temporary chats, and exports to Markdown or PDF.</p>
+          </div>
+          <div class="feature">
             <h3>Customisable dashboard</h3>
-            <p>Add widgets for alerts, devices, sensors, graphs, busiest ports and event logs, then drag and resize them, or start from the default layout.</p>
+            <p>Add widgets for alerts, devices, sensors, graphs, busiest ports, Event log and Graylog cards. Spotlight a log card on specific devices, a group or a location, and drag and resize widgets to suit.</p>
           </div>
           <div class="feature">
-            <h3>Logs</h3>
-            <p>Search LibreNMS event and alert logs across your network, filter by device or time, and double-click an entry to open its device.</p>
+            <h3>Logs and CSV export</h3>
+            <p>Search LibreNMS event and alert logs alongside Graylog across your network with auto-refresh, go back up to 1,000 entries, open any entry's device, and copy or save CSV.</p>
           </div>
           <div class="feature">
-            <h3>Graylog and Unimus</h3>
-            <p>Connect Graylog to view its messages alongside LibreNMS logs. Connect Unimus to read config backups, compare versions or trigger a new backup.</p>
+            <h3>Graylog, Unimus and QR sign-in</h3>
+            <p>Connect Graylog for messages and Unimus for config backups and diffs. Show a sign-in QR code in Settings &rarr; Server to connect DashyNMS Mobile, or configure a backup LibreNMS address for automatic failover.</p>
           </div>
           <div class="feature">
-            <h3>Backup server address</h3>
-            <p>Configure a second LibreNMS address. If the primary stops responding, DashyNMS fails over and shows an amber indicator until you switch back.</p>
-          </div>
-          <div class="feature">
-            <h3>Themes and updates</h3>
-            <p>Dark, light or Windows system theme with your choice of accent colour. Updates download in the background and install in one click.</p>
+            <h3>In-app Help, themes and updates</h3>
+            <p>Press F1 for the offline user guide for the page you are on. Pick dark or light mode with your accent colour, and choose Stable, Nightly or Edge update channels.</p>
           </div>
           <div class="feature" id="requirements">
             <h3>Requirements</h3>
-            <p>Windows 10 version 1809 or later, or Windows 11, and a reachable LibreNMS server with its API enabled. Sign in with LibreNMS needs LibreNMS 26.4 or later over HTTPS; otherwise paste an API token.</p>
+            <p>Windows 10 (version 1809 or later) or 11, macOS 13 Ventura or later (Apple silicon or Intel), or Linux with a desktop (x64 or ARM64 AppImage), plus a reachable LibreNMS server with its API enabled. Sign in with LibreNMS needs LibreNMS 26.4+ over HTTPS; otherwise paste an API token.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="whats-new">
+    <section id="whats-new" class="section-alt">
       <div class="wrap" style="max-width: var(--max-width-wide);">
         <div data-releases="DashyNMS/desktop" data-view="teaser" data-page="/desktop/releases/"></div>
       </div>
     </section>
 
-    <section id="privacy" class="section-alt">
+    <section id="privacy">
       <div class="wrap">
         <div class="privacy-panel">
           <div class="privacy-intro">
             <h2>Your data stays yours</h2>
-            <p>DashyNMS talks to your own servers and to GitHub for updates. There is no DashyNMS account, no analytics and no cloud in the middle.</p>
+            <p>DashyNMS talks to your own servers, and to GitHub for updates, sensor definitions and help pages. There is no DashyNMS account, no tracking, and error or usage sharing stays off unless you turn it on.</p>
             <p><a href="/desktop/privacy/">Read the privacy policy</a></p>
           </div>
           <div class="privacy-grid">
             <div>
               <h3>Token encrypted per user</h3>
-              <p>Windows encrypts your token for your account on this PC only, or you can choose not to save it.</p>
+              <p>Windows encrypts your token for your account, macOS uses your login Keychain and Linux uses your keyring (libsecret). Or choose not to save it.</p>
             </div>
             <div>
-              <h3>Everything in one folder</h3>
-              <p>Settings and saved tokens live in <code>%APPDATA%\DashyNMS</code>. Delete the folder to remove them.</p>
+              <h3>Everything stays local</h3>
+              <p>Settings, dashboards, encrypted tokens and saved Intelligence chats live in your user folder (<code>%APPDATA%\DashyNMS</code>, <code>~/Library/Application Support/DashyNMS</code> or <code>~/.config/DashyNMS</code>).</p>
             </div>
             <div>
               <h3>Direct server connections</h3>
-              <p>Connects to your LibreNMS server, plus Graylog and Unimus if configured. Also fetches updates from GitHub and map tiles from OpenStreetMap.</p>
+              <p>Connects to your LibreNMS server, plus Graylog and Unimus if configured. Intelligence uses your chosen ChatGPT plan or local AI agent only when you ask.</p>
             </div>
             <div>
-              <h3>No admin rights needed</h3>
-              <p>Installs for your Windows account only and keeps all files there.</p>
+              <h3>Opt-in diagnostics</h3>
+              <p>Error reports and usage metrics start off and never include server addresses, device names, credentials or Intelligence chats.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="more-dashynms">
+    <section id="more-dashynms" class="section-alt">
       <div class="wrap">
         <h2>More of DashyNMS.</h2>
-        <p class="lede">Desktop, Mobile and MCP share the same engine, so counts and alerts match across all three.</p>
+        <p class="lede">Desktop, Mobile and MCP share the same engine, so they calculate health, alerts and neighbours the same way.</p>
         <div class="sibling-cards">
           <div class="feature" id="mobile">
             <h3>DashyNMS Mobile</h3>
@@ -270,20 +290,20 @@
           </div>
           <div class="feature" id="mcp">
             <h3>DashyNMS MCP</h3>
-            <p><strong>Ask about your LibreNMS network.</strong> Let Claude or any MCP client answer questions from LibreNMS, with evidence beside every answer and no write access.</p>
+            <p><strong>Ask about your LibreNMS network.</strong> Run in Docker or as a standalone binary over stdio or HTTP so Claude or any MCP client can query LibreNMS read-only with evidence beside every answer.</p>
             <a class="btn btn-secondary" href="/mcp/">See DashyNMS MCP</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="get" class="section-alt">
+    <section id="get">
       <div class="wrap">
         <div class="cta-band">
           <h2>Get DashyNMS Desktop</h2>
-          <p class="release-status"><span data-release-version="DashyNMS/desktop">v1.0.0</span> for Windows 10 and 11. No account and no tracking. <a href="/desktop/releases/">What's new</a></p>
+          <p class="release-status"><span data-release-version="DashyNMS/desktop">v2.0.0</span> for Windows, macOS and Linux. Windows installer (no admin rights needed), signed macOS disk images (Apple silicon and Intel <code>.dmg</code>) and Linux AppImages (<code>x64</code> and <code>arm64</code>). <a href="/desktop/releases/">What's new</a></p>
           <div class="store-row">
-            <a class="btn btn-primary" href="https://github.com/DashyNMS/desktop/releases/latest">Download for Windows</a>
+            <a class="btn btn-primary" href="https://github.com/DashyNMS/desktop/releases/latest">Download</a>
             <a class="btn btn-secondary" href="/desktop/support/">Get help</a>
           </div>
         </div>

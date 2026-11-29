@@ -44,43 +44,51 @@
       <p class="intro">Stuck, or found a bug? Here’s how to get help.</p>
 
       <div class="support-cards">
-        <a href="https://github.com/DashyNMS/desktop/releases/latest"><strong>Download the latest version</strong><span>Installer and changelog on GitHub Releases</span></a>
+        <a href="https://github.com/DashyNMS/desktop/releases/latest"><strong>Download the latest version</strong><span>Windows installer, macOS disk images and Linux AppImages on GitHub Releases</span></a>
+        <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/README.md"><strong>Read the user guide</strong><span>Installation, features, platform differences and troubleshooting (also built in under F1)</span></a>
         <a href="https://github.com/DashyNMS/desktop/issues"><strong>Report a bug or idea</strong><span>GitHub issues, where planned work is tracked too</span></a>
       </div>
 
       <h2>Getting started</h2>
-      <p><strong>What you need:</strong> Windows 10 (version 1809 or later) or Windows 11, and a LibreNMS server you can reach from your computer, with its API turned on.</p>
-      <p><strong>Signing in:</strong> open DashyNMS, enter the server address (for example <code>https://librenms.example.net</code>) and choose <strong>Sign in with LibreNMS</strong>. You log in on your server’s usual page, however it signs people in, and DashyNMS creates its own API token. This needs LibreNMS 26.4 or later and an https address. No server to hand? Choose <strong>Try the demo</strong> on the sign-in window to look around an example network.</p>
-      <p><strong>Using a token instead:</strong> in LibreNMS, open the settings menu, then <strong>API &rarr; API Tokens</strong>, and create one. Then choose <strong>Use an API token instead</strong> and paste it. If you don’t have access, ask your LibreNMS administrator.</p>
+      <p><strong>What you need:</strong> Windows 10 (version 1809 or later) or Windows 11, macOS 13 Ventura or later (Apple silicon or Intel), or Linux with a desktop (x64 or ARM64 AppImage), plus a LibreNMS server you can reach from your computer with its API turned on.</p>
+      <p><strong>Installing:</strong></p>
+      <ul>
+        <li><strong>Windows:</strong> download <code>DashyNMS-Setup-&lt;version&gt;.exe</code> and run it. It installs for your Windows account only, with no admin rights needed.</li>
+        <li><strong>macOS:</strong> download the signed and notarised disk image for Apple silicon (<code>osx-arm64.dmg</code>) or Intel (<code>osx-x64.dmg</code>), open it and drag <strong>DashyNMS</strong> into Applications.</li>
+        <li><strong>Linux:</strong> download the AppImage for Intel/AMD (<code>linux-x64.AppImage</code>) or ARM (<code>linux-arm64.AppImage</code>), mark it executable (<code>chmod +x</code>) and run it. Saving your API token needs a keyring and <code>libsecret-tools</code>; browser sign-in uses WebKitGTK 4.1.</li>
+      </ul>
+      <p><strong>Signing in:</strong> open DashyNMS, enter the server address (for example <code>https://librenms.example.net</code>) and choose <strong>Sign in with LibreNMS</strong>. You log in on your server's usual page, however it signs people in, and DashyNMS creates its own API token. This needs LibreNMS 26.4 or later and an https address. No server to hand? Choose <strong>Try the demo</strong> on the sign-in window to look around an example network.</p>
+      <p><strong>Using a token instead:</strong> in LibreNMS, open the settings menu, then <strong>API &rarr; API Tokens</strong>, and create one. Then choose <strong>Use an API token instead</strong> and paste it. If you don't have access, ask your LibreNMS administrator.</p>
+      <p><strong>Signing in DashyNMS Mobile:</strong> open <strong>Settings &rarr; Server</strong> and choose <strong>Show</strong> under <strong>Sign in DashyNMS Mobile</strong>, then scan the QR code from your phone and confirm.</p>
 
       <h2>Common questions</h2>
       <div class="faq">
         <details>
-          <summary>“It says it can’t reach my server.”</summary>
-          <p>Check you can open the server’s address in a browser on the same computer. If it’s only reachable on your office network, connect to the VPN first.</p>
+          <summary>"It says it can't reach my server."</summary>
+          <p>Check you can open the server's address in a browser on the same computer. If it's only reachable on your office network, connect to the VPN first.</p>
         </details>
         <details>
-          <summary>“My server uses a self-signed certificate.”</summary>
-          <p>Turn on “Allow untrusted certificate” when signing in. DashyNMS asks before trusting a certificate the normal checks reject, then accepts only that one. Only do this for a server you run yourself.</p>
+          <summary>"My server uses a self-signed certificate."</summary>
+          <p>Turn on "Allow untrusted certificate" when signing in. DashyNMS asks before trusting a certificate the normal checks reject, then accepts only that one. Only do this for a server you run yourself.</p>
         </details>
         <details>
-          <summary>“I closed the window but it’s still running.”</summary>
-          <p>That’s on purpose: closing the window sends DashyNMS to the notification area so it can keep watching for alerts. Right-click the tray icon and choose <strong>Exit</strong> to quit.</p>
+          <summary>"I closed the window but it's still running."</summary>
+          <p>On Windows and macOS that's on purpose: closing the window sends DashyNMS to the notification area or menu bar so it can keep watching for alerts. Right-click the tray icon and choose <strong>Exit</strong> (or <strong>Quit DashyNMS</strong> from the menu bar) to quit. On Linux, closing the window quits the app.</p>
         </details>
         <details>
-          <summary>“I’m not getting notifications.”</summary>
-          <p>Check notifications are allowed for DashyNMS in Windows Settings, and that Focus or Do Not Disturb isn’t on. In DashyNMS’s own Settings &rarr; Notifications, check quiet hours, and that <strong>Which alerts</strong> isn’t leaving out the rule you expected to hear about.</p>
+          <summary>"I'm not getting notifications."</summary>
+          <p>Check notifications are allowed for DashyNMS in your system settings (Windows Settings, macOS System Settings &rarr; Notifications, or <code>libnotify</code> on Linux), and that Focus or Do Not Disturb isn't on. In DashyNMS's own Settings &rarr; Notifications, check quiet hours, and that <strong>Which alerts</strong> isn't leaving out the rule you expected to hear about.</p>
         </details>
         <details>
-          <summary>“Can I have it start when Windows starts?”</summary>
-          <p>Yes. Turn on <strong>Start with Windows</strong> in Settings.</p>
+          <summary>"Can I have it start when I sign in?"</summary>
+          <p>Yes. Turn on <strong>Start DashyNMS when I sign in</strong> in <strong>Settings &rarr; Window and start-up</strong>. This works on Windows, macOS and Linux (outside Flatpak sandboxes).</p>
         </details>
         <details>
-          <summary>“How do I remove it completely?”</summary>
-          <p>Uninstall it from Windows Settings &rarr; Apps, and say yes when it asks whether to remove your settings, dashboards, maps and saved sign-in too.</p>
+          <summary>"How do I remove it completely?"</summary>
+          <p>On Windows, uninstall it from Settings &rarr; Apps and say yes when it asks whether to remove your settings, dashboards, maps and saved sign-in too. On macOS, drag DashyNMS from Applications to the Bin; on Linux, delete the AppImage. See <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">where DashyNMS keeps your data</a> to remove saved folders on macOS and Linux.</p>
         </details>
         <details>
-          <summary>“Do I need DashyNMS Mobile too?”</summary>
+          <summary>"Do I need DashyNMS Mobile too?"</summary>
           <p>No. Desktop works on its own with any LibreNMS server. <a href="/mobile/">DashyNMS Mobile</a> is there if you want alerts on your phone as well.</p>
         </details>
       </div>

@@ -151,7 +151,7 @@ summary:focus-visible {
   position: absolute;
   top: 8px;
   left: 24px;
-  z-index: 10;
+  z-index: 30;
   padding: 12px 20px;
   background: var(--bg-elevated);
   border: 1px solid var(--accent-text);
@@ -1365,7 +1365,7 @@ section p.lede {
 
 .support-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
   margin: 0 0 40px;
 }
@@ -1374,14 +1374,16 @@ section p.lede {
   display: block;
   padding: 18px 20px;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--bg-elevated);
   color: var(--text);
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .support-cards a:hover {
   text-decoration: none;
   border-color: var(--accent);
+  background: var(--bg-elevated-2);
 }
 
 .support-cards strong {
