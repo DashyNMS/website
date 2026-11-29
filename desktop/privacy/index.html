@@ -51,11 +51,11 @@
       <h2>Who the app talks to</h2>
       <ul>
         <li><strong>Your LibreNMS server</strong>, the one you sign in to. Everything you see comes from there. Your API token is only ever sent to that server: if it redirects DashyNMS somewhere else, the token isn't sent along.</li>
-        <li><strong>Your Graylog and Unimus servers</strong>, only if you set them up in Settings &rarr; Integrations.</li>
+        <li><strong>Your Graylog and Unimus servers</strong>, only if you set them up in Settings &rarr; Graylog or Settings &rarr; Unimus.</li>
         <li><strong>GitHub</strong>, to check for and download new versions of DashyNMS, at start-up and every 6 hours.</li>
         <li><strong>GitHub, for sensor definitions</strong>, which give state readings names and colours. They're on by default and are checked at most once a day, from the <a href="https://github.com/DashyNMS/sensor-definitions">official repository</a> or another public one you choose. You can turn them off in Settings &rarr; Sensor definitions.</li>
         <li><strong>GitHub, for help pages</strong>, when you open Help. The user guide comes with the app. Opening Help also looks on <code>raw.githubusercontent.com</code> for public guide pages and images for the same version, keeps a copy, and doesn't look again for 30 days once it has one. It asks for files by name with a general client name. Nothing about you or your network is in the request, though GitHub sees your IP address as any website would. Searching help stays on your computer.</li>
-        <li><strong>OpenStreetMap's tile servers</strong>, for the backgrounds of the geographical map, unless your LibreNMS server or Settings names a different tile server. As with any map website, the tile server sees which parts of the map are loaded.</li>
+        <li><strong>OpenStreetMap's tile servers</strong>, for the backgrounds of the geographical map and any custom map with a geographical background, unless you enter a different tile server in Settings &rarr; Maps. As with any map website, the tile server sees which parts of the map are loaded.</li>
         <li><strong>OpenAI, Anthropic, GitHub or Google</strong>, only if you use Intelligence with ChatGPT or a local AI agent (see below).</li>
         <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
       </ul>
@@ -68,7 +68,7 @@
 
       <h2>Intelligence</h2>
       <p>Intelligence answers questions about your network using either your own ChatGPT account or a local AI agent running on your computer: Codex (OpenAI, or the provider set in Codex's own configuration), Claude Code (Anthropic), GitHub Copilot (GitHub, which passes requests to the model maker you choose) or Gemini through Antigravity CLI (Google).</p>
-      <p>Your questions, and what DashyNMS looks up to answer them (such as device names, addresses, alerts, ports and log lines), are sent to that provider under your account with it. Passwords, tokens and SNMP communities are never sent. Configuration backups are summarised unless you choose otherwise in Settings &rarr; Intelligence. If you give Dashy a custom personality, its description is sent with each question to the provider answering it. If web search is on, search terms may be sent to search providers (Copilot answers without web search, and with web search off DashyNMS stops Gemini as soon as it starts searching). Intelligence tells you what is sent before your first question, and again if it changes. Moving a chat to another provider sends its earlier questions and answers to that provider, and DashyNMS asks first.</p>
+      <p>Your questions, and what DashyNMS looks up to answer them (such as device names, addresses, alerts, ports and log lines), are sent to that provider under your account with it. Passwords, tokens and SNMP communities are never sent. Configuration backups are summarised unless you choose otherwise in Settings &rarr; Intelligence. If you give Dashy a custom personality, its description is sent with each question to the provider answering it (or with a chat’s first question for Copilot and Gemini). If web search is on, search terms may be sent to search providers (Copilot answers without web search, and with web search off DashyNMS stops Gemini as soon as it starts searching). Intelligence tells you what is sent before your first question, and again if it changes. Moving a chat to another provider sends its earlier questions and answers to that provider, and DashyNMS asks first.</p>
       <p>You sign in to ChatGPT in your browser, and local agents use their own sign-in, so DashyNMS never sees or stores your AI account credentials. Local agents run with only DashyNMS's read-only network tools, and your LibreNMS, Graylog and Unimus credentials stay in DashyNMS. <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a> cover what each provider does with your requests.</p>
       <p>Saved chats stay on your computer, encrypted. Local agents also keep their own record of each saved chat in their own folders on your computer, and deleting a chat in DashyNMS doesn't remove that copy. Exporting a chat saves a file where you choose and sends nothing anywhere.</p>
 
@@ -85,20 +85,20 @@
       <p>While you’re offline, reports wait on your computer for up to seven days. Crashes in the operating system or other native code below the app aren’t covered, and no memory contents or crash dumps are ever collected.</p>
 
       <h2>What the app keeps on your computer</h2>
-      <p>Everything stays on your computer, in your user account: your server address and settings, dashboards and map layouts, any certificate you’ve chosen to trust, saved Intelligence chats, downloaded updates, reports waiting to be sent, and log files kept for 14 days. Map tiles are cached for a week.</p>
+      <p>Everything stays on your computer, in your user account: your server address and settings, dashboards and map layouts, any certificate you’ve chosen to trust, saved Intelligence chats, downloaded updates, reports waiting to be sent, cached help pages and device logos (kept for 30 days), and log files kept for 14 days. Map tiles are cached for a week.</p>
       <ul>
         <li>on Windows, in <code>%APPDATA%\DashyNMS</code>, with map tiles in <code>%LOCALAPPDATA%\DashyNMS</code></li>
         <li>on macOS, in <code>~/Library/Application Support/DashyNMS/avalonia</code>, with map tiles in <code>~/Library/Application Support/DashyNMS/tiles</code></li>
         <li>on Linux, in <code>~/.config/DashyNMS/avalonia</code>, with map tiles in <code>~/.local/share/DashyNMS/tiles</code></li>
       </ul>
       <p>Your LibreNMS API token, Graylog password, Unimus token and Intelligence chats are encrypted so only you can read them: by Windows for your Windows account, or with a key in your macOS Keychain or Linux keyring. You can turn off saving the LibreNMS token entirely.</p>
-      <p>Your logs are never sent anywhere, and they're never attached to error reports. Signing out removes everything apart from the logs and downloaded updates. On Windows, uninstalling asks whether to remove the rest too. The <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">user guide</a> explains how to remove it on macOS and Linux.</p>
+      <p>Your logs are never sent anywhere, and they're never attached to error reports. Signing out removes everything apart from the logs, downloaded updates and your choice of sensor definitions source. On Windows, uninstalling asks whether to remove the rest too. The <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">user guide</a> explains how to remove it on macOS and Linux.</p>
 
       <h2>Notifications</h2>
       <p>Alert notifications are created on your computer from the app’s own alert checks. They don’t pass through any push service or third-party server.</p>
 
       <h2>Reporting a bug</h2>
-      <p><strong>Report a bug</strong> in Settings &rarr; Diagnostics opens a new GitHub issue in your browser with the DashyNMS, operating system and LibreNMS version details filled in. Nothing is sent until you submit it, and you can change anything first. The app only shows you where your logs are; it never uploads them.</p>
+      <p><strong>Report a bug</strong> in Settings &rarr; Diagnostics opens a pre-filled GitHub issue address in your browser containing your DashyNMS, operating system and LibreNMS versions. GitHub receives those version details when the page opens, and no public issue is created until you submit it, so you can change anything first. The app only shows you where your logs are; it never uploads them.</p>
 
       <h2>Children</h2>
       <p>The app isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
