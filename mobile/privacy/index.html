@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy policy · DashyNMS Mobile</title>
-  <meta name="description" content="DashyNMS Mobile’s privacy policy: no analytics, no advertising, no tracking. The app talks only to the LibreNMS server you sign in to.">
+  <meta name="description" content="DashyNMS Mobile's privacy policy: no account, no advertising, no tracking. Talks to your own LibreNMS, Graylog and Unimus servers, runs Apple Intelligence on-device, and shares error reports or usage only if you choose to.">
   <link rel="canonical" href="https://dashynms.pckp.net/mobile/privacy/">
 
   <meta property="og:title" content="Privacy policy · DashyNMS Mobile">
-  <meta property="og:description" content="DashyNMS Mobile’s privacy policy: no analytics, no advertising, no tracking. The app talks only to the LibreNMS server you sign in to.">
+  <meta property="og:description" content="DashyNMS Mobile's privacy policy: no account, no advertising, no tracking. Talks to your own LibreNMS, Graylog and Unimus servers, runs Apple Intelligence on-device, and shares error reports or usage only if you choose to.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dashynms.pckp.net/mobile/privacy/">
   <meta property="og:image" content="https://dashynms.pckp.net/assets/img/favicon.svg">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header>
     <div class="nav wrap">
@@ -26,46 +27,54 @@
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Main">
+          <a href="/desktop/">Desktop</a>
+          <a href="/mobile/">Mobile</a>
+          <a href="/mcp/">MCP</a>
           <a class="nav-minor" href="/mobile/#features">Features</a>
           <a href="/mobile/releases/">Releases</a>
           <a href="/mobile/support/">Support</a>
-          <a href="/desktop/">Desktop app</a>
         </nav>
         <a class="btn btn-primary" href="/mobile/#get">Get the app</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="text-page">
       <h1>DashyNMS Mobile privacy policy</h1>
-      <p class="updated">Last updated 30 October 2026</p>
+      <p class="updated">Last updated 29 November 2026</p>
 
       <h2>The short version</h2>
-      <p>DashyNMS Mobile talks to the LibreNMS server you sign in to, and to Graylog if you set it up. There’s no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both are off until you turn them on.</p>
+      <p>DashyNMS Mobile talks to the LibreNMS server you sign in to, and to Graylog and Unimus if you set them up. There's no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both are off until you turn them on. This policy is also linked inside the app under <strong>Settings &rarr; Privacy policy</strong>.</p>
 
       <h2>What the app keeps on your device</h2>
       <p>To work, the app keeps these on your phone or tablet only:</p>
       <ul>
         <li>your LibreNMS server address, and your API token (in the iPhone keychain or Android keystore)</li>
-        <li>if you use it, your Graylog address and sign-in details (also in the keychain or keystore)</li>
-        <li>your settings, such as pinned devices, dashboard layout, filters, notification choices and what you’ve chosen to share</li>
-        <li>a short summary of your latest alert check (alert counts, and the names of affected devices and alerts), so the widgets and app icon badge can show it</li>
-        <li>a diagnostics log of what the app did lately, which stays on your phone unless you share it yourself from Settings</li>
+        <li>if you use them, your Graylog address and sign-in details, and your Unimus address and API token (also in the keychain or keystore)</li>
+        <li>your settings, such as pinned devices, dashboard layout, filters, notification choices and what you've chosen to share</li>
+        <li>an offline cache of what the app last fetched from your server so you can view the last-known state when offline, plus a short summary of your latest alert check (alert counts, and the names of affected devices and alerts) for home- and lock-screen widgets and the app icon badge</li>
+        <li>saved Intelligence chats on supported iPhone and iPad devices, stored encrypted on the device</li>
+        <li>cached user guide pages (for up to 30 days) and a diagnostics log of what the app did lately, which stays on your device unless you share it yourself from Settings</li>
       </ul>
       <p>None of this leaves your device except to go to your own server, or as described below. Signing out and forgetting everything, or deleting the app, removes it.</p>
 
       <h2>Who the app talks to</h2>
       <ul>
-        <li><strong>Your LibreNMS server</strong>, the one you sign in to, and your Graylog server if you set it up. What happens to data on those servers is up to whoever runs them.</li>
+        <li><strong>Your LibreNMS server</strong>, the one you sign in to, and your <strong>Graylog</strong> and <strong>Unimus</strong> servers only if you set them up. What happens to data on those servers is up to whoever runs them.</li>
         <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
-        <li><strong>GitHub</strong>, if you use sensor definitions: the app downloads them from the official repository, or one you choose, at most once a day while it’s open. It sends nothing about you or your network, only the ordinary request any download makes.</li>
-        <li><strong>OpenStreetMap’s tile servers</strong>, for the map’s background. As with any map website, the tile server sees which parts of the map are loaded.</li>
+        <li><strong>GitHub, for sensor definitions</strong>, if you use them: the app downloads them from the official repository, or one you choose, at most once a day while it's open. It sends nothing about you or your network, only the ordinary request any download makes.</li>
+        <li><strong>GitHub, for help pages</strong>, when you open Help: the user guide comes bundled with the app, and opening Help also checks GitHub (<code>raw.githubusercontent.com</code>) for public guide pages for the same version and caches them for 30 days. Only filenames and a general client name are sent (GitHub sees your device's IP address as any website would); searching help stays on your device.</li>
+        <li><strong>OpenStreetMap's tile servers</strong>, for the map's background. As with any map website, the tile server sees which parts of the map are loaded.</li>
       </ul>
       <p>Nothing else is contacted.</p>
 
+      <h2>Intelligence (iPhone and iPad)</h2>
+      <p>Intelligence runs on-device using Apple Intelligence on supported devices running iOS or iPadOS 26 and later. Your questions and the network lookups the app runs to answer them stay on your device; nothing is sent to DashyNMS or a third-party AI service.</p>
+      <p>Saved chats are stored encrypted on your device. Choosing <strong>Report this answer</strong> opens an editable draft email containing the chosen reason, question and answer so you can review or remove device names and addresses before deciding whether to send it; nothing is sent automatically.</p>
+
       <h2>Error reports and usage, if you choose</h2>
-      <p>After you sign in, the app asks once whether to share <strong>error reports</strong>, and separately <strong>usage and performance</strong>. Both start off, and closing the question without choosing leaves them off. Whatever you choose, you can change it at any time in Settings › Diagnostics › Error reports and usage. Turning one off deletes anything for it that hasn’t been sent yet.</p>
+      <p>After you sign in, the app asks once whether to share <strong>error reports</strong>, and separately <strong>usage and performance</strong>. Both start off, and closing the question without choosing leaves them off. Whatever you choose, you can change it at any time in <strong>Settings &rarr; Error reports and usage</strong> (under Diagnostics). Turning one off deletes anything for it that hasn't been sent yet.</p>
       <p>What you share is sent to DashyNMS through <a href="https://sentry.io/privacy/">Sentry</a>, a service for collecting app errors and measurements:</p>
       <ul>
         <li><strong>Error reports</strong>, when something goes wrong: the app version, the phone’s operating system and its version, the processor type, the time, the kind of error, and where in the app’s own code it happened.</li>
