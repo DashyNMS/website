@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://dashynms.pckp.net/assets/img/favicon.svg" alt="" width="96" height="96">
+  <img src="https://dashynms.net/assets/img/favicon.svg" alt="" width="96" height="96">
 </p>
 
 <h1 align="center">DashyNMS website</h1>
@@ -10,26 +10,26 @@
 </p>
 
 <p align="center">
-  <a href="https://dashynms.pckp.net/">Website</a> ·
-  <a href="https://dashynms.pckp.net/desktop/">Desktop</a> ·
-  <a href="https://dashynms.pckp.net/mobile/">Mobile</a> ·
-  <a href="https://dashynms.pckp.net/mcp/">MCP</a>
+  <a href="https://dashynms.net/">Website</a> ·
+  <a href="https://dashynms.net/desktop/">Desktop</a> ·
+  <a href="https://dashynms.net/mobile/">Mobile</a> ·
+  <a href="https://dashynms.net/mcp/">MCP</a>
 </p>
 
 ---
 
-This is the source for [dashynms.pckp.net](https://dashynms.pckp.net/), the website for DashyNMS. Know the moment something on your network breaks, and deal with it from your desk or your phone, or just ask your AI assistant.
+This is the source for [dashynms.net](https://dashynms.net/), the website for DashyNMS. Know the moment something on your network breaks, and deal with it from your desk or your phone, or just ask your AI assistant.
 
 ## What's on the site
 
 **DashyNMS Desktop**
-The Windows app for LibreNMS: what it does, how to get started, its [release notes](https://dashynms.pckp.net/desktop/releases/), [help and support](https://dashynms.pckp.net/desktop/support/) and [privacy policy](https://dashynms.pckp.net/desktop/privacy/).
+The Windows app for LibreNMS: what it does, how to get started, its [release notes](https://dashynms.net/desktop/releases/), [help and support](https://dashynms.net/desktop/support/) and [privacy policy](https://dashynms.net/desktop/privacy/).
 
 **DashyNMS Mobile**
-The app for iPhone and iPad: what it does, its [release notes](https://dashynms.pckp.net/mobile/releases/), [help and support](https://dashynms.pckp.net/mobile/support/) and [privacy policy](https://dashynms.pckp.net/mobile/privacy/).
+The app for iPhone and iPad: what it does, its [release notes](https://dashynms.net/mobile/releases/), [help and support](https://dashynms.net/mobile/support/) and [privacy policy](https://dashynms.net/mobile/privacy/).
 
 **DashyNMS MCP**
-Lets Claude and other AI assistants answer questions about your LibreNMS network: what it does, how to set it up, its [release notes](https://dashynms.pckp.net/mcp/releases/), [help and support](https://dashynms.pckp.net/mcp/support/) and [privacy policy](https://dashynms.pckp.net/mcp/privacy/).
+Lets Claude and other AI assistants answer questions about your LibreNMS network: what it does, how to set it up, its [release notes](https://dashynms.net/mcp/releases/), [help and support](https://dashynms.net/mcp/support/) and [privacy policy](https://dashynms.net/mcp/privacy/).
 
 **Always up to date**
 Release notes and version numbers come straight from each app's GitHub releases, so the site shows a new version as soon as it's published.

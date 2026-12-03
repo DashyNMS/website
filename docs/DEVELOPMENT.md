@@ -52,7 +52,7 @@ python3 -m http.server 8000
 
 ## Publishing
 
-GitHub Pages publishes the root of `main` at `https://dashynms.pckp.net` after a
+GitHub Pages publishes the root of `main` at `https://dashynms.net` after a
 PR merges. Keep `CNAME` and `.nojekyll` in the root. The `github-pages` environment
 allows deployments from `main`. Site files are served directly from the branch,
 so keep credentials and local artefacts out of the repository.
