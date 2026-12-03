@@ -1,6 +1,6 @@
 # DashyNMS website
 
-Static HTML, CSS and browser JavaScript for dashynms.pckp.net. Pages publish
+Static HTML, CSS and browser JavaScript for dashynms.net. Pages publish
 from the root of `main`. Keep the app-facing URLs in the developer guide stable.
 
 ## Repository conventions
