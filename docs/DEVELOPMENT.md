@@ -29,7 +29,7 @@ The apps link to some of these pages, so don't move them:
 - `/desktop/` and `/desktop/privacy/` are linked from the desktop app's README and PRIVACY.md.
 - `/mcp/` and `/mcp/support/` are linked from the MCP server’s README.
 - `/` is the publisher link in the desktop installer.
-- `/assets/img/favicon.svg` is the logo in both apps' READMEs.
+- `/assets/img/favicon.svg` is the logo referenced by the DashyNMS repository READMEs and user guides via `raw.githubusercontent.com`.
 
 ## Release notes
 
