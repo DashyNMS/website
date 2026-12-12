@@ -5,10 +5,12 @@ Include the page URL, browser and steps to reproduce. Use synthetic examples and
 remove credentials and identifiable network details. Use [private reporting](SECURITY.md)
 for vulnerabilities and follow the [code of conduct](CODE_OF_CONDUCT.md).
 
-Set an organisation issue type, relevant category or topic labels, and a
-milestone for each new issue. Follow the shared
-[issue categorisation guidance](docs/REPOSITORY-STANDARDS.md#issue-categorisation)
-when choosing a milestone or filing through the API.
+Use the bug and feature forms, which supply an issue type and starter label.
+New issues without a milestone are assigned Unscheduled automatically; you can
+optionally propose one in the form for a maintainer to consider. Maintainers
+filing through the API set relevant category or topic labels and a milestone.
+Follow the shared
+[issue categorisation guidance](docs/REPOSITORY-STANDARDS.md#issue-categorisation).
 
 Every PR needs an earlier issue describing the bug or intended change. If you
 want to submit a website change, agree the scope and obtain the maintainer's written
