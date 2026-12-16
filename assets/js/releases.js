@@ -3,6 +3,8 @@
 // <div data-releases="DashyNMS/desktop" data-view="page">   full release notes page
 // <div data-releases="DashyNMS/desktop" data-view="teaser"> "What's new" block
 // <span data-release-version="DashyNMS/desktop">v1.0.0</span>  kept as-is if GitHub can't be reached
+// data-store="https://apps.apple.com/..." on a page: the latest release links to its store
+// listing rather than GitHub, since that's where people install it from.
 //
 // GitHub renders the Markdown. Copy only the markup this site supports into
 // the live document, including when the response came from session storage.
@@ -108,6 +110,11 @@
     return url?.origin === "https://github.com" ? url.href : null;
   }
 
+  function storeUrl(value) {
+    const url = httpsUrl(value);
+    return url?.origin === "https://apps.apple.com" ? url.href : null;
+  }
+
   function copyNoteNode(node, parent) {
     if (node.nodeType === Node.TEXT_NODE) {
       parent.append(node.textContent);
@@ -200,8 +207,9 @@
     return el("a", { class: "btn btn-primary", href }, "Download (" + mb + " MB)");
   }
 
-  function head(release, label) {
+  function head(release, label, store) {
     const href = githubUrl(release.html_url);
+    const listing = release.prerelease ? null : storeUrl(store);
     return el("div", { class: "release-head" },
       el("div", null,
         el("span", { class: "release-tag" + (release.prerelease ? " is-preview" : "") }, label),
@@ -209,7 +217,8 @@
         el("p", { class: "release-date" }, "Released " + fmtDate(release.published_at))),
       el("div", { class: "cta-row" },
         download(release),
-        href ? el("a", { class: "btn btn-secondary", href }, "View on GitHub") : null));
+        listing ? el("a", { class: "btn btn-primary", href: listing }, "Get it on the App Store")
+          : href ? el("a", { class: "btn btn-secondary", href }, "View on GitHub") : null));
   }
 
   function renderPage(root, releases) {
@@ -224,7 +233,7 @@
       return;
     }
     const panels = current.map((r) => {
-      const panel = el("article", { class: "release-card" }, head(r, r.prerelease ? kind(r) : "Latest release"), notes(r));
+      const panel = el("article", { class: "release-card" }, head(r, r.prerelease ? kind(r) : "Latest release", root.dataset.store), notes(r));
       if (r.prerelease) {
         panel.insertBefore(el("p", { class: "release-note" },
           (kind(r) === "Preview" ? "Previews" : "Nightlies") + " are early builds of the next version, for trying new features before they’re finished. They may have rough edges."),
