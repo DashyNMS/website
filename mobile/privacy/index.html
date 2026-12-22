@@ -52,15 +52,16 @@
       <article class="c">
         <div class="text-page">
           <h1>DashyNMS Mobile privacy policy</h1>
-          <p class="updated">Last updated 29 November 2026</p>
+          <p class="updated">Last updated 22 December 2026</p>
 
           <h2 id="s1">The short version</h2>
           <p>
             DashyNMS Mobile talks to the LibreNMS server you sign in to, and to Graylog and Unimus if you set them up.
             There's no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to
             DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both
-            are off until you turn them on. This policy is also linked inside the app under
-            <strong>Settings &rarr; Privacy policy</strong>.
+            are off until you turn them on. From version 2.1, you can also turn on firmware vulnerability checks, which
+            send your devices' vendor, product and firmware versions to a US government database. This policy is also
+            linked inside the app under <strong>Settings &rarr; Privacy policy</strong>.
           </p>
 
           <h2 id="s2">What the app keeps on your device</h2>
@@ -82,6 +83,10 @@
             </li>
             <li>saved Intelligence chats on supported iPhone and iPad devices, stored encrypted on the device</li>
             <li>
+              the list that matches device types to products for vulnerability checks and, if you turn checks on, their
+              results
+            </li>
+            <li>
               cached user guide pages (for up to 30 days) and a diagnostics log of what the app did lately, which stays
               on your device unless you share it yourself from Settings
             </li>
@@ -99,6 +104,23 @@
               whoever runs them.
             </li>
             <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
+            <li>
+              <strong>The National Vulnerability Database (NVD) and CISA</strong>, from version 2.1 and only if you turn
+              on firmware vulnerability checks. Your phone sends the vendor, product and firmware versions it matched for
+              your devices directly to NVD, run by NIST in the US, and downloads the public list of known exploited
+              vulnerabilities from CISA, another US government agency. Device names, IP addresses on your network,
+              locations and API tokens are never sent, but both services see your phone's IP address. Matching happens on
+              your phone. Your choice applies to one LibreNMS connection, and turning checks off deletes that connection's
+              results.
+            </li>
+            <li>
+              <strong>GitHub, for vulnerability definitions</strong>, from version 2.1: the app downloads the list that
+              matches LibreNMS device types to products from the official repository, or one you choose, at most once a
+              day, or when you choose <strong>Update now</strong>. This happens even if vulnerability checks are off. To
+              stop it, turn off <strong>Automatic updates</strong> in
+              <strong>Settings &rarr; Vulnerability definitions</strong>. It sends nothing about you or your network,
+              though GitHub sees your device's IP address as any website would.
+            </li>
             <li>
               <strong>GitHub, for sensor definitions</strong>, if you use them: the app downloads them from the official
               repository, or one you choose, at most once a day while it's open. It sends nothing about you or your
@@ -172,8 +194,8 @@
 
           <h2 id="s6">Notifications</h2>
           <p>
-            Alert notifications are created on your device from the app’s own alert checks. They don’t pass through any
-            push service or third-party server.
+            Alert notifications, and notifications about new vulnerabilities if you turn them on, are created on your
+            device from the app’s own checks. They don’t pass through any push service or third-party server.
           </p>
 
           <h2 id="s7">Children</h2>
