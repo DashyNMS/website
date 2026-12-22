@@ -23,7 +23,7 @@ This is the source for [dashynms.net](https://dashynms.net/), the website for Da
 ## What's on the site
 
 **DashyNMS Desktop**
-The Windows app for LibreNMS: what it does, how to get started, its [release notes](https://dashynms.net/desktop/releases/), [help and support](https://dashynms.net/desktop/support/) and [privacy policy](https://dashynms.net/desktop/privacy/).
+The app for Windows, macOS and Linux: what it does, how to get started, its [release notes](https://dashynms.net/desktop/releases/), [help and support](https://dashynms.net/desktop/support/) and [privacy policy](https://dashynms.net/desktop/privacy/).
 
 **DashyNMS Mobile**
 The app for iPhone and iPad, on the [App Store](https://apps.apple.com/app/dashynms/id6761732613): what it does, its [release notes](https://dashynms.net/mobile/releases/), [help and support](https://dashynms.net/mobile/support/) and [privacy policy](https://dashynms.net/mobile/privacy/).

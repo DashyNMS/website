@@ -1,151 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support · DashyNMS Desktop</title>
-  <meta name="description" content="Getting started with DashyNMS Desktop, answers to common questions, and how to report a bug or request a feature.">
-  <link rel="canonical" href="https://dashynms.net/desktop/support/">
-
-  <meta property="og:title" content="Support · DashyNMS Desktop">
-  <meta property="og:description" content="Getting started with DashyNMS Desktop, answers to common questions, and how to report a bug or request a feature.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dashynms.net/desktop/support/">
-  <meta property="og:image" content="https://dashynms.net/assets/img/favicon.svg">
-
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header>
-    <div class="nav wrap">
-      <a class="brand" href="/desktop/">
-        <img src="/assets/img/favicon.svg" alt="">
-        DashyNMS<span class="brand-suffix">Desktop</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main">
-          <a href="/desktop/">Desktop</a>
-          <a href="/mobile/">Mobile</a>
-          <a href="/mcp/">MCP</a>
-          <a class="nav-minor" href="/desktop/#features">Features</a>
-          <a href="/desktop/releases/">Releases</a>
-          <a href="/desktop/support/" aria-current="page">Support</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Support · DashyNMS Desktop</title>
+    <meta
+      name="description"
+      content="Getting started with DashyNMS Desktop, answers to common questions, and how to report a bug or request a feature."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DashyNMS" />
+    <meta property="og:url" content="https://dashynms.net/desktop/support/" />
+    <meta property="og:title" content="Support · DashyNMS Desktop" />
+    <meta
+      property="og:description"
+      content="Getting started with DashyNMS Desktop, answers to common questions, and how to report a bug or request a feature."
+    />
+    <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DashyNMS Desktop and Mobile showing the same LibreNMS alerts" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://dashynms.net/desktop/support/" />
+    <link rel="icon" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="w nav">
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <nav aria-label="Main">
+          <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
+          ><a class="btn" href="/#download">Get DashyNMS</a>
         </nav>
-        <a class="btn btn-primary" href="/desktop/#get">Download</a>
       </div>
-    </div>
-  </header>
+    </header>
+    <nav class="sub" aria-label="Desktop">
+      <div class="w">
+        <a class="pn" href="/#desktop">Desktop</a><a href="/desktop/releases/">Release notes</a
+        ><a href="/desktop/support/" aria-current="page">Support</a><a href="/desktop/privacy/">Privacy</a>
+      </div>
+    </nav>
+    <main id="main" tabindex="-1" class="w r">
+      <nav class="toc" aria-label="On this page">
+        <a href="#s1">Getting started</a><a href="#s2">Common questions</a><a href="#s3">Contact</a>
+      </nav>
+      <article class="c">
+        <div class="text-page">
+          <h1>DashyNMS Desktop support</h1>
+          <p class="intro">Stuck, or found a bug? Here’s how to get help.</p>
 
-  <main id="main-content" tabindex="-1">
-    <div class="text-page">
-      <h1>DashyNMS Desktop support</h1>
-      <p class="intro">Stuck, or found a bug? Here’s how to get help.</p>
+          <div class="support-cards">
+            <a href="https://github.com/DashyNMS/desktop/releases/latest"
+              ><strong>Download the latest version</strong
+              ><span>Windows installer, macOS disk images and Linux AppImages on GitHub Releases</span></a
+            >
+            <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/README.md"
+              ><strong>Read the user guide</strong
+              ><span>Installation, features, platform differences and troubleshooting (also built in under F1)</span></a
+            >
+            <a href="https://github.com/DashyNMS/desktop/issues"
+              ><strong>Report a bug or idea</strong><span>GitHub issues, where planned work is tracked too</span></a
+            >
+          </div>
 
-      <div class="support-cards">
-        <a href="https://github.com/DashyNMS/desktop/releases/latest"><strong>Download the latest version</strong><span>Windows installer, macOS disk images and Linux AppImages on GitHub Releases</span></a>
-        <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/README.md"><strong>Read the user guide</strong><span>Installation, features, platform differences and troubleshooting (also built in under F1)</span></a>
-        <a href="https://github.com/DashyNMS/desktop/issues"><strong>Report a bug or idea</strong><span>GitHub issues, where planned work is tracked too</span></a>
-      </div>
+          <h2 id="s1">Getting started</h2>
+          <p>
+            <strong>What you need:</strong> Windows 10 (version 1809 or later) or Windows 11, macOS 13 Ventura or later
+            (Apple silicon or Intel), or Linux with a desktop (x64 or ARM64 AppImage), plus a LibreNMS server you can
+            reach from your computer with its API turned on.
+          </p>
+          <p><strong>Installing:</strong></p>
+          <ul>
+            <li>
+              <strong>Windows:</strong> download <code>DashyNMS-Setup-&lt;version&gt;.exe</code> and run it. It installs
+              for your Windows account only, with no admin rights needed.
+            </li>
+            <li>
+              <strong>macOS:</strong> download the signed and notarised disk image for Apple silicon
+              (<code>osx-arm64.dmg</code>) or Intel (<code>osx-x64.dmg</code>), open it and drag
+              <strong>DashyNMS</strong> into Applications.
+            </li>
+            <li>
+              <strong>Linux:</strong> download the AppImage for Intel/AMD (<code>linux-x64.AppImage</code>) or ARM
+              (<code>linux-arm64.AppImage</code>), mark it executable (<code>chmod +x</code>) and run it. Saving your
+              API token needs a keyring and <code>libsecret-tools</code>; browser sign-in uses WebKitGTK 4.1.
+            </li>
+          </ul>
+          <p>
+            <strong>Signing in:</strong> open DashyNMS, enter the server address (for example
+            <code>https://librenms.example.net</code>) and choose <strong>Sign in with LibreNMS</strong>. You log in on
+            your server's usual page, however it signs people in, and DashyNMS creates its own API token. This needs
+            LibreNMS 26.4 or later and an https address. No server to hand? Choose <strong>Try the demo</strong> on the
+            sign-in window to look around an example network.
+          </p>
+          <p>
+            <strong>Using a token instead:</strong> in LibreNMS, open the settings menu, then
+            <strong>API &rarr; API Tokens</strong>, and create one. Then choose
+            <strong>Use an API token instead</strong> and paste it. If you don't have access, ask your LibreNMS
+            administrator.
+          </p>
+          <p>
+            <strong>Signing in DashyNMS Mobile:</strong> open <strong>Settings &rarr; Server</strong> and choose
+            <strong>Show</strong> under <strong>Sign in DashyNMS Mobile</strong>, then scan the QR code from your phone
+            and confirm.
+          </p>
 
-      <h2>Getting started</h2>
-      <p><strong>What you need:</strong> Windows 10 (version 1809 or later) or Windows 11, macOS 13 Ventura or later (Apple silicon or Intel), or Linux with a desktop (x64 or ARM64 AppImage), plus a LibreNMS server you can reach from your computer with its API turned on.</p>
-      <p><strong>Installing:</strong></p>
-      <ul>
-        <li><strong>Windows:</strong> download <code>DashyNMS-Setup-&lt;version&gt;.exe</code> and run it. It installs for your Windows account only, with no admin rights needed.</li>
-        <li><strong>macOS:</strong> download the signed and notarised disk image for Apple silicon (<code>osx-arm64.dmg</code>) or Intel (<code>osx-x64.dmg</code>), open it and drag <strong>DashyNMS</strong> into Applications.</li>
-        <li><strong>Linux:</strong> download the AppImage for Intel/AMD (<code>linux-x64.AppImage</code>) or ARM (<code>linux-arm64.AppImage</code>), mark it executable (<code>chmod +x</code>) and run it. Saving your API token needs a keyring and <code>libsecret-tools</code>; browser sign-in uses WebKitGTK 4.1.</li>
-      </ul>
-      <p><strong>Signing in:</strong> open DashyNMS, enter the server address (for example <code>https://librenms.example.net</code>) and choose <strong>Sign in with LibreNMS</strong>. You log in on your server's usual page, however it signs people in, and DashyNMS creates its own API token. This needs LibreNMS 26.4 or later and an https address. No server to hand? Choose <strong>Try the demo</strong> on the sign-in window to look around an example network.</p>
-      <p><strong>Using a token instead:</strong> in LibreNMS, open the settings menu, then <strong>API &rarr; API Tokens</strong>, and create one. Then choose <strong>Use an API token instead</strong> and paste it. If you don't have access, ask your LibreNMS administrator.</p>
-      <p><strong>Signing in DashyNMS Mobile:</strong> open <strong>Settings &rarr; Server</strong> and choose <strong>Show</strong> under <strong>Sign in DashyNMS Mobile</strong>, then scan the QR code from your phone and confirm.</p>
+          <h2 id="s2">Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>"It says it can't reach my server."</summary>
+              <p>
+                Check you can open the server's address in a browser on the same computer. If it's only reachable on
+                your office network, connect to the VPN first.
+              </p>
+            </details>
+            <details>
+              <summary>"My server uses a self-signed certificate."</summary>
+              <p>
+                Turn on "Allow untrusted certificate" when signing in. DashyNMS asks before trusting a certificate the
+                normal checks reject, then accepts only that one. Only do this for a server you run yourself.
+              </p>
+            </details>
+            <details>
+              <summary>"I closed the window but it's still running."</summary>
+              <p>
+                On Windows and macOS that's on purpose: closing the window sends DashyNMS to the notification area or
+                menu bar so it can keep watching for alerts. Right-click the tray icon and choose
+                <strong>Exit</strong> (or <strong>Quit DashyNMS</strong> from the menu bar) to quit. On Linux, closing
+                the window quits the app.
+              </p>
+            </details>
+            <details>
+              <summary>"I'm not getting notifications."</summary>
+              <p>
+                Check notifications are allowed for DashyNMS in your system settings (Windows Settings, macOS System
+                Settings &rarr; Notifications, or <code>libnotify</code> on Linux), and that Focus or Do Not Disturb
+                isn't on. In DashyNMS's own Settings &rarr; Notifications, check quiet hours, and that
+                <strong>Which alerts</strong> isn't leaving out the rule you expected to hear about.
+              </p>
+            </details>
+            <details>
+              <summary>"Can I have it start when I sign in?"</summary>
+              <p>
+                Yes. Turn on <strong>Start DashyNMS when I sign in</strong> in
+                <strong>Settings &rarr; Window and start-up</strong>. This works on Windows, macOS and Linux (outside
+                Flatpak sandboxes).
+              </p>
+            </details>
+            <details>
+              <summary>"How do I remove it completely?"</summary>
+              <p>
+                On Windows, uninstall it from Settings &rarr; Apps and say yes when it asks whether to remove your
+                settings, dashboards, maps and saved sign-in too. On macOS, drag DashyNMS from Applications to the Bin;
+                on Linux, delete the AppImage. See
+                <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md"
+                  >where DashyNMS keeps your data</a
+                >
+                to remove saved folders on macOS and Linux.
+              </p>
+            </details>
+            <details>
+              <summary>"Do I need DashyNMS Mobile too?"</summary>
+              <p>
+                No. Desktop works on its own with any LibreNMS server. <a href="/#mobile">DashyNMS Mobile</a> is there
+                if you want alerts on your phone as well.
+              </p>
+            </details>
+          </div>
 
-      <h2>Common questions</h2>
-      <div class="faq">
-        <details>
-          <summary>"It says it can't reach my server."</summary>
-          <p>Check you can open the server's address in a browser on the same computer. If it's only reachable on your office network, connect to the VPN first.</p>
-        </details>
-        <details>
-          <summary>"My server uses a self-signed certificate."</summary>
-          <p>Turn on "Allow untrusted certificate" when signing in. DashyNMS asks before trusting a certificate the normal checks reject, then accepts only that one. Only do this for a server you run yourself.</p>
-        </details>
-        <details>
-          <summary>"I closed the window but it's still running."</summary>
-          <p>On Windows and macOS that's on purpose: closing the window sends DashyNMS to the notification area or menu bar so it can keep watching for alerts. Right-click the tray icon and choose <strong>Exit</strong> (or <strong>Quit DashyNMS</strong> from the menu bar) to quit. On Linux, closing the window quits the app.</p>
-        </details>
-        <details>
-          <summary>"I'm not getting notifications."</summary>
-          <p>Check notifications are allowed for DashyNMS in your system settings (Windows Settings, macOS System Settings &rarr; Notifications, or <code>libnotify</code> on Linux), and that Focus or Do Not Disturb isn't on. In DashyNMS's own Settings &rarr; Notifications, check quiet hours, and that <strong>Which alerts</strong> isn't leaving out the rule you expected to hear about.</p>
-        </details>
-        <details>
-          <summary>"Can I have it start when I sign in?"</summary>
-          <p>Yes. Turn on <strong>Start DashyNMS when I sign in</strong> in <strong>Settings &rarr; Window and start-up</strong>. This works on Windows, macOS and Linux (outside Flatpak sandboxes).</p>
-        </details>
-        <details>
-          <summary>"How do I remove it completely?"</summary>
-          <p>On Windows, uninstall it from Settings &rarr; Apps and say yes when it asks whether to remove your settings, dashboards, maps and saved sign-in too. On macOS, drag DashyNMS from Applications to the Bin; on Linux, delete the AppImage. See <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">where DashyNMS keeps your data</a> to remove saved folders on macOS and Linux.</p>
-        </details>
-        <details>
-          <summary>"Do I need DashyNMS Mobile too?"</summary>
-          <p>No. Desktop works on its own with any LibreNMS server. <a href="/mobile/">DashyNMS Mobile</a> is there if you want alerts on your phone as well.</p>
-        </details>
+          <h2 id="s3">Contact</h2>
+          <p>
+            Report a bug or ask for a feature: <a href="https://github.com/DashyNMS/desktop/issues">GitHub issues</a>.
+            For a security problem, see the
+            <a href="https://github.com/DashyNMS/desktop/security/policy">security policy</a>.
+          </p>
+          <p>You can also reach us at <a href="mailto:support@dashynms.net">support@dashynms.net</a>.</p>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="w">
+        <div class="c">
+          <div>
+            <b>DashyNMS</b>
+            <p style="max-width: 34ch">
+              Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
+            </p>
+            <p style="margin-top: 14px">
+              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
+                >support@dashynms.net</a
+              >
+            </p>
+          </div>
+          <div>
+            <b>Desktop</b><a href="/#download">Download</a><a href="/desktop/releases/">Release notes</a
+            ><a href="/desktop/support/">Support</a><a href="/desktop/privacy/">Privacy policy</a
+            ><a href="https://github.com/DashyNMS/desktop">GitHub</a>
+          </div>
+          <div>
+            <b>Mobile</b><a href="https://apps.apple.com/app/dashynms/id6761732613">App Store</a
+            ><a href="/mobile/releases/">Release notes</a><a href="/mobile/support/">Support</a
+            ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
+          </div>
+          <div>
+            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
+            ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
+          </div>
+        </div>
+        <small
+          >© 2026 Thomas Pickup. All rights reserved. DashyNMS isn't affiliated with LibreNMS or Anthropic. LibreNMS
+          and Claude are trademarks of their respective owners.</small
+        >
       </div>
-
-      <h2>Contact</h2>
-      <p>Report a bug or ask for a feature: <a href="https://github.com/DashyNMS/desktop/issues">GitHub issues</a>. For a security problem, see the <a href="https://github.com/DashyNMS/desktop/security/policy">security policy</a>.</p>
-      <p>You can also reach us at <a href="mailto:support@dashynms.net">support@dashynms.net</a>.</p>
-    </div>
-  </main>
-  <footer>
-    <div class="cols">
-      <div>
-        <h4><a href="/">DashyNMS</a></h4>
-        <p>Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine. No account, no tracking.</p>
-      </div>
-      <div>
-        <h4>Desktop</h4>
-        <ul>
-          <li><a href="/desktop/">Overview</a></li>
-          <li><a href="https://github.com/DashyNMS/desktop/releases/latest">Download</a></li>
-          <li><a href="/desktop/releases/">Release notes</a></li>
-          <li><a href="/desktop/support/">Support</a></li>
-          <li><a href="/desktop/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/desktop">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Mobile</h4>
-        <ul>
-          <li><a href="/mobile/">Overview</a></li>
-          <li><a href="/mobile/#get">Get the app</a></li>
-          <li><a href="/mobile/releases/">Release notes</a></li>
-          <li><a href="/mobile/support/">Support</a></li>
-          <li><a href="/mobile/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/mobile">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>MCP</h4>
-        <ul>
-          <li><a href="/mcp/">Overview</a></li>
-          <li><a href="/mcp/#get">Get it</a></li>
-          <li><a href="/mcp/releases/">Release notes</a></li>
-          <li><a href="/mcp/support/">Support</a></li>
-          <li><a href="/mcp/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/mcp">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:support@dashynms.net">support@dashynms.net</a></li>
-          <li><a href="https://github.com/DashyNMS">DashyNMS on GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-disclaimer">© 2026 Thomas Pickup. All rights reserved. DashyNMS isn’t affiliated with LibreNMS. LibreNMS is a trademark of its respective owners.</p>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>

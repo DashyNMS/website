@@ -1,165 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy policy · DashyNMS Desktop</title>
-  <meta name="description" content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, and shares error reports or usage only if you choose to.">
-  <link rel="canonical" href="https://dashynms.net/desktop/privacy/">
-
-  <meta property="og:title" content="Privacy policy · DashyNMS Desktop">
-  <meta property="og:description" content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, and shares error reports or usage only if you choose to.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dashynms.net/desktop/privacy/">
-  <meta property="og:image" content="https://dashynms.net/assets/img/favicon.svg">
-
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header>
-    <div class="nav wrap">
-      <a class="brand" href="/desktop/">
-        <img src="/assets/img/favicon.svg" alt="">
-        DashyNMS<span class="brand-suffix">Desktop</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main">
-          <a href="/desktop/">Desktop</a>
-          <a href="/mobile/">Mobile</a>
-          <a href="/mcp/">MCP</a>
-          <a class="nav-minor" href="/desktop/#features">Features</a>
-          <a href="/desktop/releases/">Releases</a>
-          <a href="/desktop/support/">Support</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Privacy policy · DashyNMS Desktop</title>
+    <meta
+      name="description"
+      content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, and shares error reports or usage only if you choose to."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DashyNMS" />
+    <meta property="og:url" content="https://dashynms.net/desktop/privacy/" />
+    <meta property="og:title" content="Privacy policy · DashyNMS Desktop" />
+    <meta
+      property="og:description"
+      content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, and shares error reports or usage only if you choose to."
+    />
+    <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DashyNMS Desktop and Mobile showing the same LibreNMS alerts" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://dashynms.net/desktop/privacy/" />
+    <link rel="icon" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="w nav">
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <nav aria-label="Main">
+          <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
+          ><a class="btn" href="/#download">Get DashyNMS</a>
         </nav>
-        <a class="btn btn-primary" href="/desktop/#get">Download</a>
       </div>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
-    <div class="text-page">
-      <h1>DashyNMS Desktop privacy policy</h1>
-      <p class="updated">Last updated 29 November 2026</p>
-
-      <h2>The short version</h2>
-      <p>DashyNMS Desktop talks to the LibreNMS server you sign in to, and to Graylog and Unimus if you set them up. There's no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both are off until you turn them on. If you use Intelligence, your questions go to the AI provider you choose through your own account or local agent.</p>
-      <p>This policy covers DashyNMS 2.0 on Windows, macOS and Linux. Version 1.x doesn't share error reports or usage. The full technical detail is in <a href="https://github.com/DashyNMS/desktop/blob/main/PRIVACY.md">PRIVACY.md</a> in the app's repository.</p>
-
-      <h2>Who the app talks to</h2>
-      <ul>
-        <li><strong>Your LibreNMS server</strong>, the one you sign in to. Everything you see comes from there. Your API token is only ever sent to that server: if it redirects DashyNMS somewhere else, the token isn't sent along.</li>
-        <li><strong>Your Graylog and Unimus servers</strong>, only if you set them up in Settings &rarr; Graylog or Settings &rarr; Unimus.</li>
-        <li><strong>GitHub</strong>, to check for and download new versions of DashyNMS, at start-up and every 6 hours.</li>
-        <li><strong>GitHub, for sensor definitions</strong>, which give state readings names and colours. They're on by default and are checked at most once a day, from the <a href="https://github.com/DashyNMS/sensor-definitions">official repository</a> or another public one you choose. You can turn them off in Settings &rarr; Sensor definitions.</li>
-        <li><strong>GitHub, for help pages</strong>, when you open Help. The user guide comes with the app. Opening Help also looks on <code>raw.githubusercontent.com</code> for public guide pages and images for the same version, keeps a copy, and doesn't look again for 30 days once it has one. It asks for files by name with a general client name. Nothing about you or your network is in the request, though GitHub sees your IP address as any website would. Searching help stays on your computer.</li>
-        <li><strong>OpenStreetMap's tile servers</strong>, for the backgrounds of the geographical map and any custom map with a geographical background, unless you enter a different tile server in Settings &rarr; Maps. As with any map website, the tile server sees which parts of the map are loaded.</li>
-        <li><strong>OpenAI, Anthropic, GitHub or Google</strong>, only if you use Intelligence with ChatGPT or a local AI agent (see below).</li>
-        <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
-      </ul>
-      <p>The requests to GitHub carry nothing about you or your network, only what any download sends. Nothing else is contacted. What happens to data on your own servers is up to whoever runs them.</p>
-
-      <h2>Signing in with LibreNMS</h2>
-      <p>If you choose <strong>Sign in with LibreNMS</strong>, your server's own sign-in page opens in a window inside DashyNMS, using your system's browser engine: Microsoft Edge WebView2 on Windows, WebKit on macOS and WebKitGTK on Linux. It works as it would in your browser: if your server sends you to a single sign-on provider, that provider sees the sign-in, as it would anywhere else.</p>
-      <p>DashyNMS doesn't read or keep your password. Once you're signed in, it creates an API token on your server and keeps only that. Each sign-in uses a private browser session, so no cookies are left behind. If you paste an API token instead, none of this applies.</p>
-      <p>Showing the <strong>Sign in DashyNMS Mobile</strong> QR code in Settings &rarr; Server sends nothing over the network; it is only drawn on screen for your phone's camera to read.</p>
-
-      <h2>Intelligence</h2>
-      <p>Intelligence answers questions about your network using either your own ChatGPT account or a local AI agent running on your computer: Codex (OpenAI, or the provider set in Codex's own configuration), Claude Code (Anthropic), GitHub Copilot (GitHub, which passes requests to the model maker you choose) or Gemini through Antigravity CLI (Google).</p>
-      <p>Your questions, and what DashyNMS looks up to answer them (such as device names, addresses, alerts, ports and log lines), are sent to that provider under your account with it. Passwords, tokens and SNMP communities are never sent. Configuration backups are summarised unless you choose otherwise in Settings &rarr; Intelligence. If you give Dashy a custom personality, its description is sent with each question to the provider answering it (or with a chat’s first question for Copilot and Gemini). If web search is on, search terms may be sent to search providers (Copilot answers without web search, and with web search off DashyNMS stops Gemini as soon as it starts searching). Intelligence tells you what is sent before your first question, and again if it changes. Moving a chat to another provider sends its earlier questions and answers to that provider, and DashyNMS asks first.</p>
-      <p>You sign in to ChatGPT in your browser, and local agents use their own sign-in, so DashyNMS never sees or stores your AI account credentials. Local agents run with only DashyNMS's read-only network tools, and your LibreNMS, Graylog and Unimus credentials stay in DashyNMS. <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a>, <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>, <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a> cover what each provider does with your requests.</p>
-      <p>Saved chats stay on your computer, encrypted. Local agents also keep their own record of each saved chat in their own folders on your computer, and deleting a chat in DashyNMS doesn't remove that copy. Exporting a chat saves a file where you choose and sends nothing anywhere.</p>
-
-      <h2>Error reports and usage, if you choose</h2>
-      <p>The first time you open DashyNMS 2.0, it asks whether to share <strong>error reports</strong>, and separately <strong>usage and performance measurements</strong>. Both start off. Closing the question without choosing leaves them off and asks again next time; a choice you make is remembered. You can change either one at any time in Settings &rarr; Diagnostics. Turning one off deletes anything for it that hasn’t been sent yet.</p>
-      <p>What you share is sent to DashyNMS through <a href="https://sentry.io/privacy/">Sentry</a>, a service for collecting app errors and measurements:</p>
-      <ul>
-        <li><strong>Error reports</strong>, when something goes wrong in DashyNMS: the app version, operating system, processor type, the time, the kind of error, and where in DashyNMS’s own code it happened (method names, and file names and line numbers within the app’s source code).</li>
-        <li><strong>Usage and performance</strong>: how often the app starts; how long start-up, screens and requests to your server take, and whether they succeeded; how responsive the app is; how much memory DashyNMS itself uses; how updates went; and how often a few features are used, such as opening Maps or Intelligence or editing the dashboard. Each comes with the app version, operating system and processor type. Counts are added up on your computer before they’re sent, and timings are sampled.</li>
-        <li><strong>How each session ended</strong>, only if you share both: whether each time the app was open ended normally, with an error, or with a crash, under a random ID that’s new each time. If you chose to share before this was added, DashyNMS asks again before including it.</li>
-      </ul>
-      <p>They never include your server’s address, device or other names, IP addresses on your network, API tokens or passwords, error messages, anything from your network or your Intelligence chats, file paths on your computer, or anything you type. There’s no user or install ID. Demo mode never reports.</p>
-      <p>When something is sent, Sentry sees your computer’s IP address, as any website would, so we don’t call these reports anonymous. DashyNMS sends them to Sentry’s EU servers, and Sentry deletes them after the retention period set for that project. They’re used only to find and fix problems and to see which parts of the app are used, never for advertising or tracking, and they’re never sold or shared.</p>
-      <p>While you’re offline, reports wait on your computer for up to seven days. Crashes in the operating system or other native code below the app aren’t covered, and no memory contents or crash dumps are ever collected.</p>
-
-      <h2>What the app keeps on your computer</h2>
-      <p>Everything stays on your computer, in your user account: your server address and settings, dashboards and map layouts, any certificate you’ve chosen to trust, saved Intelligence chats, downloaded updates, reports waiting to be sent, cached help pages and device logos (kept for 30 days), and log files kept for 14 days. Map tiles are cached for a week.</p>
-      <ul>
-        <li>on Windows, in <code>%APPDATA%\DashyNMS</code>, with map tiles in <code>%LOCALAPPDATA%\DashyNMS</code></li>
-        <li>on macOS, in <code>~/Library/Application Support/DashyNMS/avalonia</code>, with map tiles in <code>~/Library/Application Support/DashyNMS/tiles</code></li>
-        <li>on Linux, in <code>~/.config/DashyNMS/avalonia</code>, with map tiles in <code>~/.local/share/DashyNMS/tiles</code></li>
-      </ul>
-      <p>Your LibreNMS API token, Graylog password, Unimus token and Intelligence chats are encrypted so only you can read them: by Windows for your Windows account, or with a key in your macOS Keychain or Linux keyring. You can turn off saving the LibreNMS token entirely.</p>
-      <p>Your logs are never sent anywhere, and they're never attached to error reports. Signing out removes everything apart from the logs, downloaded updates and your choice of sensor definitions source. On Windows, uninstalling asks whether to remove the rest too. The <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">user guide</a> explains how to remove it on macOS and Linux.</p>
-
-      <h2>Notifications</h2>
-      <p>Alert notifications are created on your computer from the app’s own alert checks. They don’t pass through any push service or third-party server.</p>
-
-      <h2>Reporting a bug</h2>
-      <p><strong>Report a bug</strong> in Settings &rarr; Diagnostics opens a pre-filled GitHub issue address in your browser containing your DashyNMS, operating system and LibreNMS versions. GitHub receives those version details when the page opens, and no public issue is created until you submit it, so you can change anything first. The app only shows you where your logs are; it never uploads them.</p>
-
-      <h2>Children</h2>
-      <p>The app isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
-
-      <h2>Changes</h2>
-      <p>If this policy changes, the new version will be posted here with a new date.</p>
-
-      <h2>Contact</h2>
-      <p>Questions? Email <a href="mailto:support@dashynms.net">support@dashynms.net</a>, or <a href="https://github.com/DashyNMS/desktop/issues">open an issue on GitHub</a>. For a security problem, see the <a href="https://github.com/DashyNMS/desktop/security/policy">security policy</a>.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="cols">
-      <div>
-        <h4><a href="/">DashyNMS</a></h4>
-        <p>Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine. No account, no tracking.</p>
+    </header>
+    <nav class="sub" aria-label="Desktop">
+      <div class="w">
+        <a class="pn" href="/#desktop">Desktop</a><a href="/desktop/releases/">Release notes</a
+        ><a href="/desktop/support/">Support</a><a href="/desktop/privacy/" aria-current="page">Privacy</a>
       </div>
-      <div>
-        <h4>Desktop</h4>
-        <ul>
-          <li><a href="/desktop/">Overview</a></li>
-          <li><a href="https://github.com/DashyNMS/desktop/releases/latest">Download</a></li>
-          <li><a href="/desktop/releases/">Release notes</a></li>
-          <li><a href="/desktop/support/">Support</a></li>
-          <li><a href="/desktop/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/desktop">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Mobile</h4>
-        <ul>
-          <li><a href="/mobile/">Overview</a></li>
-          <li><a href="/mobile/#get">Get the app</a></li>
-          <li><a href="/mobile/releases/">Release notes</a></li>
-          <li><a href="/mobile/support/">Support</a></li>
-          <li><a href="/mobile/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/mobile">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>MCP</h4>
-        <ul>
-          <li><a href="/mcp/">Overview</a></li>
-          <li><a href="/mcp/#get">Get it</a></li>
-          <li><a href="/mcp/releases/">Release notes</a></li>
-          <li><a href="/mcp/support/">Support</a></li>
-          <li><a href="/mcp/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/mcp">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:support@dashynms.net">support@dashynms.net</a></li>
-          <li><a href="https://github.com/DashyNMS">DashyNMS on GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-disclaimer">© 2026 Thomas Pickup. All rights reserved. DashyNMS isn’t affiliated with LibreNMS. LibreNMS is a trademark of its respective owners.</p>
-  </footer>
+    </nav>
+    <main id="main" tabindex="-1" class="w r">
+      <nav class="toc" aria-label="On this page">
+        <a href="#s1">The short version</a><a href="#s2">Who the app talks to</a
+        ><a href="#s3">Signing in with LibreNMS</a><a href="#s4">Intelligence</a
+        ><a href="#s5">Error reports and usage, if you choose</a><a href="#s6">What the app keeps on your computer</a
+        ><a href="#s7">Notifications</a><a href="#s8">Reporting a bug</a><a href="#s9">Children</a
+        ><a href="#s10">Changes</a><a href="#s11">Contact</a>
+      </nav>
+      <article class="c">
+        <div class="text-page">
+          <h1>DashyNMS Desktop privacy policy</h1>
+          <p class="updated">Last updated 29 November 2026</p>
 
-</body>
+          <h2 id="s1">The short version</h2>
+          <p>
+            DashyNMS Desktop talks to the LibreNMS server you sign in to, and to Graylog and Unimus if you set them up.
+            There's no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to
+            DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both
+            are off until you turn them on. If you use Intelligence, your questions go to the AI provider you choose
+            through your own account or local agent.
+          </p>
+          <p>
+            This policy covers DashyNMS 2.0 on Windows, macOS and Linux. Version 1.x doesn't share error reports or
+            usage. The full technical detail is in
+            <a href="https://github.com/DashyNMS/desktop/blob/main/PRIVACY.md">PRIVACY.md</a> in the app's repository.
+          </p>
+
+          <h2 id="s2">Who the app talks to</h2>
+          <ul>
+            <li>
+              <strong>Your LibreNMS server</strong>, the one you sign in to. Everything you see comes from there. Your
+              API token is only ever sent to that server: if it redirects DashyNMS somewhere else, the token isn't sent
+              along.
+            </li>
+            <li>
+              <strong>Your Graylog and Unimus servers</strong>, only if you set them up in Settings &rarr; Graylog or
+              Settings &rarr; Unimus.
+            </li>
+            <li>
+              <strong>GitHub</strong>, to check for and download new versions of DashyNMS, at start-up and every 6
+              hours.
+            </li>
+            <li>
+              <strong>GitHub, for sensor definitions</strong>, which give state readings names and colours. They're on
+              by default and are checked at most once a day, from the
+              <a href="https://github.com/DashyNMS/sensor-definitions">official repository</a> or another public one you
+              choose. You can turn them off in Settings &rarr; Sensor definitions.
+            </li>
+            <li>
+              <strong>GitHub, for help pages</strong>, when you open Help. The user guide comes with the app. Opening
+              Help also looks on <code>raw.githubusercontent.com</code> for public guide pages and images for the same
+              version, keeps a copy, and doesn't look again for 30 days once it has one. It asks for files by name with
+              a general client name. Nothing about you or your network is in the request, though GitHub sees your IP
+              address as any website would. Searching help stays on your computer.
+            </li>
+            <li>
+              <strong>OpenStreetMap's tile servers</strong>, for the backgrounds of the geographical map and any custom
+              map with a geographical background, unless you enter a different tile server in Settings &rarr; Maps. As
+              with any map website, the tile server sees which parts of the map are loaded.
+            </li>
+            <li>
+              <strong>OpenAI, Anthropic, GitHub or Google</strong>, only if you use Intelligence with ChatGPT or a local
+              AI agent (see below).
+            </li>
+            <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
+          </ul>
+          <p>
+            The requests to GitHub carry nothing about you or your network, only what any download sends. Nothing else
+            is contacted. What happens to data on your own servers is up to whoever runs them.
+          </p>
+
+          <h2 id="s3">Signing in with LibreNMS</h2>
+          <p>
+            If you choose <strong>Sign in with LibreNMS</strong>, your server's own sign-in page opens in a window
+            inside DashyNMS, using your system's browser engine: Microsoft Edge WebView2 on Windows, WebKit on macOS and
+            WebKitGTK on Linux. It works as it would in your browser: if your server sends you to a single sign-on
+            provider, that provider sees the sign-in, as it would anywhere else.
+          </p>
+          <p>
+            DashyNMS doesn't read or keep your password. Once you're signed in, it creates an API token on your server
+            and keeps only that. Each sign-in uses a private browser session, so no cookies are left behind. If you
+            paste an API token instead, none of this applies.
+          </p>
+          <p>
+            Showing the <strong>Sign in DashyNMS Mobile</strong> QR code in Settings &rarr; Server sends nothing over
+            the network; it is only drawn on screen for your phone's camera to read.
+          </p>
+
+          <h2 id="s4">Intelligence</h2>
+          <p>
+            Intelligence answers questions about your network using either your own ChatGPT account or a local AI agent
+            running on your computer: Codex (OpenAI, or the provider set in Codex's own configuration), Claude Code
+            (Anthropic), GitHub Copilot (GitHub, which passes requests to the model maker you choose) or Gemini through
+            Antigravity CLI (Google).
+          </p>
+          <p>
+            Your questions, and what DashyNMS looks up to answer them (such as device names, addresses, alerts, ports
+            and log lines), are sent to that provider under your account with it. Passwords, tokens and SNMP communities
+            are never sent. Configuration backups are summarised unless you choose otherwise in Settings &rarr;
+            Intelligence. If you give Dashy a custom personality, its description is sent with each question to the
+            provider answering it (or with a chat’s first question for Copilot and Gemini). If web search is on, search
+            terms may be sent to search providers (Copilot answers without web search, and with web search off DashyNMS
+            stops Gemini as soon as it starts searching). Intelligence tells you what is sent before your first
+            question, and again if it changes. Moving a chat to another provider sends its earlier questions and answers
+            to that provider, and DashyNMS asks first.
+          </p>
+          <p>
+            You sign in to ChatGPT in your browser, and local agents use their own sign-in, so DashyNMS never sees or
+            stores your AI account credentials. Local agents run with only DashyNMS's read-only network tools, and your
+            LibreNMS, Graylog and Unimus credentials stay in DashyNMS.
+            <a href="https://openai.com/policies/privacy-policy/">OpenAI's privacy policy</a>,
+            <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>,
+            <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement"
+              >GitHub's privacy statement</a
+            >
+            and <a href="https://policies.google.com/privacy">Google's privacy policy</a> cover what each provider does
+            with your requests.
+          </p>
+          <p>
+            Saved chats stay on your computer, encrypted. Local agents also keep their own record of each saved chat in
+            their own folders on your computer, and deleting a chat in DashyNMS doesn't remove that copy. Exporting a
+            chat saves a file where you choose and sends nothing anywhere.
+          </p>
+
+          <h2 id="s5">Error reports and usage, if you choose</h2>
+          <p>
+            The first time you open DashyNMS 2.0, it asks whether to share <strong>error reports</strong>, and
+            separately <strong>usage and performance measurements</strong>. Both start off. Closing the question without
+            choosing leaves them off and asks again next time; a choice you make is remembered. You can change either
+            one at any time in Settings &rarr; Diagnostics. Turning one off deletes anything for it that hasn’t been
+            sent yet.
+          </p>
+          <p>
+            What you share is sent to DashyNMS through <a href="https://sentry.io/privacy/">Sentry</a>, a service for
+            collecting app errors and measurements:
+          </p>
+          <ul>
+            <li>
+              <strong>Error reports</strong>, when something goes wrong in DashyNMS: the app version, operating system,
+              processor type, the time, the kind of error, and where in DashyNMS’s own code it happened (method names,
+              and file names and line numbers within the app’s source code).
+            </li>
+            <li>
+              <strong>Usage and performance</strong>: how often the app starts; how long start-up, screens and requests
+              to your server take, and whether they succeeded; how responsive the app is; how much memory DashyNMS
+              itself uses; how updates went; and how often a few features are used, such as opening Maps or Intelligence
+              or editing the dashboard. Each comes with the app version, operating system and processor type. Counts are
+              added up on your computer before they’re sent, and timings are sampled.
+            </li>
+            <li>
+              <strong>How each session ended</strong>, only if you share both: whether each time the app was open ended
+              normally, with an error, or with a crash, under a random ID that’s new each time. If you chose to share
+              before this was added, DashyNMS asks again before including it.
+            </li>
+          </ul>
+          <p>
+            They never include your server’s address, device or other names, IP addresses on your network, API tokens or
+            passwords, error messages, anything from your network or your Intelligence chats, file paths on your
+            computer, or anything you type. There’s no user or install ID. Demo mode never reports.
+          </p>
+          <p>
+            When something is sent, Sentry sees your computer’s IP address, as any website would, so we don’t call these
+            reports anonymous. DashyNMS sends them to Sentry’s EU servers, and Sentry deletes them after the retention
+            period set for that project. They’re used only to find and fix problems and to see which parts of the app
+            are used, never for advertising or tracking, and they’re never sold or shared.
+          </p>
+          <p>
+            While you’re offline, reports wait on your computer for up to seven days. Crashes in the operating system or
+            other native code below the app aren’t covered, and no memory contents or crash dumps are ever collected.
+          </p>
+
+          <h2 id="s6">What the app keeps on your computer</h2>
+          <p>
+            Everything stays on your computer, in your user account: your server address and settings, dashboards and
+            map layouts, any certificate you’ve chosen to trust, saved Intelligence chats, downloaded updates, reports
+            waiting to be sent, cached help pages and device logos (kept for 30 days), and log files kept for 14 days.
+            Map tiles are cached for a week.
+          </p>
+          <ul>
+            <li>
+              on Windows, in <code>%APPDATA%\DashyNMS</code>, with map tiles in <code>%LOCALAPPDATA%\DashyNMS</code>
+            </li>
+            <li>
+              on macOS, in <code>~/Library/Application Support/DashyNMS/avalonia</code>, with map tiles in
+              <code>~/Library/Application Support/DashyNMS/tiles</code>
+            </li>
+            <li>
+              on Linux, in <code>~/.config/DashyNMS/avalonia</code>, with map tiles in
+              <code>~/.local/share/DashyNMS/tiles</code>
+            </li>
+          </ul>
+          <p>
+            Your LibreNMS API token, Graylog password, Unimus token and Intelligence chats are encrypted so only you can
+            read them: by Windows for your Windows account, or with a key in your macOS Keychain or Linux keyring. You
+            can turn off saving the LibreNMS token entirely.
+          </p>
+          <p>
+            Your logs are never sent anywhere, and they're never attached to error reports. Signing out removes
+            everything apart from the logs, downloaded updates and your choice of sensor definitions source. On Windows,
+            uninstalling asks whether to remove the rest too. The
+            <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">user guide</a>
+            explains how to remove it on macOS and Linux.
+          </p>
+
+          <h2 id="s7">Notifications</h2>
+          <p>
+            Alert notifications are created on your computer from the app’s own alert checks. They don’t pass through
+            any push service or third-party server.
+          </p>
+
+          <h2 id="s8">Reporting a bug</h2>
+          <p>
+            <strong>Report a bug</strong> in Settings &rarr; Diagnostics opens a pre-filled GitHub issue address in your
+            browser containing your DashyNMS, operating system and LibreNMS versions. GitHub receives those version
+            details when the page opens, and no public issue is created until you submit it, so you can change anything
+            first. The app only shows you where your logs are; it never uploads them.
+          </p>
+
+          <h2 id="s9">Children</h2>
+          <p>The app isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
+
+          <h2 id="s10">Changes</h2>
+          <p>If this policy changes, the new version will be posted here with a new date.</p>
+
+          <h2 id="s11">Contact</h2>
+          <p>
+            Questions? Email <a href="mailto:support@dashynms.net">support@dashynms.net</a>, or
+            <a href="https://github.com/DashyNMS/desktop/issues">open an issue on GitHub</a>. For a security problem,
+            see the <a href="https://github.com/DashyNMS/desktop/security/policy">security policy</a>.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="w">
+        <div class="c">
+          <div>
+            <b>DashyNMS</b>
+            <p style="max-width: 34ch">
+              Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
+            </p>
+            <p style="margin-top: 14px">
+              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
+                >support@dashynms.net</a
+              >
+            </p>
+          </div>
+          <div>
+            <b>Desktop</b><a href="/#download">Download</a><a href="/desktop/releases/">Release notes</a
+            ><a href="/desktop/support/">Support</a><a href="/desktop/privacy/">Privacy policy</a
+            ><a href="https://github.com/DashyNMS/desktop">GitHub</a>
+          </div>
+          <div>
+            <b>Mobile</b><a href="https://apps.apple.com/app/dashynms/id6761732613">App Store</a
+            ><a href="/mobile/releases/">Release notes</a><a href="/mobile/support/">Support</a
+            ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
+          </div>
+          <div>
+            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
+            ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
+          </div>
+        </div>
+        <small
+          >© 2026 Thomas Pickup. All rights reserved. DashyNMS isn't affiliated with LibreNMS or Anthropic. LibreNMS
+          and Claude are trademarks of their respective owners.</small
+        >
+      </div>
+    </footer>
+  </body>
 </html>
