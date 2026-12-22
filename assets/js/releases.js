@@ -1,7 +1,6 @@
 // Release notes, fetched live from GitHub Releases.
 //
-// <div data-releases="DashyNMS/desktop" data-view="page">   full release notes page
-// <div data-releases="DashyNMS/desktop" data-view="teaser"> "What's new" block
+// <div data-releases="DashyNMS/desktop">                     full release notes page
 // <span data-release-version="DashyNMS/desktop">v1.0.0</span>  kept as-is if GitHub can't be reached
 // data-store="https://apps.apple.com/..." on a page: the latest release links to its store
 // listing rather than GitHub, since that's where people install it from.
@@ -158,53 +157,10 @@
     return body;
   }
 
-  // First sentence of some text. If that's still long, end it at the last
-  // natural break (a colon, dash, semicolon or comma), or failing that a word.
-  function sentence(text, max) {
-    text = text.replace(/\s+/g, " ").trim();
-    const end = text.search(/[.!?](\s|$)/);
-    if (end > 0) text = text.slice(0, end + 1);
-    if (text.length <= max) return text;
-    const head = text.slice(0, max);
-    const brk = Math.max(...[": ", " - ", " – ", " — ", "; ", ", "].map((b) => head.lastIndexOf(b)));
-    if (brk > max * 0.4) return head.slice(0, brk) + ".";
-    return head.slice(0, head.lastIndexOf(" ")).replace(/[,;:\s]+$/, "") + "…";
-  }
-
-  const capitalise = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-
-  // The line under the title: the opening paragraph, minus any bold tagline.
-  function summary(release) {
-    const p = parsedNotes(release).querySelector(":scope > p");
-    if (!p) return "";
-    const lead = p.querySelector(":scope > strong:first-child");
-    if (lead) lead.remove();
-    return p.textContent.trim() ? sentence(p.textContent, 160) : "";
-  }
-
-  // Top-level bullets that start in bold: the bold text, and the first sentence after it.
-  // Sub-bullets are skipped: their bold text ("Load more") isn't a feature.
-  function highlights(release, count) {
-    return [...parsedNotes(release).querySelectorAll(":scope > ul > li > strong:first-child")]
-      .slice(0, count)
-      .map((s) => {
-        const li = s.parentNode.cloneNode(true);
-        li.querySelectorAll("ul, ol").forEach((n) => n.remove());
-        li.querySelector("strong").remove();
-        const rest = li.textContent.replace(/^[\s.:,–—-]+/, "");
-        return {
-          title: s.textContent.replace(/[.:,]\s*$/, ""),
-          text: rest ? capitalise(sentence(rest, 110)) : "",
-        };
-      });
-  }
-
+  // The home page works out which file suits the visitor's computer.
   function download(release) {
-    const exe = release.assets.find((a) => /\.(exe|msi|msix)$/i.test(a.name));
-    const href = githubUrl(exe?.browser_download_url);
-    if (!href) return null;
-    const mb = Math.max(1, Math.round(exe.size / 1048576));
-    return el("a", { class: "btn btn-primary", href }, "Download (" + mb + " MB)");
+    if (release.prerelease || !release.assets.some((a) => /\.(exe|dmg|AppImage)$/i.test(a.name))) return null;
+    return el("a", { class: "btn btn-primary", href: "/#download" }, "Download");
   }
 
   function head(release, label, store) {
@@ -287,37 +243,6 @@
     }
   }
 
-  // A teaser with nothing to show takes its section with it, so no empty band is left.
-  const dropTeaser = (root) => (root.closest("#whats-new") || root).remove();
-
-  function renderTeaser(root, releases) {
-    const { stable, nightly } = pick(releases);
-    if (!stable && !nightly) return dropTeaser(root);
-    const main = stable || nightly;
-    const items = highlights(main, 4);
-    const intro = summary(main);
-    const page = root.dataset.page || "releases/";
-    root.textContent = "";
-    root.append(
-      el("div", { class: "whats-new" },
-        el("div", null,
-          el("span", { class: "release-tag" + (main.prerelease ? " is-preview" : "") }, "What’s new"),
-          el("h2", null, version(main)),
-          el("p", { class: "release-date" }, "Released " + fmtDate(main.published_at)),
-          intro ? el("p", { class: "release-summary" }, intro) : null),
-        el("div", null,
-          items.length
-            ? el("ul", null, ...items.map((h) =>
-                el("li", null, el("strong", null, h.title), h.text ? el("span", null, h.text) : null)))
-            : null,
-          nightly && stable
-            ? el("p", { class: "release-preview-line" },
-                el("span", { class: "release-tag is-preview" }, kind(nightly)),
-                " ", el("a", { href: page + "#nightly" }, version(nightly)), " is out, with what’s coming next.")
-            : null,
-          el("a", { class: "btn btn-secondary", href: page }, "Read the release notes"))));
-  }
-
   function fail(root, repo) {
     root.textContent = "";
     root.append(el("p", { class: "release-error" },
@@ -329,12 +254,11 @@
     const repo = root.dataset.releases;
     load(repo)
       .then((releases) => {
-        if (root.dataset.view === "teaser") renderTeaser(root, releases);
-        else renderPage(root, releases);
+        renderPage(root, releases);
         // #preview is what earlier links used.
         if (location.hash === "#nightly" || location.hash === "#preview") root.querySelector('.release-tabs [role="tab"]:last-child')?.click();
       })
-      .catch(() => (root.dataset.view === "teaser" ? dropTeaser(root) : fail(root, repo)));
+      .catch(() => fail(root, repo));
   });
 
   document.querySelectorAll("[data-release-version]").forEach((span) => {

@@ -1,145 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy policy · DashyNMS MCP</title>
-  <meta name="description" content="DashyNMS MCP’s privacy policy: no account, no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to.">
-  <link rel="canonical" href="https://dashynms.net/mcp/privacy/">
-
-  <meta property="og:title" content="Privacy policy · DashyNMS MCP">
-  <meta property="og:description" content="DashyNMS MCP’s privacy policy: no account, no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dashynms.net/mcp/privacy/">
-  <meta property="og:image" content="https://dashynms.net/assets/img/favicon.svg">
-
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <header>
-    <div class="nav wrap">
-      <a class="brand" href="/mcp/">
-        <img src="/assets/img/favicon.svg" alt="">
-        DashyNMS<span class="brand-suffix">MCP</span>
-      </a>
-      <div class="nav-right">
-        <nav class="nav-links" aria-label="Main">
-          <a href="/desktop/">Desktop</a>
-          <a href="/mobile/">Mobile</a>
-          <a href="/mcp/">MCP</a>
-          <a class="nav-minor" href="/mcp/#features">Features</a>
-          <a href="/mcp/releases/">Releases</a>
-          <a href="/mcp/support/">Support</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Privacy policy · DashyNMS MCP</title>
+    <meta
+      name="description"
+      content="DashyNMS MCP’s privacy policy: no account, no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DashyNMS" />
+    <meta property="og:url" content="https://dashynms.net/mcp/privacy/" />
+    <meta property="og:title" content="Privacy policy · DashyNMS MCP" />
+    <meta
+      property="og:description"
+      content="DashyNMS MCP’s privacy policy: no account, no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to."
+    />
+    <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DashyNMS Desktop and Mobile showing the same LibreNMS alerts" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://dashynms.net/mcp/privacy/" />
+    <link rel="icon" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="w nav">
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <nav aria-label="Main">
+          <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
+          ><a class="btn" href="/#download">Get DashyNMS</a>
         </nav>
-        <a class="btn btn-primary" href="/mcp/#get">Get it</a>
       </div>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
-    <div class="text-page">
-      <h1>DashyNMS MCP privacy policy</h1>
-      <p class="updated">Last updated 29 November 2026</p>
-
-      <h2>The short version</h2>
-      <p>DashyNMS MCP doesn't collect, store or share any of your data with DashyNMS. There's no DashyNMS account, no analytics, no advertising and no tracking. It runs on a machine of yours, reads from your own servers, and hands its answers to the AI client you connected it to. Nothing goes to us.</p>
-
-      <h2>Who the server talks to</h2>
-      <ul>
-        <li><strong>Your LibreNMS server</strong>, at the address you give it, and its backup address if you set one. This is where almost every answer comes from.</li>
-        <li><strong>Your Unimus and Graylog servers</strong>, only if you set them up.</li>
-        <li><strong>Your Graylog GELF audit input</strong>, only if you configure <code>AUDIT_GELF_URL</code>.</li>
-        <li><strong>GitHub (<code>raw.githubusercontent.com</code>)</strong>, only if you turn on <code>MCP_HELP_REFRESH=true</code> so <code>dashynms_help</code> can fetch updated public user guides for each product's release. It's off by default. It asks for public pages by name, and nothing about you, your network or your question is sent, though GitHub sees the server's IP address as any website would.</li>
-        <li><strong>The MCP client you connect</strong>, either locally over stdio on the same machine or over Streamable HTTP if you share the server.</li>
-      </ul>
-      <p>Nothing else is contacted. It doesn't check for updates or phone home. When you install it, Docker or your browser downloads the image or standalone binary from GitHub, the same as any other download.</p>
-
-      <h2>Where your answers go</h2>
-      <p>This is the part worth reading twice. What the server returns &mdash; device names, addresses, alerts, ports, log lines, any reference files attached from <code>MCP_RESOURCES_DIR</code>, and Unimus configuration according to <code>MCP_CONFIG_TEXT</code> &mdash; goes to your AI client, which sends it to whichever model it uses. What happens to it there is covered by that client's and model provider's own privacy terms, not this one.</p>
-      <p>To keep that to a minimum:</p>
-      <ul>
-        <li><strong>Secrets are redacted first.</strong> SNMP communities, passwords and hashes, RADIUS, TACACS, IPsec, NTP and OSPF keys, API and licence keys, private keys and similar are removed from config backups, diffs and reference files before they leave the server.</li>
-        <li><strong>You can keep config text out entirely.</strong> Set <code>MCP_CONFIG_TEXT=summary</code> to only say whether a config changed, when, and by how much, or <code>off</code> to leave Unimus out altogether.</li>
-        <li><strong>Network text and reference files are marked as data.</strong> Device names, log lines and attached files are labelled as data so the assistant is told not to take instructions from them.</li>
-        <li><strong>Answers are kept small.</strong> Each one is capped (16&nbsp;KB by default) and says when something was left out.</li>
-      </ul>
-
-      <h2>User guides</h2>
-      <p><code>dashynms_help</code> searches copies of the Desktop, Mobile and MCP user guides bundled with the server. The search runs locally on the server, and your question isn't sent anywhere to run it. Like any other tool call, it appears in the audit trail.</p>
-
-      <h2>What the server keeps</h2>
-      <ul>
-        <li><strong>Last-known-good cache:</strong> up to 500 recent answers are kept in memory so the server can return stale answers if LibreNMS goes down. On disk they're kept only if you set <code>MCP_LAST_KNOWN_GOOD_DIR</code>, encrypted with a key derived from your LibreNMS token and settings. Config, log, graph, partial and redacted answers are never kept.</li>
-        <li><strong>Audit trail:</strong> every tool call writes one redacted JSON line to stderr (and optionally to Graylog over GELF) recording the tool name, arguments with secrets stripped, status and duration. Tool answers are never recorded, though arguments can still name your devices.</li>
-        <li><strong>Your assistant</strong> keeps its own conversation history.</li>
-      </ul>
-
-      <h2>Your tokens and passwords</h2>
-      <p>Your LibreNMS, Unimus and HTTP bearer tokens and your Graylog password are read from your environment when the server starts. They're never logged, never included in an answer, and only ever sent to the server they belong to. Use <code>https://</code> wherever you can: if a server is on plain http, DashyNMS MCP warns at startup because the token or password would cross your network unencrypted.</p>
-
-      <h2>Children</h2>
-      <p>The server isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
-
-      <h2>Changes</h2>
-      <p>If this policy changes, the new version will be posted here with a new date.</p>
-
-      <h2>Contact</h2>
-      <p>Questions? Email <a href="mailto:support@dashynms.net">support@dashynms.net</a>, or <a href="https://github.com/DashyNMS/mcp/issues">open an issue on GitHub</a>. For a security problem, see the <a href="https://github.com/DashyNMS/mcp/security/policy">security policy</a>.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="cols">
-      <div>
-        <h4><a href="/">DashyNMS</a></h4>
-        <p>Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine. No account, no tracking.</p>
+    </header>
+    <nav class="sub" aria-label="MCP">
+      <div class="w">
+        <a class="pn" href="/#mcp">MCP</a><a href="/mcp/releases/">Release notes</a><a href="/mcp/support/">Support</a
+        ><a href="/mcp/privacy/" aria-current="page">Privacy</a>
       </div>
-      <div>
-        <h4>Desktop</h4>
-        <ul>
-          <li><a href="/desktop/">Overview</a></li>
-          <li><a href="https://github.com/DashyNMS/desktop/releases/latest">Download</a></li>
-          <li><a href="/desktop/releases/">Release notes</a></li>
-          <li><a href="/desktop/support/">Support</a></li>
-          <li><a href="/desktop/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/desktop">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Mobile</h4>
-        <ul>
-          <li><a href="/mobile/">Overview</a></li>
-          <li><a href="/mobile/#get">Get the app</a></li>
-          <li><a href="/mobile/releases/">Release notes</a></li>
-          <li><a href="/mobile/support/">Support</a></li>
-          <li><a href="/mobile/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/mobile">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>MCP</h4>
-        <ul>
-          <li><a href="/mcp/">Overview</a></li>
-          <li><a href="/mcp/#get">Get it</a></li>
-          <li><a href="/mcp/releases/">Release notes</a></li>
-          <li><a href="/mcp/support/">Support</a></li>
-          <li><a href="/mcp/privacy/">Privacy policy</a></li>
-          <li><a href="https://github.com/DashyNMS/mcp">GitHub</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:support@dashynms.net">support@dashynms.net</a></li>
-          <li><a href="https://github.com/DashyNMS">DashyNMS on GitHub</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-disclaimer">© 2026 Thomas Pickup. All rights reserved. DashyNMS isn’t affiliated with LibreNMS, Graylog, Unimus or Anthropic. LibreNMS, Graylog, Unimus and Claude are trademarks of their respective owners.</p>
-  </footer>
+    </nav>
+    <main id="main" tabindex="-1" class="w r">
+      <nav class="toc" aria-label="On this page">
+        <a href="#s1">The short version</a><a href="#s2">Who the server talks to</a
+        ><a href="#s3">Where your answers go</a><a href="#s4">User guides</a><a href="#s5">What the server keeps</a
+        ><a href="#s6">Your tokens and passwords</a><a href="#s7">Children</a><a href="#s8">Changes</a
+        ><a href="#s9">Contact</a>
+      </nav>
+      <article class="c">
+        <div class="text-page">
+          <h1>DashyNMS MCP privacy policy</h1>
+          <p class="updated">Last updated 29 November 2026</p>
 
-</body>
+          <h2 id="s1">The short version</h2>
+          <p>
+            DashyNMS MCP doesn't collect, store or share any of your data with DashyNMS. There's no DashyNMS account, no
+            analytics, no advertising and no tracking. It runs on a machine of yours, reads from your own servers, and
+            hands its answers to the AI client you connected it to. Nothing goes to us.
+          </p>
+
+          <h2 id="s2">Who the server talks to</h2>
+          <ul>
+            <li>
+              <strong>Your LibreNMS server</strong>, at the address you give it, and its backup address if you set one.
+              This is where almost every answer comes from.
+            </li>
+            <li><strong>Your Unimus and Graylog servers</strong>, only if you set them up.</li>
+            <li><strong>Your Graylog GELF audit input</strong>, only if you configure <code>AUDIT_GELF_URL</code>.</li>
+            <li>
+              <strong>GitHub (<code>raw.githubusercontent.com</code>)</strong>, only if you turn on
+              <code>MCP_HELP_REFRESH=true</code> so <code>dashynms_help</code> can fetch updated public user guides for
+              each product's release. It's off by default. It asks for public pages by name, and nothing about you, your
+              network or your question is sent, though GitHub sees the server's IP address as any website would.
+            </li>
+            <li>
+              <strong>The MCP client you connect</strong>, either locally over stdio on the same machine or over
+              Streamable HTTP if you share the server.
+            </li>
+          </ul>
+          <p>
+            Nothing else is contacted. It doesn't check for updates or phone home. When you install it, Docker or your
+            browser downloads the image or standalone binary from GitHub, the same as any other download.
+          </p>
+
+          <h2 id="s3">Where your answers go</h2>
+          <p>
+            This is the part worth reading twice. What the server returns &mdash; device names, addresses, alerts,
+            ports, log lines, any reference files attached from <code>MCP_RESOURCES_DIR</code>, and Unimus configuration
+            according to <code>MCP_CONFIG_TEXT</code> &mdash; goes to your AI client, which sends it to whichever model
+            it uses. What happens to it there is covered by that client's and model provider's own privacy terms, not
+            this one.
+          </p>
+          <p>To keep that to a minimum:</p>
+          <ul>
+            <li>
+              <strong>Secrets are redacted first.</strong> SNMP communities, passwords and hashes, RADIUS, TACACS,
+              IPsec, NTP and OSPF keys, API and licence keys, private keys and similar are removed from config backups,
+              diffs and reference files before they leave the server.
+            </li>
+            <li>
+              <strong>You can keep config text out entirely.</strong> Set <code>MCP_CONFIG_TEXT=summary</code> to only
+              say whether a config changed, when, and by how much, or <code>off</code> to leave Unimus out altogether.
+            </li>
+            <li>
+              <strong>Network text and reference files are marked as data.</strong> Device names, log lines and attached
+              files are labelled as data so the assistant is told not to take instructions from them.
+            </li>
+            <li>
+              <strong>Answers are kept small.</strong> Each one is capped (16&nbsp;KB by default) and says when
+              something was left out.
+            </li>
+          </ul>
+
+          <h2 id="s4">User guides</h2>
+          <p>
+            <code>dashynms_help</code> searches copies of the Desktop, Mobile and MCP user guides bundled with the
+            server. The search runs locally on the server, and your question isn't sent anywhere to run it. Like any
+            other tool call, it appears in the audit trail.
+          </p>
+
+          <h2 id="s5">What the server keeps</h2>
+          <ul>
+            <li>
+              <strong>Last-known-good cache:</strong> up to 500 recent answers are kept in memory so the server can
+              return stale answers if LibreNMS goes down. On disk they're kept only if you set
+              <code>MCP_LAST_KNOWN_GOOD_DIR</code>, encrypted with a key derived from your LibreNMS token and settings.
+              Config, log, graph, partial and redacted answers are never kept.
+            </li>
+            <li>
+              <strong>Audit trail:</strong> every tool call writes one redacted JSON line to stderr (and optionally to
+              Graylog over GELF) recording the tool name, arguments with secrets stripped, status and duration. Tool
+              answers are never recorded, though arguments can still name your devices.
+            </li>
+            <li><strong>Your assistant</strong> keeps its own conversation history.</li>
+          </ul>
+
+          <h2 id="s6">Your tokens and passwords</h2>
+          <p>
+            Your LibreNMS, Unimus and HTTP bearer tokens and your Graylog password are read from your environment when
+            the server starts. They're never logged, never included in an answer, and only ever sent to the server they
+            belong to. Use <code>https://</code> wherever you can: if a server is on plain http, DashyNMS MCP warns at
+            startup because the token or password would cross your network unencrypted.
+          </p>
+
+          <h2 id="s7">Children</h2>
+          <p>The server isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
+
+          <h2 id="s8">Changes</h2>
+          <p>If this policy changes, the new version will be posted here with a new date.</p>
+
+          <h2 id="s9">Contact</h2>
+          <p>
+            Questions? Email <a href="mailto:support@dashynms.net">support@dashynms.net</a>, or
+            <a href="https://github.com/DashyNMS/mcp/issues">open an issue on GitHub</a>. For a security problem, see
+            the <a href="https://github.com/DashyNMS/mcp/security/policy">security policy</a>.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <div class="w">
+        <div class="c">
+          <div>
+            <b>DashyNMS</b>
+            <p style="max-width: 34ch">
+              Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
+            </p>
+            <p style="margin-top: 14px">
+              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
+                >support@dashynms.net</a
+              >
+            </p>
+          </div>
+          <div>
+            <b>Desktop</b><a href="/#download">Download</a><a href="/desktop/releases/">Release notes</a
+            ><a href="/desktop/support/">Support</a><a href="/desktop/privacy/">Privacy policy</a
+            ><a href="https://github.com/DashyNMS/desktop">GitHub</a>
+          </div>
+          <div>
+            <b>Mobile</b><a href="https://apps.apple.com/app/dashynms/id6761732613">App Store</a
+            ><a href="/mobile/releases/">Release notes</a><a href="/mobile/support/">Support</a
+            ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
+          </div>
+          <div>
+            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
+            ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
+          </div>
+        </div>
+        <small
+          >© 2026 Thomas Pickup. All rights reserved. DashyNMS isn't affiliated with LibreNMS or Anthropic. LibreNMS
+          and Claude are trademarks of their respective owners.</small
+        >
+      </div>
+    </footer>
+  </body>
 </html>

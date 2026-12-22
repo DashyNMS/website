@@ -2,28 +2,28 @@
 
 Technical notes for the DashyNMS website. For what the site is, see the [README](../README.md).
 
-Plain HTML and CSS with no build step, published by GitHub Pages. All pages share `assets/css/style.css`.
+Plain HTML and CSS with no build step, published by GitHub Pages. All pages share `assets/css/style.css`. The home page adds `assets/css/home.css` and `assets/js/home.js`.
 
 ## Structure
 
 ```
-/                    home: both apps, side by side
-/desktop/            DashyNMS Desktop
+/                    home: Desktop, Mobile and MCP, with downloads
+/desktop/            redirects to /#desktop
 /desktop/privacy/    Desktop privacy policy
 /desktop/releases/   Desktop release notes
 /desktop/support/    Desktop support
-/mobile/             DashyNMS Mobile
+/mobile/             redirects to /#mobile
 /mobile/privacy/     Mobile privacy policy
 /mobile/releases/    Mobile release notes
 /mobile/support/     Mobile support
-/mcp/                DashyNMS MCP
+/mcp/                redirects to /#mcp
 /mcp/privacy/        MCP privacy policy
 /mcp/releases/       MCP release notes
 /mcp/support/        MCP support and set-up guide
 /404.html            not-found page
 ```
 
-The apps link to some of these pages, so don't move them:
+The apps link to some of these pages, so don't move them. `/desktop/`, `/mobile/` and `/mcp/` are redirects, and must stay:
 
 - `/mobile/`, `/mobile/privacy/` and `/mobile/support/` are built into the mobile app (Settings → About).
 - `/desktop/` and `/desktop/privacy/` are linked from the desktop app's README and PRIVACY.md.
@@ -31,16 +31,29 @@ The apps link to some of these pages, so don't move them:
 - `/` is the publisher link in the desktop installer.
 - `/assets/img/favicon.svg` is the logo in both apps' READMEs.
 
+## Home page
+
+`assets/js/home.js` sends section links from earlier versions of the site (`#features`, `#get` and others) to the matching section. The home page must never send visitors to `/desktop/`, `/mobile/` or `/mcp/`, as those redirect back to it.
+
+It also picks the download for the visitor's computer from the latest Desktop release, matching each file by the `data-file` ending on its link. If a release renames its files, update those. Without JavaScript or GitHub, the links lead to the latest release on GitHub.
+
+`assets/img/social.png` (1200 × 630) is the preview image for links to every page. Social sites need a PNG or JPEG, not SVG or WebP.
+
 ## Release notes
 
 `assets/js/releases.js` fetches release notes live from GitHub Releases: the latest release, plus the latest nightly when it's newer. Publish a release on GitHub and the site picks it up, with no change here. Drafts and edge builds (one per commit) are never shown. A prerelease from before November 2026 (`-preview.N`) is still called a preview.
 
-The "What's new" card on each app page shows the release's opening paragraph and its first four top-level bullets that start in bold, each with the first sentence after the bold text. Write the release notes with that in mind.
-
 ## Screenshots
 
-- **Desktop:** `assets/img/desktop/`, from the desktop repo's `docs/screenshots/`.
-- **Mobile:** `assets/img/mobile/`, web-sized from the mobile repo's `docs/assets/screenshots/`.
+- **Desktop:** `assets/img/desktop/`, from the desktop repo's `docs/screenshots/`, in two widths.
+- **Mobile:** `assets/img/mobile/`, 780 pixels wide, from the mobile repo's `docs/assets/screenshots/`. Leave out any with the Demo badge on the Dashboard, or remove the badge.
+
+Screenshots are WebP. To add one:
+
+```
+cwebp -q 84 -sharp_yuv -m 6 screen.png -o screen.webp
+cwebp -q 84 -sharp_yuv -m 6 -resize 1120 0 screen.png -o screen-1120.webp   # Desktop only
+```
 
 ## Local preview
 
@@ -65,5 +78,5 @@ commit titles. Scopes include `site`, `releases`, `docs`, `licences`, `ci` and
 Squash-merge into `main` after the required checks pass.
 
 Run the checks in [Repository standards](REPOSITORY-STANDARDS.md). If browser
-JavaScript changes, run `node --check assets/js/releases.js` and check the affected
+JavaScript changes, run `node --check` on each file in `assets/js/` and check the affected
 pages in a browser. The site uses no package installation or build step.
