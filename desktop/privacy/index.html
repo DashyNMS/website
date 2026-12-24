@@ -6,7 +6,7 @@
     <title>Privacy policy · DashyNMS Desktop</title>
     <meta
       name="description"
-      content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, and shares error reports or usage only if you choose to."
+      content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, to NVD and CISA only if you turn on vulnerability checks, and shares error reports or usage only if you choose to."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DashyNMS" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Privacy policy · DashyNMS Desktop" />
     <meta
       property="og:description"
-      content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, and shares error reports or usage only if you choose to."
+      content="DashyNMS Desktop's privacy policy: no account, no advertising, no tracking. It talks to your own servers and GitHub, to your chosen AI provider only if you use Intelligence, to NVD and CISA only if you turn on vulnerability checks, and shares error reports or usage only if you choose to."
     />
     <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -46,6 +46,7 @@
       <nav class="toc" aria-label="On this page">
         <a href="#s1">The short version</a><a href="#s2">Who the app talks to</a
         ><a href="#s3">Signing in with LibreNMS</a><a href="#s4">Intelligence</a
+        ><a href="#vulnerability-checks">Vulnerability checks, if you turn them on</a
         ><a href="#s5">Error reports and usage, if you choose</a><a href="#s6">What the app keeps on your computer</a
         ><a href="#s7">Notifications</a><a href="#s8">Reporting a bug</a><a href="#s9">Children</a
         ><a href="#s10">Changes</a><a href="#s11">Contact</a>
@@ -53,19 +54,21 @@
       <article class="c">
         <div class="text-page">
           <h1>DashyNMS Desktop privacy policy</h1>
-          <p class="updated">Last updated 29 November 2026</p>
+          <p class="updated">Last updated 24 December 2026</p>
 
           <h2 id="s1">The short version</h2>
           <p>
             DashyNMS Desktop talks to the LibreNMS server you sign in to, and to Graylog and Unimus if you set them up.
             There's no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to
             DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both
-            are off until you turn them on. If you use Intelligence, your questions go to the AI provider you choose
-            through your own account or local agent.
+            are off until you turn them on. From version 2.1, you can also turn on firmware vulnerability checks, which
+            send your devices' vendor, product and firmware versions to a US government database. If you use
+            Intelligence, your questions go to the AI provider you choose through your own account or local agent, or to
+            your own model server.
           </p>
           <p>
-            This policy covers DashyNMS 2.0 on Windows, macOS and Linux. Version 1.x doesn't share error reports or
-            usage. The full technical detail is in
+            This policy covers DashyNMS 2.0 and 2.1 on Windows, macOS and Linux. Version 1.x doesn't share error reports
+            or usage. The full technical detail is in
             <a href="https://github.com/DashyNMS/desktop/blob/main/PRIVACY.md">PRIVACY.md</a> in the app's repository.
           </p>
 
@@ -91,6 +94,18 @@
               choose. You can turn them off in Settings &rarr; Sensor definitions.
             </li>
             <li>
+              <strong>GitHub, for vulnerability definitions</strong>, from version 2.1. They match LibreNMS device types
+              to products, and come from the
+              <a href="https://github.com/DashyNMS/vulnerability-definitions">official repository</a> or another public
+              one you choose. They're checked at most once a day, or when you choose
+              <strong>Update definitions</strong>, even if vulnerability checks are off. You can turn off automatic
+              updates in Settings &rarr; Vulnerability definitions.
+            </li>
+            <li>
+              <strong>The National Vulnerability Database (NVD) and CISA</strong>, from version 2.1 and only if you turn
+              on <a href="#vulnerability-checks">vulnerability checks</a>.
+            </li>
+            <li>
               <strong>GitHub, for help pages</strong>, when you open Help. The user guide comes with the app. Opening
               Help also looks on <code>raw.githubusercontent.com</code> for public guide pages and images for the same
               version, keeps a copy, and doesn't look again for 30 days once it has one. It asks for files by name with
@@ -105,6 +120,10 @@
             <li>
               <strong>OpenAI, Anthropic, GitHub or Google</strong>, only if you use Intelligence with ChatGPT or a local
               AI agent (see below).
+            </li>
+            <li>
+              <strong>Your own model server</strong>, from version 2.1 and only if you set up a local model for
+              Intelligence (see below).
             </li>
             <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
           </ul>
@@ -135,18 +154,31 @@
             Intelligence answers questions about your network using either your own ChatGPT account or a local AI agent
             running on your computer: Codex (OpenAI, or the provider set in Codex's own configuration), Claude Code
             (Anthropic), GitHub Copilot (GitHub, which passes requests to the model maker you choose) or Gemini through
-            Antigravity CLI (Google).
+            Antigravity CLI (Google). From version 2.1, it can also use a local model on a server you run, such as
+            Ollama or LM Studio.
           </p>
           <p>
-            Your questions, and what DashyNMS looks up to answer them (such as device names, addresses, alerts, ports
-            and log lines), are sent to that provider under your account with it. Passwords, tokens and SNMP communities
-            are never sent. Configuration backups are summarised unless you choose otherwise in Settings &rarr;
-            Intelligence. If you give Dashy a custom personality, its description is sent with each question to the
-            provider answering it (or with a chat’s first question for Copilot and Gemini). If web search is on, search
-            terms may be sent to search providers (Copilot answers without web search, and with web search off DashyNMS
-            stops Gemini as soon as it starts searching). Intelligence tells you what is sent before your first
-            question, and again if it changes. Moving a chat to another provider sends its earlier questions and answers
-            to that provider, and DashyNMS asks first.
+            Your questions, and what DashyNMS looks up to answer them (such as device names, addresses, alerts, ports,
+            log lines and, from version 2.1, firmware vulnerabilities), are sent to that provider under your account
+            with it. Passwords, tokens and SNMP communities are never sent. Configuration backups are summarised unless
+            you choose otherwise in Settings &rarr; Intelligence. If you give Dashy a custom personality, its
+            description is sent with each question to the provider answering it (or with a chat’s first question for
+            Copilot and Gemini). If web search is on, search terms may be sent to search providers (Copilot answers
+            without web search, and with web search off DashyNMS stops Gemini as soon as it starts searching).
+            Intelligence tells you what is sent before your first question, and again if it changes. Moving a chat to
+            another provider sends its earlier questions and answers to that provider, and DashyNMS asks first.
+          </p>
+          <p>
+            With a local model, the same questions and lookups go to the server address you enter, and DashyNMS sends
+            them nowhere else. If that server is on another computer and its address uses http, they aren't encrypted on
+            the way.
+          </p>
+          <p>
+            From version 2.1, Intelligence can also build dashboards and widgets. DashyNMS asks before your first
+            request. Once you choose <strong>Allow and send</strong>, it doesn't ask again. Requests can include your
+            prompt, drafts, dashboard layout, saved widgets, and a sample of your network: device, group, location and
+            port names, device status, sensor details, alert rules and recent alerts. You can build widgets yourself
+            without sharing any of this.
           </p>
           <p>
             You sign in to ChatGPT in your browser, and local agents use their own sign-in, so DashyNMS never sees or
@@ -165,6 +197,50 @@
             their own folders on your computer, and deleting a chat in DashyNMS doesn't remove that copy. Exporting a
             chat saves a file where you choose and sends nothing anywhere.
           </p>
+
+          <h2 id="vulnerability-checks">Vulnerability checks, if you turn them on</h2>
+          <p>
+            From version 2.1, DashyNMS can compare your devices' firmware with published vulnerabilities (CVEs). Checks
+            are off until you accept what they share, and they can't work without sharing it.
+          </p>
+          <ul>
+            <li>
+              <strong>What's sent:</strong> your computer sends the vendor, product and firmware versions it matched for
+              your devices directly to the <a href="https://nvd.nist.gov/">National Vulnerability Database (NVD)</a>,
+              run by NIST in the US. It also downloads the public
+              <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+                >list of known exploited vulnerabilities</a
+              >
+              from CISA, another US government agency. Device names, IP addresses on your network, locations and API
+              tokens are never sent. The matching itself happens on your computer.
+            </li>
+            <li>
+              <strong>What they see:</strong> NVD and CISA see your connection's public IP address, as any website
+              would.
+            </li>
+            <li>
+              <strong>When:</strong> a check runs when you turn checks on. After that, while DashyNMS is open, each
+              product and version is looked up at most once a day, and so is CISA's list.
+              <strong>Refresh</strong> checks again straight away.
+            </li>
+            <li>
+              <strong>Removing results:</strong> results stay on your computer, so you can still see them offline. Your
+              choice applies to one LibreNMS connection. Choosing <strong>Disable…</strong> in
+              <strong>Devices &rarr; Vulnerabilities</strong> stops checks and deletes that connection's results.
+              Signing out deletes them too.
+            </li>
+            <li>
+              <strong>Intelligence is separate:</strong> asking Intelligence about vulnerabilities reads the saved
+              results and never contacts NVD or CISA. The answer uses your device names and results, which do go to the
+              AI provider you chose.
+            </li>
+          </ul>
+          <p>
+            Checks don't cover every device. Some operating systems aren't supported, some devices don't report a
+            firmware version, and some matches are uncertain. A match means the version is in the range NVD published,
+            not that the device has been compromised. No matches doesn't prove a device is safe.
+          </p>
+          <p>This product uses data from the NVD API but is not endorsed or certified by the NVD.</p>
 
           <h2 id="s5">Error reports and usage, if you choose</h2>
           <p>
@@ -217,8 +293,8 @@
           <p>
             Everything stays on your computer, in your user account: your server address and settings, dashboards and
             map layouts, any certificate you’ve chosen to trust, saved Intelligence chats, downloaded updates, reports
-            waiting to be sent, cached help pages and device logos (kept for 30 days), and log files kept for 14 days.
-            Map tiles are cached for a week.
+            waiting to be sent, vulnerability results if you turn checks on, cached help pages and device logos (kept
+            for 30 days), and log files kept for 14 days. Map tiles are cached for a week.
           </p>
           <ul>
             <li>
@@ -234,14 +310,14 @@
             </li>
           </ul>
           <p>
-            Your LibreNMS API token, Graylog password, Unimus token and Intelligence chats are encrypted so only you can
-            read them: by Windows for your Windows account, or with a key in your macOS Keychain or Linux keyring. You
-            can turn off saving the LibreNMS token entirely.
+            Your LibreNMS API token, Graylog password, Unimus token, local model API key and Intelligence chats are
+            encrypted so only you can read them: by Windows for your Windows account, or with a key in your macOS
+            Keychain or Linux keyring. You can turn off saving the LibreNMS token entirely.
           </p>
           <p>
             Your logs are never sent anywhere, and they're never attached to error reports. Signing out removes
-            everything apart from the logs, downloaded updates and your choice of sensor definitions source. On Windows,
-            uninstalling asks whether to remove the rest too. The
+            everything apart from the logs, downloaded updates and your sensor and vulnerability definitions settings.
+            On Windows, uninstalling asks whether to remove the rest too. The
             <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md">user guide</a>
             explains how to remove it on macOS and Linux.
           </p>

@@ -142,6 +142,46 @@
               </p>
             </details>
             <details>
+              <summary>"How do I check firmware for known vulnerabilities?"</summary>
+              <p>
+                From version 2.1, open <strong>Devices &rarr; Vulnerabilities</strong>, read what's shared and turn
+                checks on. They're off until you do, because they send vendor, product and firmware versions to the US
+                National Vulnerability Database (NVD).
+                <a href="/desktop/privacy/#vulnerability-checks">See exactly what's sent</a>.
+              </p>
+              <p>
+                Checks can't assess every device: some operating systems aren't supported, and some devices don't report
+                a firmware version. Choose <strong>Unsupported</strong> to see which. A match means the version is in
+                the range NVD published, not that the device has been compromised. Check the vendor's advisory before
+                you plan an upgrade.
+              </p>
+            </details>
+            <details>
+              <summary>"What do the marks on my graphs mean?"</summary>
+              <p>
+                From version 2.1, they show outages, reboots, port and sensor changes, and alerts from LibreNMS. Graylog
+                messages and Unimus configuration changes appear only if you've set those up. If a source couldn't be
+                read in full, a note says so.
+              </p>
+              <p>
+                On LibreNMS 26.12 or later, choose <strong>Previous period</strong> on a traffic graph to compare it
+                with the period before. Other graphs don't offer this.
+              </p>
+            </details>
+            <details>
+              <summary>"Why can't I see transceivers, PoE or discards?"</summary>
+              <p>
+                These need version 2.1, and depend on what LibreNMS collects. <strong>Transceivers</strong> needs
+                LibreNMS 26.12 or later. Optical power readings are also in <strong>Health &rarr; dBm</strong>, closest
+                to their limits first.
+              </p>
+              <p>
+                Discards are under a port's graphs, as of LibreNMS's last poll. A dash means LibreNMS doesn't report the
+                value, which isn't the same as zero. <strong>PoE draw</strong> appears only for switches that keep PoE
+                history for each port, and most don't. A switch's overall budget is under <strong>Resources</strong>.
+              </p>
+            </details>
+            <details>
               <summary>"Can I have it start when I sign in?"</summary>
               <p>
                 Yes. Turn on <strong>Start DashyNMS when I sign in</strong> in

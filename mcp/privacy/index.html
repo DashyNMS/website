@@ -45,20 +45,23 @@
     <main id="main" tabindex="-1" class="w r">
       <nav class="toc" aria-label="On this page">
         <a href="#s1">The short version</a><a href="#s2">Who the server talks to</a
-        ><a href="#s3">Where your answers go</a><a href="#s4">User guides</a><a href="#s5">What the server keeps</a
-        ><a href="#s6">Your tokens and passwords</a><a href="#s7">Children</a><a href="#s8">Changes</a
-        ><a href="#s9">Contact</a>
+        ><a href="#s3">Where your answers go</a
+        ><a href="#vulnerability-checks">Vulnerability checks, if you turn them on</a><a href="#s4">User guides</a
+        ><a href="#s5">What the server keeps</a><a href="#s6">Your tokens and passwords</a><a href="#s7">Children</a
+        ><a href="#s8">Changes</a><a href="#s9">Contact</a>
       </nav>
       <article class="c">
         <div class="text-page">
           <h1>DashyNMS MCP privacy policy</h1>
-          <p class="updated">Last updated 29 November 2026</p>
+          <p class="updated">Last updated 24 December 2026</p>
 
           <h2 id="s1">The short version</h2>
           <p>
             DashyNMS MCP doesn't collect, store or share any of your data with DashyNMS. There's no DashyNMS account, no
             analytics, no advertising and no tracking. It runs on a machine of yours, reads from your own servers, and
-            hands its answers to the AI client you connected it to. Nothing goes to us.
+            hands its answers to the AI client you connected it to. Nothing goes to us. From version 2.1, you can also
+            turn on firmware vulnerability checks, which send your devices' vendor, product and firmware versions to a
+            US government database.
           </p>
 
           <h2 id="s2">Who the server talks to</h2>
@@ -74,6 +77,10 @@
               <code>MCP_HELP_REFRESH=true</code> so <code>dashynms_help</code> can fetch updated public user guides for
               each product's release. It's off by default. It asks for public pages by name, and nothing about you, your
               network or your question is sent, though GitHub sees the server's IP address as any website would.
+            </li>
+            <li>
+              <strong>The National Vulnerability Database (NVD) and CISA</strong>, from version 2.1 and only if you turn
+              on <a href="#vulnerability-checks">vulnerability checks</a>.
             </li>
             <li>
               <strong>The MCP client you connect</strong>, either locally over stdio on the same machine or over
@@ -114,6 +121,52 @@
             </li>
           </ul>
 
+          <h2 id="vulnerability-checks">Vulnerability checks, if you turn them on</h2>
+          <p>
+            From version 2.1, a server you run yourself can compare your devices' firmware with published
+            vulnerabilities (CVEs). Checks are off until you set
+            <code>MCP_VULNERABILITY_CHECKS=accept-nvd-disclosure</code>, which accepts what they share. They can't work
+            without sharing it. The copy inside DashyNMS Desktop never runs checks. It only reads
+            <a href="/desktop/privacy/#vulnerability-checks">the app's own results</a>.
+          </p>
+          <ul>
+            <li>
+              <strong>What's sent:</strong> the server sends the vendor, product and firmware versions it matched for
+              your devices directly to the <a href="https://nvd.nist.gov/">National Vulnerability Database (NVD)</a>,
+              run by NIST in the US. It also downloads the public
+              <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+                >list of known exploited vulnerabilities</a
+              >
+              from CISA, another US government agency. Device names, IP addresses on your network, locations and API
+              tokens are never sent. The matching itself happens on your server.
+            </li>
+            <li>
+              <strong>What they see:</strong> NVD and CISA see the server's public IP address, as any website would.
+            </li>
+            <li>
+              <strong>When:</strong> the first check starts when you turn checks on. After that, each product and
+              version is looked up at most once a day, and so is CISA's list.
+            </li>
+            <li>
+              <strong>Removing results:</strong> results are kept in the folder you set in
+              <code>MCP_VULNERABILITY_DIR</code>. They hold firmware versions, LibreNMS device IDs and public
+              vulnerability details, but no device names, and they aren't encrypted. To stop checks, remove
+              <code>MCP_VULNERABILITY_CHECKS</code> and restart. To delete the results, delete the
+              <code>cache/advisories</code> folder inside that folder.
+            </li>
+            <li>
+              <strong>Your AI assistant is separate:</strong> asking a question reads the saved results and never
+              contacts NVD or CISA. The answer does go to your AI client and its model, and can name the devices a
+              vulnerability affects.
+            </li>
+          </ul>
+          <p>
+            Checks don't cover every device. Some operating systems aren't supported, some devices don't report a
+            firmware version, and some matches are uncertain. A match means the version is in the range NVD published,
+            not that the device has been compromised. No matches doesn't prove a device is safe.
+          </p>
+          <p>This product uses data from the NVD API but is not endorsed or certified by the NVD.</p>
+
           <h2 id="s4">User guides</h2>
           <p>
             <code>dashynms_help</code> searches copies of the Desktop, Mobile and MCP user guides bundled with the
@@ -127,7 +180,10 @@
               <strong>Last-known-good cache:</strong> up to 500 recent answers are kept in memory so the server can
               return stale answers if LibreNMS goes down. On disk they're kept only if you set
               <code>MCP_LAST_KNOWN_GOOD_DIR</code>, encrypted with a key derived from your LibreNMS token and settings.
-              Config, log, graph, partial and redacted answers are never kept.
+              Config, log, graph, vulnerability, partial and redacted answers are never kept.
+            </li>
+            <li>
+              <strong>Vulnerability results</strong>, only if you turn <a href="#vulnerability-checks">checks</a> on.
             </li>
             <li>
               <strong>Audit trail:</strong> every tool call writes one redacted JSON line to stderr (and optionally to

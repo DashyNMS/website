@@ -28,6 +28,7 @@ The apps link to some of these pages, so don't move them. `/desktop/`, `/mobile/
 - `/mobile/`, `/mobile/privacy/` and `/mobile/support/` are built into the mobile app (Settings → About).
 - `/desktop/` and `/desktop/privacy/` are linked from the desktop app's README and PRIVACY.md.
 - `/mcp/` and `/mcp/support/` are linked from the MCP server’s README.
+- `#vulnerability-checks` on each privacy page is linked from the home page and the support pages.
 - `/` is the publisher link in the desktop installer.
 - `/assets/img/favicon.svg` is the logo in both apps' READMEs.
 
@@ -46,7 +47,7 @@ It also picks the download for the visitor's computer from the latest Desktop re
 ## Screenshots
 
 - **Desktop:** `assets/img/desktop/`, from the desktop repo's `docs/screenshots/`, in two widths.
-- **Mobile:** `assets/img/mobile/`, 780 pixels wide, from the mobile repo's `docs/assets/screenshots/`. Leave out any with the Demo badge on the Dashboard, or remove the badge.
+- **Mobile:** `assets/img/mobile/`, 780 pixels wide, from the mobile repo's `docs/assets/screenshots/`. `vulnerabilities.webp` is 603 pixels wide, from its `docs/guide/images/`. Leave out any with the Demo badge on the Dashboard, or remove the badge.
 
 Screenshots are WebP. To add one:
 
