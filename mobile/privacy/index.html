@@ -46,13 +46,14 @@
       <nav class="toc" aria-label="On this page">
         <a href="#s1">The short version</a><a href="#s2">What the app keeps on your device</a
         ><a href="#s3">Who the app talks to</a><a href="#s4">Intelligence (iPhone and iPad)</a
+        ><a href="#vulnerability-checks">Vulnerability checks, if you turn them on</a
         ><a href="#s5">Error reports and usage, if you choose</a><a href="#s6">Notifications</a
         ><a href="#s7">Children</a><a href="#s8">Changes</a><a href="#s9">Contact</a>
       </nav>
       <article class="c">
         <div class="text-page">
           <h1>DashyNMS Mobile privacy policy</h1>
-          <p class="updated">Last updated 22 December 2026</p>
+          <p class="updated">Last updated 24 December 2026</p>
 
           <h2 id="s1">The short version</h2>
           <p>
@@ -106,12 +107,7 @@
             <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
             <li>
               <strong>The National Vulnerability Database (NVD) and CISA</strong>, from version 2.1 and only if you turn
-              on firmware vulnerability checks. Your phone sends the vendor, product and firmware versions it matched for
-              your devices directly to NVD, run by NIST in the US, and downloads the public list of known exploited
-              vulnerabilities from CISA, another US government agency. Device names, IP addresses on your network,
-              locations and API tokens are never sent, but both services see your phone's IP address. Matching happens on
-              your phone. Your choice applies to one LibreNMS connection, and turning checks off deletes that connection's
-              results.
+              on <a href="#vulnerability-checks">vulnerability checks</a>.
             </li>
             <li>
               <strong>GitHub, for vulnerability definitions</strong>, from version 2.1: the app downloads the list that
@@ -150,6 +146,48 @@
             editable draft email containing the chosen reason, question and answer so you can review or remove device
             names and addresses before deciding whether to send it; nothing is sent automatically.
           </p>
+
+          <h2 id="vulnerability-checks">Vulnerability checks, if you turn them on</h2>
+          <p>
+            From version 2.1, DashyNMS can compare your devices' firmware with published vulnerabilities (CVEs). Checks
+            are off until you accept what they share, and they can't work without sharing it.
+          </p>
+          <ul>
+            <li>
+              <strong>What's sent:</strong> your phone sends the vendor, product and firmware versions it matched for
+              your devices directly to the <a href="https://nvd.nist.gov/">National Vulnerability Database (NVD)</a>,
+              run by NIST in the US. It also downloads the public
+              <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+                >list of known exploited vulnerabilities</a
+              >
+              from CISA, another US government agency. Device names, IP addresses on your network, locations and API
+              tokens are never sent. The matching itself happens on your phone.
+            </li>
+            <li>
+              <strong>What they see:</strong> NVD and CISA see your connection's public IP address, as any website
+              would.
+            </li>
+            <li>
+              <strong>When:</strong> a check runs when you turn checks on, and again when you refresh vulnerabilities
+              for all devices or for one. If you've turned on notifications about new vulnerabilities, DashyNMS also
+              checks by itself, looking up each product and version, and CISA's list, at most once a day.
+            </li>
+            <li>
+              <strong>Removing results:</strong> results stay on your phone, so you can still see them offline. Your
+              choice applies to one LibreNMS connection. Turning checks off deletes that connection's results, and
+              signing out deletes them too.
+            </li>
+            <li>
+              <strong>Intelligence is separate:</strong> on iPhone and iPad, asking about vulnerabilities reads the
+              saved results. It never contacts NVD or CISA, and your question and the answer stay on your device.
+            </li>
+          </ul>
+          <p>
+            Checks don't cover every device. Some operating systems aren't supported, some devices don't report a
+            firmware version, and some matches are uncertain. A match means the version is in the range NVD published,
+            not that the device has been compromised. No matches doesn't prove a device is safe.
+          </p>
+          <p>This product uses data from the NVD API but is not endorsed or certified by the NVD.</p>
 
           <h2 id="s5">Error reports and usage, if you choose</h2>
           <p>

@@ -182,6 +182,29 @@ LIBRENMS_TOKEN=your-token</code></pre>
               </p>
             </details>
             <details>
+              <summary>"Can it check firmware for known vulnerabilities?"</summary>
+              <p>
+                Yes, from version 2.1. Set <code>MCP_VULNERABILITY_CHECKS=accept-nvd-disclosure</code> and set
+                <code>MCP_VULNERABILITY_DIR</code> to a folder the server can write to, then restart it. Checks are off
+                until you do, because they send vendor, product and firmware versions to the US National Vulnerability
+                Database (NVD). <a href="/mcp/privacy/#vulnerability-checks">See exactly what's sent</a>.
+              </p>
+              <p>
+                The first check can take an hour or more on a network with many firmware versions. Checks can't assess
+                every device: some operating systems aren't supported, and some devices don't report a firmware version.
+                Answers say how many couldn't be settled. A match means the version is in the range NVD published, not
+                that the device has been compromised. Check the vendor's advisory before you plan an upgrade.
+              </p>
+            </details>
+            <details>
+              <summary>"Can it tell me about optics, PoE and discards?"</summary>
+              <p>
+                Yes, from version 2.1. Ask for a device's optical modules (LibreNMS 26.12 or later), the packets a port
+                discarded in LibreNMS's last poll, or a graph of a port's PoE power on switches that report it. Anything
+                LibreNMS doesn't report is given as unknown, not zero.
+              </p>
+            </details>
+            <details>
               <summary>"The health overview says it can't see every device."</summary>
               <p>
                 LibreNMS only shares its network-wide sensor list with users who have global read access (or
@@ -204,7 +227,7 @@ LIBRENMS_TOKEN=your-token</code></pre>
               <p>
                 By default, a question asked before returns its last known good answer (for up to 24 hours), marked
                 stale with its timestamp. Set <code>MCP_LAST_KNOWN_GOOD_DIR</code> to keep those answers encrypted
-                across restarts. Config, log, graph, partial and redacted answers are never cached.
+                across restarts. Config, log, graph, vulnerability, partial and redacted answers are never cached.
               </p>
             </details>
             <details>

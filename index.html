@@ -248,8 +248,17 @@
               </div>
             </div>
             <div class="tb">
-              <button type="button" aria-expanded="false" aria-controls="t3" data-n="3">Maps</button>
+              <button type="button" aria-expanded="false" aria-controls="t3" data-n="3">Graphs</button>
               <div class="tx" id="t3">
+                <p>
+                  From version 2.1, outages, reboots, port changes and alerts are marked on a device's graphs. Add
+                  Graylog and Unimus events if you use them.
+                </p>
+              </div>
+            </div>
+            <div class="tb">
+              <button type="button" aria-expanded="false" aria-controls="t4" data-n="4">Maps</button>
+              <div class="tx" id="t4">
                 <p>
                   A network map built from neighbour links, a geographical map of your sites, and custom maps you
                   arrange.
@@ -257,8 +266,8 @@
               </div>
             </div>
             <div class="tb">
-              <button type="button" aria-expanded="false" aria-controls="t4" data-n="4">Network Search</button>
-              <div class="tx" id="t4">
+              <button type="button" aria-expanded="false" aria-controls="t5" data-n="5">Network Search</button>
+              <div class="tx" id="t5">
                 <p>Look up an IP, subnet, MAC address or name and see the switch and port it plugs into.</p>
               </div>
             </div>
@@ -292,6 +301,15 @@
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Devices"
+                loading="lazy"
+                hidden
+              /><img
+                src="/assets/img/desktop/device-graphs.webp"
+                srcset="/assets/img/desktop/device-graphs-1120.webp 1120w, /assets/img/desktop/device-graphs.webp 1920w"
+                sizes="(max-width:800px) 720px, 1120px"
+                width="1920"
+                height="1080"
+                alt="DashyNMS Desktop: Graphs"
                 loading="lazy"
                 hidden
               /><img
@@ -382,14 +400,14 @@
             </div>
           </div>
           <div style="--r: 7deg; --y: 40px">
-            <h3>Every device detail on one screen.</h3>
+            <h3>Know what to patch first.</h3>
             <div class="phone">
               <img
                 loading="lazy"
-                src="/assets/img/mobile/device-view.webp"
-                width="780"
-                height="1696"
-                alt="Device view"
+                src="/assets/img/mobile/vulnerabilities.webp"
+                width="603"
+                height="1311"
+                alt="Vulnerabilities"
               />
             </div>
           </div>
@@ -638,6 +656,16 @@
             <summary>Can the MCP server change anything on my network?</summary>
             <p>
               No. It has no write tools. Pair it with a read-only token and LibreNMS itself rejects write requests too.
+            </p>
+          </details>
+          <details>
+            <summary>Can DashyNMS check my firmware for known vulnerabilities?</summary>
+            <p>
+              Yes, from version 2.1. Checks are off until you turn them on, because they send vendor, product and
+              firmware versions to the US National Vulnerability Database. See what's sent, and what checks can't tell
+              you, for <a href="/desktop/privacy/#vulnerability-checks">Desktop</a>,
+              <a href="/mobile/privacy/#vulnerability-checks">Mobile</a> and
+              <a href="/mcp/privacy/#vulnerability-checks">MCP</a>.
             </p>
           </details>
           <details>
