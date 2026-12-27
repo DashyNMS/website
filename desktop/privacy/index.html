@@ -54,7 +54,7 @@
       <article class="c">
         <div class="text-page">
           <h1>DashyNMS Desktop privacy policy</h1>
-          <p class="updated">Last updated 24 December 2026</p>
+          <p class="updated">Last updated 27 December 2026</p>
 
           <h2 id="s1">The short version</h2>
           <p>
@@ -124,6 +124,11 @@
             <li>
               <strong>Your own model server</strong>, from version 2.1 and only if you set up a local model for
               Intelligence (see below).
+            </li>
+            <li>
+              <strong>The providers of other AI agents</strong>, from version 2.1 and only if you
+              <a href="#other-agents">add DashyNMS's network tools to them</a>. The agent sends its provider what the
+              tools find.
             </li>
             <li><strong>Sentry</strong>, only if you choose to share error reports or usage (see below).</li>
           </ul>
@@ -197,6 +202,33 @@
             their own folders on your computer, and deleting a chat in DashyNMS doesn't remove that copy. Exporting a
             chat saves a file where you choose and sends nothing anywhere.
           </p>
+
+          <h3 id="other-agents">Using DashyNMS's tools from other agents</h3>
+          <p>
+            From version 2.1, you can add DashyNMS's read-only network tools to an AI agent you use outside the app,
+            such as Claude Code, Codex or VS Code, in Settings &rarr; Intelligence &rarr; Other agents. Nothing is added
+            until you choose to.
+          </p>
+          <ul>
+            <li>
+              <strong>What's sent:</strong> what the tools look up when that agent uses them, such as device names,
+              addresses, alerts and log lines, goes to the agent's provider under your agreement with them.
+            </li>
+            <li>
+              <strong>Your passwords and tokens:</strong> DashyNMS never writes them to the agent's settings. While
+              DashyNMS is open and signed in, it gives the tools your connection on this computer, and only to your own
+              user account.
+            </li>
+            <li>
+              <strong>Your settings:</strong> your choice for configuration backups applies here too. With web search
+              off, the agent is asked to keep this data out of web searches, but DashyNMS can't enforce that in another
+              agent.
+            </li>
+            <li>
+              <strong>Stopping:</strong> choose <strong>Remove</strong> beside the agent in the same place, then restart
+              the agent.
+            </li>
+          </ul>
 
           <h2 id="vulnerability-checks">Vulnerability checks, if you turn them on</h2>
           <p>
