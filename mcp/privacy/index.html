@@ -6,7 +6,7 @@
     <title>Privacy policy · DashyNMS MCP</title>
     <meta
       name="description"
-      content="DashyNMS MCP’s privacy policy: no account, no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to."
+      content="DashyNMS MCP’s privacy policy: no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DashyNMS" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Privacy policy · DashyNMS MCP" />
     <meta
       property="og:description"
-      content="DashyNMS MCP’s privacy policy: no account, no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to."
+      content="DashyNMS MCP’s privacy policy: no analytics, no tracking. It reads from your own servers, and its answers go only to the AI app you connect it to."
     />
     <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,45 +23,112 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dashynms.net/mcp/privacy/" />
     <link rel="icon" href="/assets/img/favicon.svg" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
       <div class="w nav">
-        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28" />DashyNMS</a>
         <nav aria-label="Main">
           <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
-          ><a class="btn" href="/#download">Get DashyNMS</a>
+          ><a class="btn" href="/#download"><span>Get<span class="btn-full"> DashyNMS</span></span></a>
         </nav>
       </div>
     </header>
     <nav class="sub" aria-label="MCP">
       <div class="w">
-        <a class="pn" href="/#mcp">MCP</a><a href="/mcp/releases/">Release notes</a><a href="/mcp/support/">Support</a
-        ><a href="/mcp/privacy/" aria-current="page">Privacy</a>
+        <div class="prod-switch" aria-label="Switch product">
+          <a href="/desktop/privacy/">Desktop</a>
+          <a href="/mobile/privacy/">Mobile</a>
+          <a href="/mcp/privacy/" aria-current="true">MCP</a>
+        </div>
+        <div class="page-links">
+          <a href="/mcp/releases/">Release notes</a>
+          <a href="/mcp/support/">Support</a>
+          <a href="/mcp/privacy/" aria-current="page">Privacy</a>
+        </div>
       </div>
     </nav>
     <main id="main" tabindex="-1" class="w r">
       <nav class="toc" aria-label="On this page">
-        <a href="#s1">The short version</a><a href="#s2">Who the server talks to</a
-        ><a href="#s3">Where your answers go</a
-        ><a href="#vulnerability-checks">Vulnerability checks, if you turn them on</a><a href="#s4">User guides</a
-        ><a href="#s5">What the server keeps</a><a href="#s6">Your tokens and passwords</a><a href="#s7">Children</a
-        ><a href="#s8">Changes</a><a href="#s9">Contact</a>
+        <div class="toc-title">On this page</div>
+        <a href="#s1">The short version</a>
+        <a href="#s2">Who the server talks to</a>
+        <a href="#s3">Where your answers go</a>
+        <a href="#vulnerability-checks">Vulnerability checks</a>
+        <a href="#s4">User guides</a>
+        <a href="#s5">What the server keeps</a>
+        <a href="#s6">Your tokens and passwords</a>
+        <a href="#s7">Children</a>
+        <a href="#s8">Changes</a>
+        <a href="#s9">Contact</a>
       </nav>
       <article class="c">
         <div class="text-page">
+          <details class="toc-mob">
+            <summary>On this page</summary>
+            <nav aria-label="On this page">
+              <a href="#s1">The short version</a>
+              <a href="#s2">Who the server talks to</a>
+              <a href="#s3">Where your answers go</a>
+              <a href="#vulnerability-checks">Vulnerability checks</a>
+              <a href="#s4">User guides</a>
+              <a href="#s5">What the server keeps</a>
+              <a href="#s6">Your tokens and passwords</a>
+              <a href="#s7">Children</a>
+              <a href="#s8">Changes</a>
+              <a href="#s9">Contact</a>
+            </nav>
+          </details>
+
           <h1>DashyNMS MCP privacy policy</h1>
-          <p class="updated">Last updated 24 December 2026</p>
+          <p class="updated">Last updated 31 December 2026</p>
+
+          <table class="glance" aria-label="Privacy at a glance">
+            <thead>
+              <tr>
+                <th>What</th>
+                <th>Where it goes</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Telemetry &amp; analytics</strong></td>
+                <td>Nowhere — MCP never phones home or checks for updates</td>
+                <td>None</td>
+              </tr>
+              <tr>
+                <td><strong>Network queries &amp; tokens</strong></td>
+                <td>Your LibreNMS, Unimus and Graylog servers only; tokens read from env</td>
+                <td>Always local</td>
+              </tr>
+              <tr>
+                <td><strong>Tool answers</strong></td>
+                <td>The AI client you connect (secrets redacted before leaving)</td>
+                <td>Under your client's terms</td>
+              </tr>
+              <tr>
+                <td><strong>Firmware vulnerability checks</strong></td>
+                <td>NVD &amp; CISA (vendor, product and firmware versions only)</td>
+                <td>Off until enabled</td>
+              </tr>
+              <tr>
+                <td><strong>Help guide refresh</strong></td>
+                <td>GitHub (public filenames only)</td>
+                <td>Off until enabled</td>
+              </tr>
+            </tbody>
+          </table>
 
           <h2 id="s1">The short version</h2>
           <p>
-            DashyNMS MCP doesn't collect, store or share any of your data with DashyNMS. There's no DashyNMS account, no
-            analytics, no advertising and no tracking. It runs on a machine of yours, reads from your own servers, and
-            hands its answers to the AI client you connected it to. Nothing goes to us. From version 2.1, you can also
-            turn on firmware vulnerability checks, which send your devices' vendor, product and firmware versions to a
-            US government database.
+            DashyNMS MCP doesn't collect, store or share any of your data with DashyNMS. There's no analytics, no
+            advertising and no tracking. It runs on a machine of yours, talks to your own servers, and hands its answers
+            to the AI client you connected it to. Nothing goes to us. From version 2.1, you can also turn on firmware
+            vulnerability checks, which send your devices' vendor, product and firmware versions to a US government
+            database.
           </p>
 
           <h2 id="s2">Who the server talks to</h2>
@@ -202,7 +269,7 @@
           </p>
 
           <h2 id="s7">Children</h2>
-          <p>The server isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
+          <p>The server isn't aimed at children and doesn't knowingly collect anything from anyone.</p>
 
           <h2 id="s8">Changes</h2>
           <p>If this policy changes, the new version will be posted here with a new date.</p>
@@ -221,13 +288,11 @@
         <div class="c">
           <div>
             <b>DashyNMS</b>
-            <p style="max-width: 34ch">
+            <p class="foot-desc">
               Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
             </p>
-            <p style="margin-top: 14px">
-              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
-                >support@dashynms.net</a
-              >
+            <p class="foot-mail">
+              <a href="mailto:support@dashynms.net">support@dashynms.net</a>
             </p>
           </div>
           <div>
@@ -241,7 +306,7 @@
             ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
           </div>
           <div>
-            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            <b>MCP</b><a href="/mcp/support/#setup">Set it up</a><a href="/mcp/releases/">Release notes</a
             ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
           </div>

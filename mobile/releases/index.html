@@ -17,23 +17,31 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dashynms.net/mobile/releases/" />
     <link rel="icon" href="/assets/img/favicon.svg" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
       <div class="w nav">
-        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28" />DashyNMS</a>
         <nav aria-label="Main">
           <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
-          ><a class="btn" href="/#download">Get DashyNMS</a>
+          ><a class="btn" href="/#download"><span>Get<span class="btn-full"> DashyNMS</span></span></a>
         </nav>
       </div>
     </header>
     <nav class="sub" aria-label="Mobile">
       <div class="w">
-        <a class="pn" href="/#mobile">Mobile</a><a href="/mobile/releases/" aria-current="page">Release notes</a
-        ><a href="/mobile/support/">Support</a><a href="/mobile/privacy/">Privacy</a>
+        <div class="prod-switch" aria-label="Switch product">
+          <a href="/desktop/releases/">Desktop</a>
+          <a href="/mobile/releases/" aria-current="true">Mobile</a>
+          <a href="/mcp/releases/">MCP</a>
+        </div>
+        <div class="page-links">
+          <a href="/mobile/releases/" aria-current="page">Release notes</a>
+          <a href="/mobile/support/">Support</a>
+          <a href="/mobile/privacy/">Privacy</a>
+        </div>
       </div>
     </nav>
     <main id="main" tabindex="-1" class="w r one">
@@ -52,13 +60,11 @@
         <div class="c">
           <div>
             <b>DashyNMS</b>
-            <p style="max-width: 34ch">
+            <p class="foot-desc">
               Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
             </p>
-            <p style="margin-top: 14px">
-              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
-                >support@dashynms.net</a
-              >
+            <p class="foot-mail">
+              <a href="mailto:support@dashynms.net">support@dashynms.net</a>
             </p>
           </div>
           <div>
@@ -72,7 +78,7 @@
             ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
           </div>
           <div>
-            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            <b>MCP</b><a href="/mcp/support/#setup">Set it up</a><a href="/mcp/releases/">Release notes</a
             ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
           </div>

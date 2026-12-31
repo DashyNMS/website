@@ -2,7 +2,7 @@
 
 Technical notes for the DashyNMS website. For what the site is, see the [README](../README.md).
 
-Plain HTML and CSS with no build step, published by GitHub Pages. All pages share `assets/css/style.css`. The home page adds `assets/css/home.css` and `assets/js/home.js`.
+Plain HTML and CSS with no build step, published by GitHub Pages. All pages share `assets/css/style.css`. The home page adds `assets/css/home.css` and `assets/js/home.js`. Support pages add `assets/js/site.js` for copy buttons, client set-up tabs and FAQ deep links.
 
 ## Structure
 
@@ -36,6 +36,10 @@ The apps link to some of these pages, so don't move them. `/desktop/`, `/mobile/
 
 `assets/js/home.js` sends section links from earlier versions of the site (`#features`, `#get` and others) to the matching section. The home page must never send visitors to `/desktop/`, `/mobile/` or `/mcp/`, as those redirect back to it.
 
+The alert story draws its chart as you scroll. An inline script in the page's `<head>` adds two classes to `<html>` before the first paint: `js`, and `live` when the visitor hasn't asked for reduced motion. Without `live`, the section is a normal height and the finished chart is shown. Without `js`, the steps are listed with no chart, and every Desktop topic is open.
+
+On narrow screens, the Desktop screenshot stays under the header while the list scrolls.
+
 It also picks the download for the visitor's computer from the latest Desktop release, matching each file by the `data-file` ending on its link. If a release renames its files, update those. Without JavaScript or GitHub, the links lead to the latest release on GitHub.
 
 `assets/img/social.png` (1200 × 630) is the preview image for links to every page. Social sites need a PNG or JPEG, not SVG or WebP.
@@ -46,8 +50,8 @@ It also picks the download for the visitor's computer from the latest Desktop re
 
 ## Screenshots
 
-- **Desktop:** `assets/img/desktop/`, from the desktop repo's `docs/screenshots/`, in two widths.
-- **Mobile:** `assets/img/mobile/`, 780 pixels wide, from the mobile repo's `docs/assets/screenshots/`. `vulnerabilities.webp` is 603 pixels wide, from its `docs/guide/images/`. Leave out any with the Demo badge on the Dashboard, or remove the badge.
+- **Desktop:** `assets/img/desktop/`, from the desktop repo's `docs/screenshots/`, in two widths. `device-graphs.webp` is its `device-graphs-events.png`.
+- **Mobile:** `assets/img/mobile/`, 780 pixels wide, from the mobile repo's `docs/assets/screenshots/iphone-18-pro/`. `intelligence.webp` and `vulnerabilities.webp` are 603 pixels wide, from its `docs/guide/images/`. Leave out any with the Demo badge on the Dashboard, or remove the badge.
 
 Screenshots are WebP. To add one:
 

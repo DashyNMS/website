@@ -6,7 +6,7 @@
     <title>Support · DashyNMS Desktop</title>
     <meta
       name="description"
-      content="Getting started with DashyNMS Desktop, answers to common questions, and how to report a bug or request a feature."
+      content="Answers to common problems, getting started with DashyNMS Desktop, and how to report a bug or request a feature."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DashyNMS" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Support · DashyNMS Desktop" />
     <meta
       property="og:description"
-      content="Getting started with DashyNMS Desktop, answers to common questions, and how to report a bug or request a feature."
+      content="Answers to common problems, getting started with DashyNMS Desktop, and how to report a bug or request a feature."
     />
     <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,38 +23,58 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dashynms.net/desktop/support/" />
     <link rel="icon" href="/assets/img/favicon.svg" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
       <div class="w nav">
-        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28" />DashyNMS</a>
         <nav aria-label="Main">
           <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
-          ><a class="btn" href="/#download">Get DashyNMS</a>
+          ><a class="btn" href="/#download"><span>Get<span class="btn-full"> DashyNMS</span></span></a>
         </nav>
       </div>
     </header>
     <nav class="sub" aria-label="Desktop">
       <div class="w">
-        <a class="pn" href="/#desktop">Desktop</a><a href="/desktop/releases/">Release notes</a
-        ><a href="/desktop/support/" aria-current="page">Support</a><a href="/desktop/privacy/">Privacy</a>
+        <div class="prod-switch" aria-label="Switch product">
+          <a href="/desktop/support/" aria-current="true">Desktop</a>
+          <a href="/mobile/support/">Mobile</a>
+          <a href="/mcp/support/">MCP</a>
+        </div>
+        <div class="page-links">
+          <a href="/desktop/releases/">Release notes</a>
+          <a href="/desktop/support/" aria-current="page">Support</a>
+          <a href="/desktop/privacy/">Privacy</a>
+        </div>
       </div>
     </nav>
     <main id="main" tabindex="-1" class="w r">
       <nav class="toc" aria-label="On this page">
-        <a href="#s1">Getting started</a><a href="#s2">Common questions</a><a href="#s3">Contact</a>
+        <div class="toc-title">On this page</div>
+        <a href="#problems">Common problems</a>
+        <a href="#getting-started">Getting started</a>
+        <a href="#contact">Contact</a>
       </nav>
       <article class="c">
         <div class="text-page">
+          <details class="toc-mob">
+            <summary>On this page</summary>
+            <nav aria-label="On this page">
+              <a href="#problems">Common problems</a>
+              <a href="#getting-started">Getting started</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </details>
+
           <h1>DashyNMS Desktop support</h1>
-          <p class="intro">Stuck, or found a bug? Here’s how to get help.</p>
+          <p class="intro">Stuck, or found a bug? Start with the common problems below, or check the user guide.</p>
 
           <div class="support-cards">
-            <a href="https://github.com/DashyNMS/desktop/releases/latest"
+            <a href="/#download"
               ><strong>Download the latest version</strong
-              ><span>Windows installer, macOS disk images and Linux AppImages on GitHub Releases</span></a
+              ><span>Windows installer, macOS disk images and Linux AppImages</span></a
             >
             <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/README.md"
               ><strong>Read the user guide</strong
@@ -65,7 +85,126 @@
             >
           </div>
 
-          <h2 id="s1">Getting started</h2>
+          <h2 id="problems">Common problems</h2>
+          <div class="faq">
+            <details id="smartscreen">
+              <summary>"Windows says 'Windows protected your PC' when I run the installer."</summary>
+              <p>
+                The Windows installer isn't code-signed, so Microsoft Defender SmartScreen shows a warning the first
+                time you run it. Choose <strong>More info</strong>, then <strong>Run anyway</strong> to continue.
+              </p>
+              <a class="faq-link" href="#smartscreen">Link to this answer</a>
+            </details>
+            <details id="cant-reach">
+              <summary>"It says it can't reach my server."</summary>
+              <p>
+                Check you can open the server's address in a browser on the same computer. If it's only reachable on
+                your office network, connect to the VPN first.
+              </p>
+              <a class="faq-link" href="#cant-reach">Link to this answer</a>
+            </details>
+            <details id="self-signed">
+              <summary>"My server uses a self-signed certificate."</summary>
+              <p>
+                Turn on "Allow untrusted certificate" when signing in. DashyNMS asks before trusting a certificate the
+                normal checks reject, then accepts only that one. Only do this for a server you run yourself.
+              </p>
+              <a class="faq-link" href="#self-signed">Link to this answer</a>
+            </details>
+            <details id="still-running">
+              <summary>"I closed the window but it's still running."</summary>
+              <p>
+                On Windows and macOS that's on purpose: closing the window sends DashyNMS to the notification area or
+                menu bar so it can keep watching for alerts. Right-click the tray icon and choose
+                <strong>Exit</strong> (or <strong>Quit DashyNMS</strong> from the menu bar) to quit. On Linux, closing
+                the window quits the app.
+              </p>
+              <a class="faq-link" href="#still-running">Link to this answer</a>
+            </details>
+            <details id="notifications">
+              <summary>"I'm not getting notifications."</summary>
+              <p>
+                Check notifications are allowed for DashyNMS in your system settings (Windows Settings, macOS System
+                Settings &rarr; Notifications, or <code>libnotify</code> on Linux), and that Focus or Do Not Disturb
+                isn't on. In DashyNMS's own Settings &rarr; Notifications, check quiet hours, and that
+                <strong>Which alerts</strong> isn't leaving out the rule you expected to hear about.
+              </p>
+              <a class="faq-link" href="#notifications">Link to this answer</a>
+            </details>
+            <details id="vulnerabilities">
+              <summary>"How do I check firmware for known vulnerabilities?"</summary>
+              <p>
+                Open <strong>Devices &rarr; Vulnerabilities</strong>, read what's shared and turn checks on. They're off
+                until you do, because they send vendor, product and firmware versions to the US National Vulnerability
+                Database (NVD). <a href="/desktop/privacy/#vulnerability-checks">See exactly what's sent</a>.
+              </p>
+              <p>
+                Checks can't assess every device: some operating systems aren't supported, and some devices don't report
+                a firmware version. Choose <strong>Unsupported</strong> to see which. A match means the version is in
+                the range NVD published, not that the device has been compromised. Check the vendor's advisory before
+                you plan an upgrade.
+              </p>
+              <a class="faq-link" href="#vulnerabilities">Link to this answer</a>
+            </details>
+            <details id="graph-marks">
+              <summary>"What do the marks on my graphs mean?"</summary>
+              <p>
+                They show outages, reboots, port and sensor changes, and alerts from LibreNMS. Graylog messages and
+                Unimus configuration changes appear only if you've set those up. If a source couldn't be read in full, a
+                note says so.
+              </p>
+              <p>
+                On LibreNMS 26.12 or later, choose <strong>Previous period</strong> on a traffic graph to compare it
+                with the period before. Other graphs don't offer this.
+              </p>
+              <a class="faq-link" href="#graph-marks">Link to this answer</a>
+            </details>
+            <details id="transceivers">
+              <summary>"Why can't I see transceivers, PoE or discards?"</summary>
+              <p>
+                These depend on what LibreNMS collects. <strong>Transceivers</strong> needs LibreNMS 26.12 or later.
+                Optical power readings are also in <strong>Health &rarr; dBm</strong>, closest to their limits first.
+              </p>
+              <p>
+                Discards are under a port's graphs, as of LibreNMS's last poll. A dash means LibreNMS doesn't report the
+                value, which isn't the same as zero. <strong>PoE draw</strong> appears only for switches that keep PoE
+                history for each port, and most don't. A switch's overall budget is under <strong>Resources</strong>.
+              </p>
+              <a class="faq-link" href="#transceivers">Link to this answer</a>
+            </details>
+            <details id="startup">
+              <summary>"Can I have it start when I sign in?"</summary>
+              <p>
+                Yes. Turn on <strong>Start DashyNMS when I sign in</strong> in
+                <strong>Settings &rarr; Window and start-up</strong>. This works on Windows, macOS and Linux (outside
+                Flatpak sandboxes).
+              </p>
+              <a class="faq-link" href="#startup">Link to this answer</a>
+            </details>
+            <details id="uninstall">
+              <summary>"How do I remove it completely?"</summary>
+              <p>
+                On Windows, uninstall it from Settings &rarr; Apps and say yes when it asks whether to remove your
+                settings, dashboards, maps and saved sign-in too. On macOS, drag DashyNMS from Applications to the Bin;
+                on Linux, delete the AppImage. See
+                <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md"
+                  >where DashyNMS keeps your data</a
+                >
+                to remove saved folders on macOS and Linux.
+              </p>
+              <a class="faq-link" href="#uninstall">Link to this answer</a>
+            </details>
+            <details id="standalone">
+              <summary>"Do I need DashyNMS Mobile too?"</summary>
+              <p>
+                No. Desktop works on its own with any LibreNMS server. <a href="/#mobile">DashyNMS Mobile</a> is there
+                if you want alerts on your phone as well.
+              </p>
+              <a class="faq-link" href="#standalone">Link to this answer</a>
+            </details>
+          </div>
+
+          <h2 id="getting-started">Getting started</h2>
           <p>
             <strong>What you need:</strong> Windows 10 (version 1809 or later) or Windows 11, macOS 13 Ventura or later
             (Apple silicon or Intel), or Linux with a desktop (x64 or ARM64 AppImage), plus a LibreNMS server you can
@@ -74,8 +213,10 @@
           <p><strong>Installing:</strong></p>
           <ul>
             <li>
-              <strong>Windows:</strong> download <code>DashyNMS-Setup-&lt;version&gt;.exe</code> and run it. It installs
-              for your Windows account only, with no admin rights needed.
+              <strong>Windows:</strong> download <code>DashyNMS-Setup-&lt;version&gt;.exe</code> and run it. Windows may
+              show <strong>Windows protected your PC</strong> because the installer isn't signed — choose
+              <strong>More info</strong>, then <strong>Run anyway</strong>. It installs for your Windows account only,
+              with no admin rights needed.
             </li>
             <li>
               <strong>macOS:</strong> download the signed and notarised disk image for Apple silicon
@@ -107,110 +248,7 @@
             and confirm.
           </p>
 
-          <h2 id="s2">Common questions</h2>
-          <div class="faq">
-            <details>
-              <summary>"It says it can't reach my server."</summary>
-              <p>
-                Check you can open the server's address in a browser on the same computer. If it's only reachable on
-                your office network, connect to the VPN first.
-              </p>
-            </details>
-            <details>
-              <summary>"My server uses a self-signed certificate."</summary>
-              <p>
-                Turn on "Allow untrusted certificate" when signing in. DashyNMS asks before trusting a certificate the
-                normal checks reject, then accepts only that one. Only do this for a server you run yourself.
-              </p>
-            </details>
-            <details>
-              <summary>"I closed the window but it's still running."</summary>
-              <p>
-                On Windows and macOS that's on purpose: closing the window sends DashyNMS to the notification area or
-                menu bar so it can keep watching for alerts. Right-click the tray icon and choose
-                <strong>Exit</strong> (or <strong>Quit DashyNMS</strong> from the menu bar) to quit. On Linux, closing
-                the window quits the app.
-              </p>
-            </details>
-            <details>
-              <summary>"I'm not getting notifications."</summary>
-              <p>
-                Check notifications are allowed for DashyNMS in your system settings (Windows Settings, macOS System
-                Settings &rarr; Notifications, or <code>libnotify</code> on Linux), and that Focus or Do Not Disturb
-                isn't on. In DashyNMS's own Settings &rarr; Notifications, check quiet hours, and that
-                <strong>Which alerts</strong> isn't leaving out the rule you expected to hear about.
-              </p>
-            </details>
-            <details>
-              <summary>"How do I check firmware for known vulnerabilities?"</summary>
-              <p>
-                From version 2.1, open <strong>Devices &rarr; Vulnerabilities</strong>, read what's shared and turn
-                checks on. They're off until you do, because they send vendor, product and firmware versions to the US
-                National Vulnerability Database (NVD).
-                <a href="/desktop/privacy/#vulnerability-checks">See exactly what's sent</a>.
-              </p>
-              <p>
-                Checks can't assess every device: some operating systems aren't supported, and some devices don't report
-                a firmware version. Choose <strong>Unsupported</strong> to see which. A match means the version is in
-                the range NVD published, not that the device has been compromised. Check the vendor's advisory before
-                you plan an upgrade.
-              </p>
-            </details>
-            <details>
-              <summary>"What do the marks on my graphs mean?"</summary>
-              <p>
-                From version 2.1, they show outages, reboots, port and sensor changes, and alerts from LibreNMS. Graylog
-                messages and Unimus configuration changes appear only if you've set those up. If a source couldn't be
-                read in full, a note says so.
-              </p>
-              <p>
-                On LibreNMS 26.12 or later, choose <strong>Previous period</strong> on a traffic graph to compare it
-                with the period before. Other graphs don't offer this.
-              </p>
-            </details>
-            <details>
-              <summary>"Why can't I see transceivers, PoE or discards?"</summary>
-              <p>
-                These need version 2.1, and depend on what LibreNMS collects. <strong>Transceivers</strong> needs
-                LibreNMS 26.12 or later. Optical power readings are also in <strong>Health &rarr; dBm</strong>, closest
-                to their limits first.
-              </p>
-              <p>
-                Discards are under a port's graphs, as of LibreNMS's last poll. A dash means LibreNMS doesn't report the
-                value, which isn't the same as zero. <strong>PoE draw</strong> appears only for switches that keep PoE
-                history for each port, and most don't. A switch's overall budget is under <strong>Resources</strong>.
-              </p>
-            </details>
-            <details>
-              <summary>"Can I have it start when I sign in?"</summary>
-              <p>
-                Yes. Turn on <strong>Start DashyNMS when I sign in</strong> in
-                <strong>Settings &rarr; Window and start-up</strong>. This works on Windows, macOS and Linux (outside
-                Flatpak sandboxes).
-              </p>
-            </details>
-            <details>
-              <summary>"How do I remove it completely?"</summary>
-              <p>
-                On Windows, uninstall it from Settings &rarr; Apps and say yes when it asks whether to remove your
-                settings, dashboards, maps and saved sign-in too. On macOS, drag DashyNMS from Applications to the Bin;
-                on Linux, delete the AppImage. See
-                <a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/reference/your-data.md"
-                  >where DashyNMS keeps your data</a
-                >
-                to remove saved folders on macOS and Linux.
-              </p>
-            </details>
-            <details>
-              <summary>"Do I need DashyNMS Mobile too?"</summary>
-              <p>
-                No. Desktop works on its own with any LibreNMS server. <a href="/#mobile">DashyNMS Mobile</a> is there
-                if you want alerts on your phone as well.
-              </p>
-            </details>
-          </div>
-
-          <h2 id="s3">Contact</h2>
+          <h2 id="contact">Contact</h2>
           <p>
             Report a bug or ask for a feature: <a href="https://github.com/DashyNMS/desktop/issues">GitHub issues</a>.
             For a security problem, see the
@@ -225,13 +263,11 @@
         <div class="c">
           <div>
             <b>DashyNMS</b>
-            <p style="max-width: 34ch">
+            <p class="foot-desc">
               Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
             </p>
-            <p style="margin-top: 14px">
-              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
-                >support@dashynms.net</a
-              >
+            <p class="foot-mail">
+              <a href="mailto:support@dashynms.net">support@dashynms.net</a>
             </p>
           </div>
           <div>
@@ -245,7 +281,7 @@
             ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
           </div>
           <div>
-            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            <b>MCP</b><a href="/mcp/support/#setup">Set it up</a><a href="/mcp/releases/">Release notes</a
             ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
           </div>
@@ -256,5 +292,6 @@
         >
       </div>
     </footer>
+    <script src="/assets/js/site.js" defer></script>
   </body>
 </html>
