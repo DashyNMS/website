@@ -6,7 +6,7 @@
     <title>Support · DashyNMS Mobile</title>
     <meta
       name="description"
-      content="Getting started with DashyNMS Mobile, answers to common questions, and how to report a bug or request a feature."
+      content="Answers to common problems, getting started with DashyNMS Mobile for iPhone and iPad, and how to report a bug or request a feature."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DashyNMS" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Support · DashyNMS Mobile" />
     <meta
       property="og:description"
-      content="Getting started with DashyNMS Mobile, answers to common questions, and how to report a bug or request a feature."
+      content="Answers to common problems, getting started with DashyNMS Mobile for iPhone and iPad, and how to report a bug or request a feature."
     />
     <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,82 +23,112 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dashynms.net/mobile/support/" />
     <link rel="icon" href="/assets/img/favicon.svg" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
       <div class="w nav">
-        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28" />DashyNMS</a>
         <nav aria-label="Main">
           <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
-          ><a class="btn" href="/#download">Get DashyNMS</a>
+          ><a class="btn" href="/#download"><span>Get<span class="btn-full"> DashyNMS</span></span></a>
         </nav>
       </div>
     </header>
     <nav class="sub" aria-label="Mobile">
       <div class="w">
-        <a class="pn" href="/#mobile">Mobile</a><a href="/mobile/releases/">Release notes</a
-        ><a href="/mobile/support/" aria-current="page">Support</a><a href="/mobile/privacy/">Privacy</a>
+        <div class="prod-switch" aria-label="Switch product">
+          <a href="/desktop/support/">Desktop</a>
+          <a href="/mobile/support/" aria-current="true">Mobile</a>
+          <a href="/mcp/support/">MCP</a>
+        </div>
+        <div class="page-links">
+          <a href="/mobile/releases/">Release notes</a>
+          <a href="/mobile/support/" aria-current="page">Support</a>
+          <a href="/mobile/privacy/">Privacy</a>
+        </div>
       </div>
     </nav>
     <main id="main" tabindex="-1" class="w r">
       <nav class="toc" aria-label="On this page">
-        <a href="#s1">Getting started</a><a href="#s2">Common questions</a><a href="#s3">Contact</a>
+        <div class="toc-title">On this page</div>
+        <a href="#problems">Common problems</a>
+        <a href="#getting-started">Getting started</a>
+        <a href="#contact">Contact</a>
       </nav>
       <article class="c">
         <div class="text-page">
+          <details class="toc-mob">
+            <summary>On this page</summary>
+            <nav aria-label="On this page">
+              <a href="#problems">Common problems</a>
+              <a href="#getting-started">Getting started</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </details>
+
           <h1>DashyNMS Mobile support</h1>
-          <p class="intro">Stuck, or found a bug? Here's how to get help.</p>
+          <p class="intro">Stuck, or found a bug? Start with the common problems below, or check the user guide.</p>
 
-          <h2 id="s1">Getting started</h2>
-          <p>
-            <strong>What you need:</strong> a LibreNMS server you can reach from your phone (over your network or a VPN)
-            and an API token.
-          </p>
-          <p>
-            <strong>Creating a token:</strong> in LibreNMS, open your user menu, then go to
-            <strong>API &rarr; API Settings &rarr; Create API access token</strong>. If you don't have access, ask your
-            LibreNMS administrator.
-          </p>
-          <p>
-            <strong>Signing in:</strong> enter the server address (for example
-            <code>https://librenms.example.net</code>) and paste the token, or scan the sign-in QR code from DashyNMS
-            Desktop and confirm on your phone.
-          </p>
+          <div class="support-cards">
+            <a href="https://apps.apple.com/app/dashynms/id6761732613"
+              ><strong>Get it on the App Store</strong
+              ><span>Free for iPhone and iPad on iOS or iPadOS 15 or later</span></a
+            >
+            <a href="https://github.com/DashyNMS/mobile/blob/main/docs/guide/README.md"
+              ><strong>Read the user guide</strong
+              ><span>Signing in, widgets, notifications, maps and troubleshooting</span></a
+            >
+            <a href="https://github.com/DashyNMS/mobile/issues"
+              ><strong>Report a bug or idea</strong><span>GitHub issues, where planned work is tracked too</span></a
+            >
+          </div>
 
-          <h2 id="s2">Common questions</h2>
+          <h2 id="problems">Common problems</h2>
           <div class="faq">
-            <details>
+            <details id="cant-reach">
               <summary>"It says it can't reach my server."</summary>
               <p>
                 Check you can open the server's address in your phone's browser. If it's only reachable on your office
                 network, connect to the VPN first.
               </p>
+              <a class="faq-link" href="#cant-reach">Link to this answer</a>
             </details>
-            <details>
+            <details id="self-signed">
               <summary>"My server uses a self-signed certificate."</summary>
               <p>Turn on "Allow untrusted certificate" when signing in. Only do this for a server you run yourself.</p>
+              <a class="faq-link" href="#self-signed">Link to this answer</a>
             </details>
-            <details>
+            <details id="notifications">
               <summary>"I'm not getting notifications."</summary>
               <p>
                 Check notifications are allowed for DashyNMS in your phone's settings, and that alert notifications are
                 on in the app's Settings. The app checks for new alerts in the background as often as your phone allows,
                 so a notification can take a few minutes to arrive.
               </p>
+              <a class="faq-link" href="#notifications">Link to this answer</a>
             </details>
-            <details>
+            <details id="intelligence">
+              <summary>"Why isn't Intelligence available on my phone?"</summary>
+              <p>
+                Mobile Intelligence runs on-device using Apple Intelligence, so it requires a supported iPhone or iPad
+                running <strong>iOS or iPadOS 26 or later</strong> with Apple Intelligence turned on. In demo mode, the
+                suggested questions work on any device.
+              </p>
+              <a class="faq-link" href="#intelligence">Link to this answer</a>
+            </details>
+            <details id="widgets">
               <summary>"The widgets are empty."</summary>
               <p>Open the app once after installing so it can run its first alert check.</p>
+              <a class="faq-link" href="#widgets">Link to this answer</a>
             </details>
-            <details>
+            <details id="vulnerabilities">
               <summary>"How do I check firmware for known vulnerabilities?"</summary>
               <p>
-                From version 2.1, open <strong>More &rarr; Vulnerabilities</strong>, read what's shared and turn checks
-                on. They're off until you do, because they send vendor, product and firmware versions to the US National
-                Vulnerability Database (NVD).
-                <a href="/mobile/privacy/#vulnerability-checks">See exactly what's sent</a>.
+                Open <strong>More &rarr; Vulnerabilities</strong>, read what's shared and turn checks on. They're off
+                until you do, because they send vendor, product and firmware versions to the US National Vulnerability
+                Database (NVD). <a href="/mobile/privacy/#vulnerability-checks">See exactly what's sent</a>.
               </p>
               <p>
                 Checks can't assess every device: some operating systems aren't supported, and some devices don't report
@@ -106,25 +136,26 @@
                 range NVD published, not that the device has been compromised. Check the vendor's advisory before you
                 plan an upgrade.
               </p>
+              <a class="faq-link" href="#vulnerabilities">Link to this answer</a>
             </details>
-            <details>
+            <details id="graph-marks">
               <summary>"What do the marks under my graphs mean?"</summary>
               <p>
-                From version 2.1, they show outages, reboots, port and sensor changes, and alerts from LibreNMS. Graylog
-                messages and Unimus configuration changes appear only if you've set those up. If a source couldn't be
-                read in full, the app says so.
+                They show outages, reboots, port and sensor changes, and alerts from LibreNMS. Graylog messages and
+                Unimus configuration changes appear only if you've set those up. If a source couldn't be read in full,
+                the app says so.
               </p>
               <p>
                 On LibreNMS 26.12 or later, turn on <strong>Compare with previous</strong> on a traffic graph to compare
                 it with the period before.
               </p>
+              <a class="faq-link" href="#graph-marks">Link to this answer</a>
             </details>
-            <details>
+            <details id="transceivers">
               <summary>"Why can't I see transceivers, PoE or discards?"</summary>
               <p>
-                These need version 2.1, and depend on what LibreNMS collects. A device's transceivers page needs
-                LibreNMS 26.12 or later. Optical power readings are also in <strong>Health &rarr; dBm</strong>, closest
-                to their limits first.
+                These depend on what LibreNMS collects. A device's transceivers page needs LibreNMS 26.12 or later.
+                Optical power readings are also in <strong>Health &rarr; dBm</strong>, closest to their limits first.
               </p>
               <p>
                 Discards are on a port's <strong>Errors</strong> graph, under <strong>Series</strong>, as of LibreNMS's
@@ -132,24 +163,52 @@
                 <strong>PoE draw</strong> has history only for switches that keep it for each port. A switch's overall
                 budget is under <strong>Resources</strong>.
               </p>
+              <a class="faq-link" href="#transceivers">Link to this answer</a>
             </details>
-            <details>
+            <details id="custom-maps">
               <summary>"Where are my custom maps?"</summary>
               <p>
                 Custom maps are only in <a href="/#desktop">DashyNMS Desktop</a>. Mobile has the network map and the
                 geographical map.
               </p>
+              <a class="faq-link" href="#custom-maps">Link to this answer</a>
             </details>
-            <details>
+            <details id="standalone">
               <summary>"Can I use it without DashyNMS Desktop?"</summary>
               <p>
                 Yes. The app works on its own with any LibreNMS server. <a href="/#desktop">DashyNMS Desktop</a> is
                 there if you want it on your computer too.
               </p>
+              <a class="faq-link" href="#standalone">Link to this answer</a>
             </details>
           </div>
 
-          <h2 id="s3">Contact</h2>
+          <h2 id="getting-started">Getting started</h2>
+          <p>
+            <strong>What you need:</strong> an iPhone or iPad running <strong>iOS or iPadOS 15 or later</strong>
+            (Mobile Intelligence requires Apple Intelligence on iOS or iPadOS 26 or later), and a LibreNMS server you
+            can reach from your device over your network or a VPN.
+          </p>
+          <p>
+            <strong>Sign in with LibreNMS:</strong> open DashyNMS, enter your server address (for example
+            <code>https://librenms.example.net</code>) and choose <strong>Sign in with LibreNMS</strong>. Log in on your
+            server's usual page and DashyNMS creates its own API token. This needs LibreNMS 26.4 or later over HTTPS.
+            No server to hand? Choose <strong>Try the demo</strong> on the sign-in screen.
+          </p>
+          <p>
+            <strong>Using an API token instead:</strong> in LibreNMS, open the settings menu, then
+            <strong>API &rarr; API Tokens</strong>, and create one (or choose
+            <strong>Open the API Tokens page</strong> in the app). Then choose
+            <strong>Use an API token instead</strong> and paste it. If you don't have access, ask your LibreNMS
+            administrator.
+          </p>
+          <p>
+            <strong>Signing in from DashyNMS Desktop:</strong> on your computer, open
+            <strong>Settings &rarr; Server</strong> and choose <strong>Show</strong> under
+            <strong>Sign in DashyNMS Mobile</strong>, then scan the QR code with your phone's camera and confirm.
+          </p>
+
+          <h2 id="contact">Contact</h2>
           <p>
             Report a bug or ask for a feature: <a href="https://github.com/DashyNMS/mobile/issues">GitHub issues</a>.
           </p>
@@ -162,13 +221,11 @@
         <div class="c">
           <div>
             <b>DashyNMS</b>
-            <p style="max-width: 34ch">
+            <p class="foot-desc">
               Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
             </p>
-            <p style="margin-top: 14px">
-              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
-                >support@dashynms.net</a
-              >
+            <p class="foot-mail">
+              <a href="mailto:support@dashynms.net">support@dashynms.net</a>
             </p>
           </div>
           <div>
@@ -182,7 +239,7 @@
             ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
           </div>
           <div>
-            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            <b>MCP</b><a href="/mcp/support/#setup">Set it up</a><a href="/mcp/releases/">Release notes</a
             ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
           </div>
@@ -193,5 +250,6 @@
         >
       </div>
     </footer>
+    <script src="/assets/js/site.js" defer></script>
   </body>
 </html>

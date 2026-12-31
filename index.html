@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>DashyNMS: Your LibreNMS, wherever you are</title>
+    <title>DashyNMS: The network monitor you wish you had</title>
     <meta
       name="description"
-      content="Check LibreNMS alerts, devices and logs from Windows, macOS, Linux, iPhone, iPad or an MCP client."
+      content="Free, open-source LibreNMS apps for Windows, macOS, Linux, iPhone and iPad, and an MCP server so your AI assistant can answer questions about your network."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DashyNMS" />
     <meta property="og:url" content="https://dashynms.net/" />
-    <meta property="og:title" content="DashyNMS: Your LibreNMS, wherever you are" />
+    <meta property="og:title" content="DashyNMS: The network monitor you wish you had" />
     <meta
       property="og:description"
-      content="Check LibreNMS alerts, devices and logs from Windows, macOS, Linux, iPhone, iPad or an MCP client."
+      content="Free, open-source LibreNMS apps for Windows, macOS, Linux, iPhone and iPad, and an MCP server so your AI assistant can answer questions about your network."
     />
     <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,212 +23,233 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dashynms.net/" />
     <link rel="icon" href="/assets/img/favicon.svg" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
-    <link rel="stylesheet" href="/assets/css/home.css" />
+    <link rel="preload" href="/assets/fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="stylesheet" href="/assets/css/style.css?v=3" />
+    <link rel="stylesheet" href="/assets/css/home.css?v=3" />
   </head>
   <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol
+        id="i0"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.8"
+      >
+        <rect x="3" y="14" width="42" height="20" rx="4" />
+        <path d="M10 21v6M17 21v6M24 21v6M31 21v6M38 21v6" />
+      </symbol>
+      <symbol
+        id="i1"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.8"
+      >
+        <circle cx="24" cy="24" r="19" />
+        <path d="M24 20V10m-4 4 4-4 4 4M24 28v10m-4-4 4 4 4-4M9 24h9m-4-4 4 4-4 4M39 24h-9m4-4-4 4 4 4" />
+      </symbol>
+      <symbol
+        id="i2"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.8"
+      >
+        <rect x="5" y="8" width="38" height="32" rx="3" />
+        <path
+          d="M5 18.7h38M5 29.3h38M18 8v10.7M31 8v10.7M12 18.7v10.6M24.500 18.700v10.600M37 18.700v10.600M18 29.300V40M31 29.300V40"
+        />
+      </symbol>
+      <symbol
+        id="i3"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.8"
+      >
+        <path d="M6 20a26 26 0 0 1 36 0M12.500 27a16.500 16.500 0 0 1 23 0M18.500 33.500a8 8 0 0 1 11 0" />
+        <circle cx="24" cy="39" r="1.500" />
+      </symbol>
+      <symbol
+        id="i4"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.8"
+      >
+        <rect x="6" y="7" width="36" height="10" rx="2.500" />
+        <rect x="6" y="19" width="36" height="10" rx="2.500" />
+        <rect x="6" y="31" width="36" height="10" rx="2.500" />
+        <path d="M12 12h.1M12 24h.1M12 36h.1M24 12h12M24 24h12M24 36h12" />
+      </symbol>
+      <symbol
+        id="i5"
+        viewBox="0 0 48 48"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.8"
+      >
+        <rect x="9" y="7" width="30" height="36" rx="4" />
+        <path d="M18 3v4M30 3v4M26 14l-8 12h12l-8 11" />
+      </symbol>
+      <symbol
+        id="dl"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.8"
+      >
+        <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" />
+      </symbol>
+      <symbol
+        id="ph"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="1.7"
+      >
+        <rect x="5" y="1.75" width="10" height="16.5" rx="2.5" />
+        <path d="M8.5 4.25h3" stroke-width="1.6" />
+        <path d="M8.5 15.75h3" stroke-width="1.6" />
+      </symbol>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
       <div class="w nav">
-        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28" />DashyNMS</a>
         <nav aria-label="Main">
-          <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
-          ><a class="btn" href="/#download">Get DashyNMS</a>
+          <a href="#desktop">Desktop</a><a href="#mobile">Mobile</a><a href="#mcp">MCP</a
+          ><a class="btn" href="#download"><span>Get<span class="btn-full"> DashyNMS</span></span></a>
         </nav>
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <section class="w hd">
-        <h1>Your LibreNMS,<br />wherever<br />you are.</h1>
-        <p class="lede">
-          <b>Works with your existing server.</b> Check alerts, devices and logs from your desk or your phone. No
-          account and no tracking.
-        </p>
-        <div class="cta">
-          <a class="btn p" data-dl href="#download"
-            ><svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg
-            ><span>Download</span></a
-          ><a class="btn s" data-ios href="https://apps.apple.com/app/dashynms/id6761732613"
-            ><svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="5.5" y="2" width="9" height="16" rx="2.2" />
-              <path d="M9 15.4h2" /></svg
-            >iPhone and iPad</a
-          ><a class="btn s" href="#mcp">MCP</a>
+      <section class="hero">
+        <div class="w">
+          <h1>The network monitor you wish you had.</h1>
+          <p class="lede">
+            <b>DashyNMS gives LibreNMS proper apps</b> for your desk and your phone, and lets your AI assistant ask it
+            questions. Free, open source, and nothing to install on your server.
+          </p>
+          <div class="get">
+            <a class="btn p" data-dl href="#download"
+              ><svg aria-hidden="true"><use href="#dl" /></svg><span>Download</span></a
+            ><a class="btn s" data-ios href="https://apps.apple.com/app/dashynms/id6761732613"
+              ><svg aria-hidden="true"><use href="#ph" /></svg>iPhone and iPad</a
+            ><a class="btn s" href="#mcp">MCP</a>
+          </div>
+          <p class="hero-note">
+            Free &amp; MIT open source · No server to hand? Choose <b>Try the demo</b> inside Desktop or Mobile.
+          </p>
         </div>
-        <a class="tl" href="#download">Windows, macOS and Linux</a>
-        <div class="win d">
-          <img
-            src="/assets/img/desktop/dashboard.webp"
-            srcset="/assets/img/desktop/dashboard-1120.webp 1120w, /assets/img/desktop/dashboard.webp 1920w"
-            sizes="(max-width:800px) 720px, 1120px"
-            width="1920"
-            height="1080"
-            alt="DashyNMS Desktop dashboard"
-          />
+        <div class="w art">
+          <div class="shot">
+            <img
+              src="/assets/img/desktop/dashboard.webp"
+              srcset="/assets/img/desktop/dashboard-1120.webp 1120w, /assets/img/desktop/dashboard.webp 1920w"
+              sizes="(max-width:800px) 1100px, 1500px"
+              width="1920"
+              height="1080"
+              alt="DashyNMS Desktop dashboard"
+            />
+          </div>
+          <div class="phone">
+            <img
+              src="/assets/img/mobile/dashboard.webp"
+              width="780"
+              height="1696"
+              alt="DashyNMS Mobile showing the same alerts"
+            />
+          </div>
+          <div class="tile crit t0">
+            <svg aria-hidden="true"><use href="#i0" /></svg>
+          </div>
+          <div class="tile crit t1">
+            <svg aria-hidden="true"><use href="#i1" /></svg>
+          </div>
+          <div class="tile warn t2">
+            <svg aria-hidden="true"><use href="#i2" /></svg>
+          </div>
+          <div class="tile warn t3">
+            <svg aria-hidden="true"><use href="#i3" /></svg>
+          </div>
+          <div class="tile ack t4">
+            <svg aria-hidden="true"><use href="#i4" /></svg>
+          </div>
+          <div class="tile ok t5">
+            <svg aria-hidden="true"><use href="#i5" /></svg>
+          </div>
         </div>
-        <div class="phone ph">
-          <img
-            src="/assets/img/mobile/dashboard.webp"
-            width="780"
-            height="1696"
-            alt="DashyNMS Mobile showing the same alerts"
-          />
-        </div>
-        <i class="an an0" data-r="-14"></i><i class="an an1" data-r="9"></i><i class="an an2" data-r="-6"></i
-        ><i class="an an3" data-r="12"></i><i class="an an4" data-r="-10"></i><i class="an an5" data-r="10"></i>
       </section>
-      <section class="w why">
-        <h2 class="big"><span>Know what is</span><span>wrong, and why.</span></h2>
-        <p>Every open alert in one list, with the rule and values that tripped it.</p>
-        <ul>
-          <li style="--s: 132px; --mt: 0px">
-            <div class="slot">
-              <div class="tile crit" data-a="0" style="--r: -7deg">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.800"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="14" width="42" height="20" rx="4" />
-                  <path d="M10 21v6M17 21v6M24 21v6M31 21v6M38 21v6" />
-                </svg>
-              </div>
+
+      <section class="story" data-s="1" aria-label="One alert, start to finish">
+        <div class="w stage">
+          <h2><span>It's 3 a.m.</span><span>One switch is too hot.</span></h2>
+          <div class="plot" aria-hidden="true">
+            <svg id="line"></svg>
+            <div class="tile rider">
+              <svg aria-hidden="true"><use href="#i0" /></svg>
             </div>
-            <b>core-sw-02</b><span>Inlet 71 °C, limit 70 °C</span>
-          </li>
-          <li style="--s: 104px; --mt: 54px">
-            <div class="slot">
-              <div class="tile crit" data-a="1" style="--r: 6deg">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.800"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="24" cy="24" r="19" />
-                  <path d="M24 20V10m-4 4 4-4 4 4M24 28v10m-4-4 4 4 4-4M9 24h9m-4-4 4 4-4 4M39 24h-9m4-4-4 4 4 4" />
-                </svg>
-              </div>
-            </div>
-            <b>bristol-rtr-01</b><span>Down, no ICMP response</span>
-          </li>
-          <li style="--s: 90px; --mt: 10px">
-            <div class="slot">
-              <div class="tile warn" data-a="2" style="--r: -5deg">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.800"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="5" y="8" width="38" height="32" rx="3" />
-                  <path
-                    d="M5 18.7h38M5 29.3h38M18 8v10.7M31 8v10.7M12 18.7v10.6M24.500 18.700v10.600M37 18.700v10.600M18 29.300V40M31 29.300V40"
-                  />
-                </svg>
-              </div>
-            </div>
-            <b>edge-fw-01</b><span>Port errors rising</span>
-          </li>
-          <li style="--s: 112px; --mt: 64px">
-            <div class="slot">
-              <div class="tile warn" data-a="3" style="--r: 8deg">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.800"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 20a26 26 0 0 1 36 0M12.500 27a16.500 16.500 0 0 1 23 0M18.500 33.500a8 8 0 0 1 11 0" />
-                  <circle cx="24" cy="39" r="1.500" />
-                </svg>
-              </div>
-            </div>
-            <b>ap-lobby-3</b><span>Wireless signal below threshold</span>
-          </li>
-          <li style="--s: 84px; --mt: 22px">
-            <div class="slot">
-              <div class="tile ack" data-a="4" style="--r: -9deg">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.800"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="6" y="7" width="36" height="10" rx="2.500" />
-                  <rect x="6" y="19" width="36" height="10" rx="2.500" />
-                  <rect x="6" y="31" width="36" height="10" rx="2.500" />
-                  <path d="M12 12h.1M12 24h.1M12 36h.1M24 12h12M24 24h12M24 36h12" />
-                </svg>
-              </div>
-            </div>
-            <b>esx-02</b><span>Storage over 85%, acknowledged</span>
-          </li>
-          <li style="--s: 96px; --mt: 70px">
-            <div class="slot">
-              <div class="tile ok" data-a="5" style="--r: 5deg">
-                <svg
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.800"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="9" y="7" width="30" height="36" rx="4" />
-                  <path d="M18 3v4M30 3v4M26 14l-8 12h12l-8 11" />
-                </svg>
-              </div>
-            </div>
-            <b>dc-ups-1</b><span>Up</span>
-          </li>
-        </ul>
+          </div>
+          <ol class="beats">
+            <li class="now"><b>71 °C</b><span>Example: core-sw-02 inlet</span></li>
+            <li class="beat on">
+              <time>03:12</time>
+              <h3>It goes over.</h3>
+              <p>The alert fires, with the rule and the reading that tripped it.</p>
+            </li>
+            <li class="beat">
+              <time>03:14</time>
+              <h3>You acknowledge it.</h3>
+              <p>You check it and acknowledge it. On your phone. Horizontal. One eye open.</p>
+            </li>
+            <li class="beat">
+              <time>03:15</time>
+              <h3>Nobody else gets up.</h3>
+              <p>Your team sees it's yours, and goes back to sleep.</p>
+            </li>
+            <li class="beat">
+              <time>03:41</time>
+              <h3>It clears.</h3>
+              <p>DashyNMS tells you that too. The redundant fan finally earned its keep.</p>
+            </li>
+          </ol>
+        </div>
       </section>
-      <section class="w ds" id="desktop">
-        <h2 class="big"><span>Close the</span><span>browser tab.</span></h2>
-        <p class="in">
-          DashyNMS Desktop polls for you from the tray or menu bar, and notifies you when something changes.
+
+      <section class="w desk" id="desktop">
+        <h2>Close the browser tab.</h2>
+        <p>
+          Yes, that one. And the four behind it. DashyNMS Desktop polls from the tray or menu bar and notifies you when
+          something changes.
         </p>
         <div class="tour">
           <div>
             <div class="tb">
               <button type="button" aria-expanded="true" aria-controls="t0" data-n="0">Dashboard</button>
               <div class="tx" id="t0">
-                <p>Arrange widgets for alerts, devices, sensors, graphs and logs, then drag and resize them to suit.</p>
+                <p>Pick widgets for alerts, devices, sensors, graphs and logs, then drag and resize them to suit.</p>
               </div>
             </div>
             <div class="tb">
@@ -243,7 +264,8 @@
               <button type="button" aria-expanded="false" aria-controls="t2" data-n="2">Devices</button>
               <div class="tx" id="t2">
                 <p>
-                  Status, ports, sensors, neighbours and logs on one screen. Open SSH, Telnet or the web from there.
+                  Status, ports, sensors, neighbours and logs on one screen. Open SSH, Telnet or the device's own web
+                  page from there.
                 </p>
               </div>
             </div>
@@ -251,8 +273,8 @@
               <button type="button" aria-expanded="false" aria-controls="t3" data-n="3">Graphs</button>
               <div class="tx" id="t3">
                 <p>
-                  From version 2.1, outages, reboots, port changes and alerts are marked on a device's graphs. Add
-                  Graylog and Unimus events if you use them.
+                  Outages, reboots, port changes and alerts are marked on a device's graphs. Add Graylog and Unimus
+                  events if you use them.
                 </p>
               </div>
             </div>
@@ -268,16 +290,16 @@
             <div class="tb">
               <button type="button" aria-expanded="false" aria-controls="t5" data-n="5">Network Search</button>
               <div class="tx" id="t5">
-                <p>Look up an IP, subnet, MAC address or name and see the switch and port it plugs into.</p>
+                <p>Look up an IP, subnet, MAC address or name and see where it connects, down to the switch port.</p>
               </div>
             </div>
           </div>
-          <div class="scr">
+          <div class="scr" data-n="0">
             <div class="win">
               <img
                 src="/assets/img/desktop/dashboard.webp"
                 srcset="/assets/img/desktop/dashboard-1120.webp 1120w, /assets/img/desktop/dashboard.webp 1920w"
-                sizes="(max-width:800px) 720px, 1120px"
+                sizes="(max-width:800px) 620px, (max-width:1300px) 70vw, 884px"
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Dashboard"
@@ -285,7 +307,7 @@
               /><img
                 src="/assets/img/desktop/alerts.webp"
                 srcset="/assets/img/desktop/alerts-1120.webp 1120w, /assets/img/desktop/alerts.webp 1920w"
-                sizes="(max-width:800px) 720px, 1120px"
+                sizes="(max-width:800px) 620px, (max-width:1300px) 70vw, 884px"
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Alerts"
@@ -297,7 +319,7 @@
                   /assets/img/desktop/device-overview-1120.webp 1120w,
                   /assets/img/desktop/device-overview.webp      1920w
                 "
-                sizes="(max-width:800px) 720px, 1120px"
+                sizes="(max-width:800px) 620px, (max-width:1300px) 70vw, 884px"
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Devices"
@@ -306,7 +328,7 @@
               /><img
                 src="/assets/img/desktop/device-graphs.webp"
                 srcset="/assets/img/desktop/device-graphs-1120.webp 1120w, /assets/img/desktop/device-graphs.webp 1920w"
-                sizes="(max-width:800px) 720px, 1120px"
+                sizes="(max-width:800px) 620px, (max-width:1300px) 70vw, 884px"
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Graphs"
@@ -315,7 +337,7 @@
               /><img
                 src="/assets/img/desktop/network-map.webp"
                 srcset="/assets/img/desktop/network-map-1120.webp 1120w, /assets/img/desktop/network-map.webp 1920w"
-                sizes="(max-width:800px) 720px, 1120px"
+                sizes="(max-width:800px) 620px, (max-width:1300px) 70vw, 884px"
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Maps"
@@ -327,7 +349,7 @@
                   /assets/img/desktop/network-search-1120.webp 1120w,
                   /assets/img/desktop/network-search.webp      1920w
                 "
-                sizes="(max-width:800px) 720px, 1120px"
+                sizes="(max-width:800px) 620px, (max-width:1300px) 70vw, 884px"
                 width="1920"
                 height="1080"
                 alt="DashyNMS Desktop: Network Search"
@@ -335,295 +357,149 @@
                 hidden
               />
             </div>
-            <div
-              class="toast"
-              role="img"
-              aria-label="Example notification: core-sw-02, sensor over limit, with an Acknowledge button"
-            >
-              <div class="h"><img src="/assets/img/favicon.svg" alt="" />DashyNMS<i>now</i></div>
+            <div class="toast" role="group" aria-label="Example notification">
+              <div class="h"><img src="/assets/img/favicon.svg" alt="" width="18" height="18" />DashyNMS<i>now</i></div>
               <b>core-sw-02</b>
-              <p>Sensor over limit</p>
-              <div class="a"><span>Acknowledge</span><span>Open</span></div>
+              <p id="ackmsg" aria-live="polite">Sensor over limit</p>
+              <button type="button" id="ack">Acknowledge</button>
             </div>
+          </div>
+        </div>
+        <div class="extras" aria-label="More in DashyNMS Desktop">
+          <div>
+            <h3>Intelligence</h3>
+            <p>Ask questions about your network or build dashboards using ChatGPT, Claude, Codex, Copilot, Gemini or a local model.</p>
+          </div>
+          <div>
+            <h3>Vulnerability checks</h3>
+            <p>Match device firmware against NVD and CISA KEV to see what needs patching first.</p>
+          </div>
+          <div>
+            <h3>Alert rules</h3>
+            <p>Inspect and edit LibreNMS alert rules directly from Desktop, without hunting through browser menus.</p>
+          </div>
+          <div>
+            <h3>Logs</h3>
+            <p>Browse the event log, alert history and Graylog messages together, filtered by device or severity.</p>
           </div>
         </div>
         <div class="cta">
           <a class="btn p" data-dl href="#download"
-            ><svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg
-            ><span>Download</span></a
+            ><svg aria-hidden="true"><use href="#dl" /></svg><span>Download</span></a
           ><a class="btn s" href="/desktop/releases/"
-            ><span>What's new in <span data-release-version="DashyNMS/desktop">v2.0.0</span></span></a
+            ><span>What's new in <span data-release-version="DashyNMS/desktop">v2.1.0</span></span></a
           >
         </div>
       </section>
-      <section class="w go" id="mobile">
-        <h2>Everything you check at your desk, on your phone.</h2>
-        <p>Acknowledge an alert on your phone and your team sees it in LibreNMS and on Desktop.</p>
-        <div class="ps">
-          <div style="--r: -6deg; --y: 120px">
-            <h3>Acknowledge alerts anywhere.</h3>
-            <div class="phone">
-              <img loading="lazy" src="/assets/img/mobile/alerts.webp" width="780" height="1696" alt="Alerts" />
-            </div>
+
+      <section class="sofa" id="mobile">
+        <div class="w">
+          <div class="split">
+            <h2>Check the network. Stay on the sofa.</h2>
+            <p>Alerts, devices, sensors and maps on your phone. Acknowledge an alert and your whole team sees it.</p>
           </div>
-          <div style="--r: 3deg; --y: 0px">
-            <h3>Ask on your device.</h3>
-            <div class="phone">
-              <img
-                loading="lazy"
-                src="/assets/img/mobile/intelligence.webp"
-                width="780"
-                height="1696"
-                alt="Intelligence"
-              />
-            </div>
+          <div class="row" tabindex="0" role="region" aria-label="Mobile screenshots">
+            <figure>
+              <figcaption>Acknowledge alerts anywhere.</figcaption>
+              <div class="phone">
+                <img
+                  loading="lazy"
+                  src="/assets/img/mobile/alerts.webp"
+                  width="780"
+                  height="1696"
+                  alt="Alerts in DashyNMS Mobile"
+                />
+              </div>
+            </figure>
+            <figure>
+              <figcaption>
+                Ask your phone what's down.<span class="cap-note">Requires Apple Intelligence on iOS / iPadOS 26+.</span>
+              </figcaption>
+              <div class="phone">
+                <img
+                  loading="lazy"
+                  src="/assets/img/mobile/intelligence.webp"
+                  width="603"
+                  height="1311"
+                  alt="Intelligence in DashyNMS Mobile"
+                />
+              </div>
+            </figure>
+            <figure>
+              <figcaption>See how it all connects.</figcaption>
+              <div class="phone">
+                <img
+                  loading="lazy"
+                  src="/assets/img/mobile/network-map.webp"
+                  width="780"
+                  height="1696"
+                  alt="Network map in DashyNMS Mobile"
+                />
+              </div>
+            </figure>
+            <figure>
+              <figcaption>Know what to patch first.</figcaption>
+              <div class="phone">
+                <img
+                  loading="lazy"
+                  src="/assets/img/mobile/vulnerabilities.webp"
+                  width="603"
+                  height="1311"
+                  alt="Vulnerabilities in DashyNMS Mobile"
+                />
+              </div>
+            </figure>
           </div>
-          <div style="--r: -2deg; --y: 150px">
-            <h3>See how it all connects.</h3>
-            <div class="phone">
-              <img
-                loading="lazy"
-                src="/assets/img/mobile/network-map.webp"
-                width="780"
-                height="1696"
-                alt="Network map"
-              />
-            </div>
+          <div class="cta">
+            <a class="btn" href="https://apps.apple.com/app/dashynms/id6761732613"
+              ><svg aria-hidden="true"><use href="#ph" /></svg>Get it on the App Store</a
+            ><span>Free on the App Store for iPhone and iPad (iOS / iPadOS 15 or later).</span>
           </div>
-          <div style="--r: 7deg; --y: 40px">
-            <h3>Know what to patch first.</h3>
-            <div class="phone">
-              <img
-                loading="lazy"
-                src="/assets/img/mobile/vulnerabilities.webp"
-                width="603"
-                height="1311"
-                alt="Vulnerabilities"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="cta">
-          <a class="btn p" href="https://apps.apple.com/app/dashynms/id6761732613"
-            ><svg
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="5.5" y="2" width="9" height="16" rx="2.2" />
-              <path d="M9 15.4h2" /></svg
-            >Get it on the App Store</a
-          ><span class="nt">For iPhone and iPad. Android coming later.</span>
         </div>
       </section>
+
       <section class="w ask" id="mcp">
         <div>
-          <h2>Ask about your LibreNMS network.</h2>
+          <h2>Ask what broke. Get a straight answer.</h2>
           <p class="lede">
-            <b>Read-only.</b> Let Claude, Codex, VS Code, Cursor or any MCP client answer questions from LibreNMS, with
-            evidence beside every answer.
+            <b>Bring your own AI.</b> Claude, Codex, VS Code, Cursor or any MCP client can answer questions about your
+            network — combining LibreNMS alerts, Unimus config diffs and Graylog logs with evidence.
           </p>
           <div class="cmd">
-            <code>docker pull ghcr.io/dashynms/mcp:latest</code><button type="button" data-copy>Copy</button>
+            <code>claude mcp add dashynms -- docker run -i --rm --env-file ~/dashynms.env ghcr.io/dashynms/mcp:latest</code
+            ><button type="button" data-copy>Copy</button>
           </div>
           <p class="lk">
-            <a href="/mcp/support/">Set-up guide</a
+            <a href="/mcp/support/#setup">Set-up guide for all clients</a
             ><a href="https://github.com/DashyNMS/mcp/releases/latest">Download a binary</a>
           </p>
         </div>
-        <div class="chat" role="img" aria-label="Example conversation about core-sw-02">
-          <div class="q">What's wrong with core-sw-02?</div>
-          <p class="t">device_health <span>core-sw-02</span></p>
-          <p>Inlet temperature is over its limit: 71 °C against 70 °C. The alert fired 2 minutes ago.</p>
-        </div>
-      </section>
-      <section class="w up">
-        <h2 class="big"><span>Running in</span><span>a minute.</span></h2>
-        <ol>
-          <li style="--y: 0px">
-            <h3>Install</h3>
-            <p>There's nothing to add to your server. Get the app for your computer, iPhone or iPad.</p>
-          </li>
-          <li style="--y: 48px">
-            <h3>Sign in</h3>
-            <p>
-              Enter your LibreNMS address and sign in, or paste an API token. Scan a QR code from Desktop to sign in on
-              your phone.
-            </p>
-          </li>
-          <li style="--y: 96px">
-            <h3>Get on with your day</h3>
-            <p>DashyNMS keeps checking and tells you when an alert fires or clears.</p>
-          </li>
-        </ol>
-        <p class="dm">
-          <b>No server to hand?</b> Choose Try the demo when you open the app to explore an example network.
-        </p>
-      </section>
-      <section class="w dl" id="download">
-        <h2>Get DashyNMS.</h2>
-        <p class="lede">
-          Use one on its own, or run all three together. They share the same engine, so they agree on what's up, what's
-          down and what's alerting.
-        </p>
-        <div class="dg">
-          <div>
-            <h3>Desktop</h3>
-            <p class="v">
-              <span data-release-version="DashyNMS/desktop">v2.0.0</span> for Windows 10 or later, macOS 13 or later,
-              and Linux
-            </p>
-            <a class="fl" data-os="windows" data-file=".exe" href="https://github.com/DashyNMS/desktop/releases/latest"
-              ><b>Windows</b><span>Installer, no admin rights needed</span><i>88 MB</i
-              ><svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg></a
-            ><a
-              class="fl"
-              data-os="mac-arm"
-              data-file="osx-arm64.dmg"
-              href="https://github.com/DashyNMS/desktop/releases/latest"
-              ><b>macOS, Apple silicon</b><span>Signed disk image</span><i>89 MB</i
-              ><svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg></a
-            ><a
-              class="fl"
-              data-os="mac-x64"
-              data-file="osx-x64.dmg"
-              href="https://github.com/DashyNMS/desktop/releases/latest"
-              ><b>macOS, Intel</b><span>Signed disk image</span><i>93 MB</i
-              ><svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg></a
-            ><a
-              class="fl"
-              data-os="linux-x64"
-              data-file="linux-x64.AppImage"
-              href="https://github.com/DashyNMS/desktop/releases/latest"
-              ><b>Linux, x64</b><span>AppImage</span><i>80 MB</i
-              ><svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg></a
-            ><a
-              class="fl"
-              data-os="linux-arm"
-              data-file="linux-arm64.AppImage"
-              href="https://github.com/DashyNMS/desktop/releases/latest"
-              ><b>Linux, ARM64</b><span>AppImage</span><i>76 MB</i
-              ><svg
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12" /></svg
-            ></a>
-            <div class="more">
-              <a href="/desktop/releases/">Release notes</a><a href="/desktop/support/">Support</a
-              ><a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/README.md">User guide</a>
-            </div>
-          </div>
-          <div class="rt">
-            <div>
-              <h3>Mobile</h3>
-              <p class="v">
-                <span data-release-version="DashyNMS/mobile">v2.0.0</span> for iPhone and iPad. Android coming later.
-              </p>
-              <a class="btn p" href="https://apps.apple.com/app/dashynms/id6761732613"
-                ><svg
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="5.5" y="2" width="9" height="16" rx="2.2" />
-                  <path d="M9 15.4h2" /></svg
-                >Get it on the App Store</a
-              >
-              <div class="more">
-                <a href="/mobile/releases/">Release notes</a><a href="/mobile/support/">Support</a>
-              </div>
-            </div>
-            <div>
-              <h3>MCP</h3>
-              <p class="v">
-                <span data-release-version="DashyNMS/mcp">v2.0.0</span> for Docker, Windows, macOS and Linux
-              </p>
-              <div class="cmd">
-                <code>docker pull ghcr.io/dashynms/mcp:latest</code><button type="button" data-copy>Copy</button>
-              </div>
-              <div class="more">
-                <a href="/mcp/support/">Set-up guide</a
-                ><a href="https://github.com/DashyNMS/mcp/releases/latest">Binaries</a
-                ><a href="/mcp/releases/">Release notes</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="w priv" id="privacy">
-        <div>
-          <h2>Private by design.</h2>
-          <p class="lede">
-            DashyNMS talks directly to your own servers. There is no DashyNMS account, no analytics and no cloud in the
-            middle.
+        <div class="chat" role="region" aria-label="Example conversation about edge-fw-01">
+          <div class="q">What changed on edge-fw-01?</div>
+          <p class="t">device_events <span>edge-fw-01</span></p>
+          <p class="t">config_diff <span>edge-fw-01</span></p>
+          <p class="t">graylog_search <span>edge-fw-01</span></p>
+          <p>
+            BGP peer 198.51.100.1 dropped at 14:08, two minutes after a policy change in Unimus. Graylog shows 14 denied
+            packets on eth2 since.
           </p>
         </div>
+      </section>
+
+      <section class="w priv" id="privacy">
+        <div>
+          <h2>Your network is your business.</h2>
+          <p class="lede">Not ours. DashyNMS talks directly to your own servers, and we don't track what you do.</p>
+        </div>
         <dl>
-          <dt>No account</dt>
-          <dd>Sign in with your LibreNMS address and an API token.</dd>
+          <dt>Direct sign-in</dt>
+          <dd>Use your LibreNMS login or an API token. Either way, you sign in to your own server.</dd>
           <dt>Local token storage</dt>
           <dd>Your token stays in your device's own secure storage. MCP reads it from your local settings.</dd>
           <dt>No tracking</dt>
-          <dd>No analytics and no advertising anywhere. Error and usage sharing stays off unless you turn it on.</dd>
+          <dd>
+            No advertising and no tracking. Error reports and usage measurements are only shared if you turn them on.
+          </dd>
           <dt>Read the policies</dt>
           <dd>
             <a href="/desktop/privacy/">Desktop</a>, <a href="/mobile/privacy/">Mobile</a> and
@@ -631,39 +507,37 @@
           </dd>
         </dl>
       </section>
+
       <section class="w fq">
-        <h2>Common questions</h2>
+        <h2>Fair questions.</h2>
         <div>
           <details>
             <summary>Do I need to install anything on my LibreNMS server?</summary>
-            <p>
-              No. If you can sign in to LibreNMS, you can use DashyNMS. The server needs its API enabled and to be
-              reachable from your device.
-            </p>
+            <p>No. Your LibreNMS server only needs its API enabled and to be reachable from your device.</p>
           </details>
           <details>
             <summary>Do I need all three?</summary>
             <p>No. Desktop, Mobile and MCP each work on their own with any LibreNMS server.</p>
           </details>
           <details>
-            <summary>Which LibreNMS version do I need?</summary>
+            <summary>Is DashyNMS free?</summary>
             <p>
-              Signing in to Desktop with your usual LibreNMS login needs LibreNMS 26.4 or later over HTTPS. On older
-              versions, paste an API token instead.
+              Yes. Desktop, Mobile and MCP are all free and open source under the MIT licence.
             </p>
           </details>
           <details>
-            <summary>Can the MCP server change anything on my network?</summary>
+            <summary>Which LibreNMS version do I need?</summary>
             <p>
-              No. It has no write tools. Pair it with a read-only token and LibreNMS itself rejects write requests too.
+              To sign in to Desktop or Mobile with your usual login, you need LibreNMS 26.4 or later over HTTPS. For
+              older versions, and for MCP, use an API token.
             </p>
           </details>
           <details>
             <summary>Can DashyNMS check my firmware for known vulnerabilities?</summary>
             <p>
-              Yes, from version 2.1. Checks are off until you turn them on, because they send vendor, product and
-              firmware versions to the US National Vulnerability Database. See what's sent, and what checks can't tell
-              you, for <a href="/desktop/privacy/#vulnerability-checks">Desktop</a>,
+              Yes. Checks are off until you turn them on, because they send vendor, product and firmware versions to the
+              US National Vulnerability Database. See what's sent, and what checks can't tell you, for
+              <a href="/desktop/privacy/#vulnerability-checks">Desktop</a>,
               <a href="/mobile/privacy/#vulnerability-checks">Mobile</a> and
               <a href="/mcp/privacy/#vulnerability-checks">MCP</a>.
             </p>
@@ -671,9 +545,121 @@
           <details>
             <summary>My server uses a self-signed certificate. Will it work?</summary>
             <p>
-              Yes. DashyNMS asks before trusting a certificate the normal checks reject, then accepts only that one.
+              Yes. On Desktop and Mobile, turn on the untrusted certificate option when you sign in. Desktop shows you
+              the certificate before trusting it. For MCP, add the certificate's fingerprint to its settings.
             </p>
           </details>
+        </div>
+      </section>
+
+      <section class="end" id="download">
+        <div class="w">
+          <div class="split">
+            <div>
+              <h2>Now you have it.</h2>
+              <p class="lede">
+                Free and open source (MIT). Install it, sign in, get on with your day. No server to hand? Choose
+                <b>Try the demo</b> when you open Desktop or Mobile.
+              </p>
+            </div>
+            <div class="pile" aria-hidden="true">
+              <div class="tile crit p0">
+                <svg aria-hidden="true"><use href="#i0" /></svg>
+              </div>
+              <div class="tile warn p3">
+                <svg aria-hidden="true"><use href="#i3" /></svg>
+              </div>
+              <div class="tile crit p1">
+                <svg aria-hidden="true"><use href="#i1" /></svg>
+              </div>
+              <div class="tile warn p2">
+                <svg aria-hidden="true"><use href="#i2" /></svg>
+              </div>
+              <div class="tile ok p5">
+                <svg aria-hidden="true"><use href="#i5" /></svg>
+              </div>
+              <div class="tile ack p4">
+                <svg aria-hidden="true"><use href="#i4" /></svg>
+              </div>
+            </div>
+          </div>
+          <div class="dg">
+            <div>
+              <h3>Desktop</h3>
+              <p class="v">
+                <span data-release-version="DashyNMS/desktop">v2.1.0</span> for Windows 10 or later, macOS 13 or later,
+                and Linux
+              </p>
+              <a
+                class="fl"
+                data-os="windows"
+                data-file=".exe"
+                href="https://github.com/DashyNMS/desktop/releases/latest"
+                ><b>Windows</b><span>Installer, no admin rights needed</span><i>92 MB</i
+                ><svg aria-hidden="true"><use href="#dl" /></svg></a
+              ><a
+                class="fl"
+                data-os="mac-arm"
+                data-file="osx-arm64.dmg"
+                href="https://github.com/DashyNMS/desktop/releases/latest"
+                ><b>macOS, Apple silicon</b><span>Signed disk image</span><i>94 MB</i
+                ><svg aria-hidden="true"><use href="#dl" /></svg></a
+              ><a
+                class="fl"
+                data-os="mac-x64"
+                data-file="osx-x64.dmg"
+                href="https://github.com/DashyNMS/desktop/releases/latest"
+                ><b>macOS, Intel</b><span>Signed disk image</span><i>98 MB</i
+                ><svg aria-hidden="true"><use href="#dl" /></svg></a
+              ><a
+                class="fl"
+                data-os="linux-x64"
+                data-file="linux-x64.AppImage"
+                href="https://github.com/DashyNMS/desktop/releases/latest"
+                ><b>Linux, x64</b><span>AppImage</span><i>84 MB</i><svg aria-hidden="true"><use href="#dl" /></svg></a
+              ><a
+                class="fl"
+                data-os="linux-arm"
+                data-file="linux-arm64.AppImage"
+                href="https://github.com/DashyNMS/desktop/releases/latest"
+                ><b>Linux, ARM64</b><span>AppImage</span><i>80 MB</i><svg aria-hidden="true"><use href="#dl" /></svg
+              ></a>
+              <div class="more">
+                <a href="/desktop/releases/">Release notes</a><a href="/desktop/support/">Support</a
+                ><a href="https://github.com/DashyNMS/desktop/blob/main/docs/guide/README.md">User guide</a>
+              </div>
+            </div>
+            <div class="rt">
+              <div>
+                <h3>Mobile</h3>
+                <p class="v">
+                  <span data-release-version="DashyNMS/mobile">v2.1.1</span> for iPhone and iPad (iOS / iPadOS 15 or
+                  later)
+                </p>
+                <a class="btn p" href="https://apps.apple.com/app/dashynms/id6761732613"
+                  ><svg aria-hidden="true"><use href="#ph" /></svg>Get it on the App Store</a
+                >
+                <div class="more">
+                  <a href="/mobile/releases/">Release notes</a><a href="/mobile/support/">Support</a
+                  ><a href="https://github.com/DashyNMS/mobile/blob/main/docs/guide/README.md">User guide</a>
+                </div>
+              </div>
+              <div>
+                <h3>MCP</h3>
+                <p class="v">
+                  <span data-release-version="DashyNMS/mcp">v2.1.0</span> for Docker, Windows, macOS and Linux
+                </p>
+                <div class="cmd">
+                  <code>docker pull ghcr.io/dashynms/mcp:latest</code><button type="button" data-copy>Copy</button>
+                </div>
+                <div class="more">
+                  <a href="/mcp/support/#setup">Set-up guide</a
+                  ><a href="https://github.com/DashyNMS/mcp/releases/latest">Binaries</a
+                  ><a href="/mcp/releases/">Release notes</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -682,17 +668,15 @@
         <div class="c">
           <div>
             <b>DashyNMS</b>
-            <p style="max-width: 34ch">
+            <p class="foot-desc">
               Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
             </p>
-            <p style="margin-top: 14px">
-              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
-                >support@dashynms.net</a
-              >
+            <p class="foot-mail">
+              <a href="mailto:support@dashynms.net">support@dashynms.net</a>
             </p>
           </div>
           <div>
-            <b>Desktop</b><a href="/#download">Download</a><a href="/desktop/releases/">Release notes</a
+            <b>Desktop</b><a href="#download">Download</a><a href="/desktop/releases/">Release notes</a
             ><a href="/desktop/support/">Support</a><a href="/desktop/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/desktop">GitHub</a>
           </div>
@@ -702,7 +686,7 @@
             ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
           </div>
           <div>
-            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            <b>MCP</b><a href="/mcp/support/#setup">Set it up</a><a href="/mcp/releases/">Release notes</a
             ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
           </div>

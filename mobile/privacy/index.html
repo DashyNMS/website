@@ -6,7 +6,7 @@
     <title>Privacy policy · DashyNMS Mobile</title>
     <meta
       name="description"
-      content="DashyNMS Mobile's privacy policy: no account, no advertising, no tracking. Talks to your own LibreNMS, Graylog and Unimus servers, runs Apple Intelligence on-device, and shares error reports or usage only if you choose to."
+      content="DashyNMS Mobile's privacy policy: no advertising, no tracking. Talks to your own LibreNMS, Graylog and Unimus servers, runs Apple Intelligence on-device, and shares error reports or usage only if you choose to."
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DashyNMS" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Privacy policy · DashyNMS Mobile" />
     <meta
       property="og:description"
-      content="DashyNMS Mobile's privacy policy: no account, no advertising, no tracking. Talks to your own LibreNMS, Graylog and Unimus servers, runs Apple Intelligence on-device, and shares error reports or usage only if you choose to."
+      content="DashyNMS Mobile's privacy policy: no advertising, no tracking. Talks to your own LibreNMS, Graylog and Unimus servers, runs Apple Intelligence on-device, and shares error reports or usage only if you choose to."
     />
     <meta property="og:image" content="https://dashynms.net/assets/img/social.png" />
     <meta property="og:image:width" content="1200" />
@@ -23,55 +23,124 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://dashynms.net/mobile/privacy/" />
     <link rel="icon" href="/assets/img/favicon.svg" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="top">
       <div class="w nav">
-        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" />DashyNMS</a>
+        <a class="brand" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28" />DashyNMS</a>
         <nav aria-label="Main">
           <a href="/#desktop">Desktop</a><a href="/#mobile">Mobile</a><a href="/#mcp">MCP</a
-          ><a class="btn" href="/#download">Get DashyNMS</a>
+          ><a class="btn" href="/#download"><span>Get<span class="btn-full"> DashyNMS</span></span></a>
         </nav>
       </div>
     </header>
     <nav class="sub" aria-label="Mobile">
       <div class="w">
-        <a class="pn" href="/#mobile">Mobile</a><a href="/mobile/releases/">Release notes</a
-        ><a href="/mobile/support/">Support</a><a href="/mobile/privacy/" aria-current="page">Privacy</a>
+        <div class="prod-switch" aria-label="Switch product">
+          <a href="/desktop/privacy/">Desktop</a>
+          <a href="/mobile/privacy/" aria-current="true">Mobile</a>
+          <a href="/mcp/privacy/">MCP</a>
+        </div>
+        <div class="page-links">
+          <a href="/mobile/releases/">Release notes</a>
+          <a href="/mobile/support/">Support</a>
+          <a href="/mobile/privacy/" aria-current="page">Privacy</a>
+        </div>
       </div>
     </nav>
     <main id="main" tabindex="-1" class="w r">
       <nav class="toc" aria-label="On this page">
-        <a href="#s1">The short version</a><a href="#s2">What the app keeps on your device</a
-        ><a href="#s3">Who the app talks to</a><a href="#s4">Intelligence (iPhone and iPad)</a
-        ><a href="#vulnerability-checks">Vulnerability checks, if you turn them on</a
-        ><a href="#s5">Error reports and usage, if you choose</a><a href="#s6">Notifications</a
-        ><a href="#s7">Children</a><a href="#s8">Changes</a><a href="#s9">Contact</a>
+        <div class="toc-title">On this page</div>
+        <a href="#s1">The short version</a>
+        <a href="#s2">What the app keeps</a>
+        <a href="#s3">Who the app talks to</a>
+        <a href="#sign-in">Signing in with LibreNMS</a>
+        <a href="#s4">Intelligence</a>
+        <a href="#vulnerability-checks">Vulnerability checks</a>
+        <a href="#s5">Error reports and usage</a>
+        <a href="#s6">Notifications</a>
+        <a href="#s7">Children</a>
+        <a href="#s8">Changes</a>
+        <a href="#s9">Contact</a>
       </nav>
       <article class="c">
         <div class="text-page">
+          <details class="toc-mob">
+            <summary>On this page</summary>
+            <nav aria-label="On this page">
+              <a href="#s1">The short version</a>
+              <a href="#s2">What the app keeps</a>
+              <a href="#s3">Who the app talks to</a>
+              <a href="#sign-in">Signing in with LibreNMS</a>
+              <a href="#s4">Intelligence</a>
+              <a href="#vulnerability-checks">Vulnerability checks</a>
+              <a href="#s5">Error reports and usage</a>
+              <a href="#s6">Notifications</a>
+              <a href="#s7">Children</a>
+              <a href="#s8">Changes</a>
+              <a href="#s9">Contact</a>
+            </nav>
+          </details>
+
           <h1>DashyNMS Mobile privacy policy</h1>
-          <p class="updated">Last updated 24 December 2026</p>
+          <p class="updated">Last updated 31 December 2026</p>
+
+          <table class="glance" aria-label="Privacy at a glance">
+            <thead>
+              <tr>
+                <th>What</th>
+                <th>Where it goes</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Network data &amp; credentials</strong></td>
+                <td>Your LibreNMS, Graylog and Unimus servers only; tokens stay in your device's keychain</td>
+                <td>Always local</td>
+              </tr>
+              <tr>
+                <td><strong>Intelligence (iPhone &amp; iPad)</strong></td>
+                <td>Runs on-device via Apple Intelligence (never leaves your device)</td>
+                <td>On-device only</td>
+              </tr>
+              <tr>
+                <td><strong>Definitions &amp; help pages</strong></td>
+                <td>GitHub (no network or user data sent)</td>
+                <td>On (configurable)</td>
+              </tr>
+              <tr>
+                <td><strong>Firmware vulnerability checks</strong></td>
+                <td>NVD &amp; CISA (vendor, product and firmware versions only)</td>
+                <td>Off until enabled</td>
+              </tr>
+              <tr>
+                <td><strong>Error reports &amp; usage</strong></td>
+                <td>Sentry (no server addresses, device names or tokens)</td>
+                <td>Off until enabled</td>
+              </tr>
+            </tbody>
+          </table>
 
           <h2 id="s1">The short version</h2>
           <p>
             DashyNMS Mobile talks to the LibreNMS server you sign in to, and to Graylog and Unimus if you set them up.
-            There's no DashyNMS account, no advertising and no tracking, and nothing about your network is ever sent to
-            DashyNMS. From version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both
-            are off until you turn them on. From version 2.1, you can also turn on firmware vulnerability checks, which
-            send your devices' vendor, product and firmware versions to a US government database. This policy is also
-            linked inside the app under <strong>Settings &rarr; Privacy policy</strong>.
+            There's no advertising and no tracking, and nothing about your network is ever sent to DashyNMS. From
+            version 2.0, you can choose to share error reports and usage measurements with DashyNMS; both are off until
+            you turn them on. From version 2.1, you can also turn on firmware vulnerability checks, which send your
+            devices' vendor, product and firmware versions to a US government database. This policy is also linked
+            inside the app under <strong>Settings &rarr; Privacy policy</strong>.
           </p>
 
           <h2 id="s2">What the app keeps on your device</h2>
           <p>To work, the app keeps these on your phone or tablet only:</p>
           <ul>
-            <li>your LibreNMS server address, and your API token (in the iPhone keychain or Android keystore)</li>
+            <li>your LibreNMS server address, and your API token (in the device keychain)</li>
             <li>
               if you use them, your Graylog address and sign-in details, and your Unimus address and API token (also in
-              the keychain or keystore)
+              the device keychain)
             </li>
             <li>
               your settings, such as pinned devices, dashboard layout, filters, notification choices and what you've
@@ -134,6 +203,19 @@
             </li>
           </ul>
           <p>Nothing else is contacted.</p>
+
+          <h2 id="sign-in">Signing in with LibreNMS</h2>
+          <p>
+            If you choose <strong>Sign in with LibreNMS</strong>, your server's own sign-in page opens in an in-app
+            browser view using your device's system browser engine. It works as it would in your browser: if your server
+            sends you to a single sign-on provider, that provider sees the sign-in, as it would anywhere else.
+          </p>
+          <p>
+            DashyNMS doesn't read or keep your password. Once you're signed in, it creates an API token on your server
+            and stores only that token in your device's keychain. Each sign-in uses a private browser session, so no
+            cookies are left behind. If you paste an API token or scan a QR code from Desktop instead, none of this
+            applies.
+          </p>
 
           <h2 id="s4">Intelligence (iPhone and iPad)</h2>
           <p>
@@ -203,8 +285,8 @@
           </p>
           <ul>
             <li>
-              <strong>Error reports</strong>, when something goes wrong: the app version, the phone’s operating system
-              and its version, the processor type, the time, the kind of error, and where in the app’s own code it
+              <strong>Error reports</strong>, when something goes wrong: the app version, the phone's operating system
+              and its version, the processor type, the time, the kind of error, and where in the app's own code it
               happened.
             </li>
             <li>
@@ -212,32 +294,32 @@
               map, logs or editing the dashboard), how long start-up, pages and server requests take and whether they
               succeeded, how responsive the app is, and how much memory it uses, with the same app version, operating
               system and processor type. If you share both, it also says how each time the app was open ended (fine,
-              with an error, or with a crash), under a random ID that’s new each time.
+              with an error, or with a crash), under a random ID that's new each time.
             </li>
           </ul>
           <p>
-            They never include your server’s address, device or other names, IP addresses on your network, API tokens or
-            passwords, readings, logs, error messages, or anything you type, and there’s no user or install ID. When the
-            phone starts the app in the background to check for alerts, that’s never counted or reported.
+            They never include your server's address, device or other names, IP addresses on your network, API tokens or
+            passwords, readings, logs, error messages, or anything you type, and there's no user or install ID. When the
+            phone starts the app in the background to check for alerts, that's never counted or reported.
           </p>
           <p>
-            When something is sent, Sentry sees your phone’s IP address, as any website would, so we don’t call these
-            reports anonymous. Sentry keeps them for at most 90 days. They’re used only to find and fix problems and to
-            see which parts of the app are used, never for advertising or tracking, and they’re never sold or shared.
+            When something is sent, Sentry sees your phone's IP address, as any website would, so we don't call these
+            reports anonymous. Sentry keeps them for at most 90 days. They're used only to find and fix problems and to
+            see which parts of the app are used, never for advertising or tracking, and they're never sold or shared.
           </p>
           <p>
-            Crashes in the phone’s own system code, below the app, aren’t covered, and no memory contents are ever
+            Crashes in the phone's own system code, below the app, aren't covered, and no memory contents are ever
             collected.
           </p>
 
           <h2 id="s6">Notifications</h2>
           <p>
             Alert notifications, and notifications about new vulnerabilities if you turn them on, are created on your
-            device from the app’s own checks. They don’t pass through any push service or third-party server.
+            device from the app's own checks. They don't pass through any push service or third-party server.
           </p>
 
           <h2 id="s7">Children</h2>
-          <p>The app isn’t aimed at children and doesn’t knowingly collect anything from anyone.</p>
+          <p>The app isn't aimed at children and doesn't knowingly collect anything from anyone.</p>
 
           <h2 id="s8">Changes</h2>
           <p>If this policy changes, the new version will be posted here with a new date.</p>
@@ -255,13 +337,11 @@
         <div class="c">
           <div>
             <b>DashyNMS</b>
-            <p style="max-width: 34ch">
+            <p class="foot-desc">
               Desktop and mobile apps for LibreNMS, and an MCP server for AI assistants, built on one shared engine.
             </p>
-            <p style="margin-top: 14px">
-              <a style="display: inline; text-decoration: underline" href="mailto:support@dashynms.net"
-                >support@dashynms.net</a
-              >
+            <p class="foot-mail">
+              <a href="mailto:support@dashynms.net">support@dashynms.net</a>
             </p>
           </div>
           <div>
@@ -275,7 +355,7 @@
             ><a href="/mobile/privacy/">Privacy policy</a><a href="https://github.com/DashyNMS/mobile">GitHub</a>
           </div>
           <div>
-            <b>MCP</b><a href="/mcp/support/">Set it up</a><a href="/mcp/releases/">Release notes</a
+            <b>MCP</b><a href="/mcp/support/#setup">Set it up</a><a href="/mcp/releases/">Release notes</a
             ><a href="/mcp/support/">Support</a><a href="/mcp/privacy/">Privacy policy</a
             ><a href="https://github.com/DashyNMS/mcp">GitHub</a>
           </div>
